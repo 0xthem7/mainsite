@@ -1,256 +1,750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2022 - Account Questions</title>
-  <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --accent: #1d4ed8;
-      --border: #dbe3ef;
-      --soft: #eef4ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    .container {
-      width: min(980px, 92%);
-      margin: 40px auto;
-    }
-    header {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
-      color: white;
-      padding: 34px 30px;
-      border-radius: 16px;
-      margin-bottom: 28px;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.18);
-    }
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-    }
-    header p {
-      margin: 0;
-      opacity: 0.92;
-    }
-    .question-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    }
-    .question {
-      margin: 0 0 18px;
-      color: #0f172a;
-      font-size: 1.22rem;
-    }
-    .marks {
-      display: inline-block;
-      font-size: 0.9rem;
-      color: var(--accent);
-      background: var(--soft);
-      padding: 4px 9px;
-      border-radius: 999px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-    h3 {
-      margin-top: 22px;
-      margin-bottom: 8px;
-      color: #1e40af;
-    }
-    p { margin: 10px 0; }
-    ol, ul { padding-left: 24px; }
-    li { margin: 8px 0; }
-    .conclusion {
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: #f8fafc;
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-    }
-    .formula {
-      display: inline-block;
-      font-weight: 700;
-      background: #f3f4f6;
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin: 6px 0;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 10px 0 30px;
-    }
-    @media print {
-      body { background: white; }
-      .container { width: 100%; margin: 0; }
-      header, .question-card { box-shadow: none; }
-      .question-card { break-inside: avoid; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ OOP Exam Notes</title>
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#5c667a;
+    --line:#dfe5ee;
+    --accent:#275efe;
+    --code:#111827;
+    --codeText:#e5e7eb;
+    --soft:#eef3ff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+  }
+  header{
+    background:linear-gradient(135deg,#172033,#275efe);
+    color:white;
+    padding:42px 20px;
+  }
+  header .wrap, main{max-width:1050px;margin:auto}
+  h1{margin:0 0 8px;font-size:2.1rem}
+  header p{margin:0;opacity:.9}
+  nav{
+    max-width:1050px;
+    margin:20px auto;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    position:sticky;
+    top:10px;
+    z-index:10;
+    box-shadow:0 8px 24px rgba(20,30,55,.08);
+  }
+  nav a{
+    display:inline-block;
+    margin:5px 7px 5px 0;
+    padding:7px 11px;
+    border-radius:9px;
+    text-decoration:none;
+    color:var(--accent);
+    background:var(--soft);
+    font-weight:700;
+    font-size:.92rem;
+  }
+  main{padding:0 20px 50px}
+  section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    margin:20px 0;
+    padding:26px;
+    box-shadow:0 5px 18px rgba(20,30,55,.05);
+  }
+  h2{margin-top:0;color:#17307a}
+  h3{color:#22366a;margin-top:24px}
+  .q{
+    font-weight:700;
+    font-size:1.03rem;
+    border-left:4px solid var(--accent);
+    padding:10px 12px;
+    background:#f7f9ff;
+    border-radius:8px;
+  }
+  .examline{
+    background:#fff8e8;
+    border:1px solid #f1d08c;
+    padding:10px 12px;
+    border-radius:8px;
+    margin:12px 0;
+  }
+  pre{
+    background:var(--code);
+    color:var(--codeText);
+    padding:16px;
+    border-radius:12px;
+    overflow:auto;
+    font-size:.93rem;
+  }
+  code{font-family:Consolas, "Courier New", monospace}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+  }
+  th,td{
+    border:1px solid var(--line);
+    padding:10px;
+    text-align:left;
+  }
+  th{background:#f0f4fb}
+  ul{padding-left:22px}
+  .small{color:var(--muted);font-size:.95rem}
+  footer{
+    max-width:1050px;
+    margin:0 auto 30px;
+    padding:0 20px;
+    color:var(--muted);
+    text-align:center;
+  }
+  @media print{
+    nav{display:none}
+    body{background:white}
+    section{box-shadow:none;break-inside:avoid}
+    header{background:white;color:black;border-bottom:2px solid #000}
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>2022 - Account Questions</h1>
-      <p>Prepared answers for the selected 12-mark and 8-mark questions.</p>
-    </header>
-
-    <section class="question-card">
-      <h2 class="question">1. Explain why wealth maximization objective is superior to profit maximization objective. <span class="marks">12 marks</span></h2>
-      <p>The main objective of financial management is to make decisions that increase the value of the firm. Traditionally, firms aimed at <strong>profit maximization</strong>, but modern financial management considers <strong>wealth maximization</strong> a better and more appropriate objective.</p>
-      <p><strong>Profit maximization</strong> means earning the highest possible amount of profit for the business. <strong>Wealth maximization</strong>, on the other hand, means maximizing the market value of shareholders’ investment or increasing the value of the firm.</p>
-
-      <h3>Reasons why wealth maximization is superior</h3>
-      <ol>
-        <li><strong>Considers the time value of money:</strong> Wealth maximization recognizes that money received today is more valuable than the same amount received in the future. Profit maximization does not clearly consider the timing of profits.</li>
-        <li><strong>Considers risk and uncertainty:</strong> Every investment involves some degree of risk. Wealth maximization considers both expected return and the risk associated with that return.</li>
-        <li><strong>Focuses on cash flows:</strong> Wealth maximization gives importance to actual cash inflows and outflows rather than only accounting profit.</li>
-        <li><strong>Takes a long-term perspective:</strong> It aims at increasing the value of the firm over the long term, while profit maximization may encourage short-term decisions.</li>
-        <li><strong>Maximizes shareholders’ wealth:</strong> It directly aims to increase the value of shareholders’ investment through higher share prices and returns.</li>
-        <li><strong>Profit is an ambiguous concept:</strong> Profit may mean gross profit, operating profit, profit before tax, profit after tax, or earnings per share. Wealth maximization has a clearer objective.</li>
-        <li><strong>Considers the quality of benefits:</strong> Two projects may generate the same profit, but one may provide returns earlier or involve less risk. Wealth maximization helps select the better project.</li>
-        <li><strong>Helps in better investment decisions:</strong> It uses techniques such as Net Present Value (NPV), which considers future cash flows, time value of money, and risk.</li>
-        <li><strong>Promotes sustainable growth:</strong> It encourages investment in research, technology, employee development, customer satisfaction, and other areas that strengthen long-term performance.</li>
-        <li><strong>Reflects the overall value of the firm:</strong> Market value reflects investors’ expectations regarding profitability, growth, risk, and future prospects.</li>
-      </ol>
-
-      <p class="conclusion"><strong>Conclusion:</strong> Wealth maximization is superior to profit maximization because it considers time value of money, risk, cash flows, long-term growth, and shareholders’ interests. It is therefore considered the more comprehensive objective of modern financial management.</p>
-    </section>
-
-    <section class="question-card">
-      <h2 class="question">8. Describe the types of the dividend policy of a firm. <span class="marks">8 marks</span></h2>
-      <p>A <strong>dividend policy</strong> refers to the policy adopted by a firm regarding how much of its earnings should be distributed to shareholders as dividends and how much should be retained in the business.</p>
-      <ol>
-        <li><strong>Stable Dividend Policy:</strong> The firm pays a fixed or steadily increasing dividend every year, irrespective of small fluctuations in profit.</li>
-        <li><strong>Constant Dividend Payout Ratio Policy:</strong> The firm pays a fixed percentage of its earnings as dividends. If profit increases, dividend increases; if profit decreases, dividend also decreases.</li>
-        <li><strong>Regular Dividend plus Extra Dividend Policy:</strong> The firm pays a regular minimum dividend every year and an additional dividend when earnings are high.</li>
-        <li><strong>Residual Dividend Policy:</strong> The firm first uses earnings to finance profitable investment opportunities and distributes the remaining earnings as dividends.</li>
-        <li><strong>Irregular Dividend Policy:</strong> The company does not follow a fixed dividend pattern. Payment depends on profit, liquidity, investment opportunities, and other conditions.</li>
-        <li><strong>No-Dividend Policy:</strong> Growth-oriented firms may retain the entire profit for expansion and development instead of distributing dividends.</li>
-      </ol>
-      <p class="conclusion"><strong>Conclusion:</strong> A firm selects its dividend policy according to profitability, liquidity, growth opportunities, and shareholders’ expectations.</p>
-    </section>
-
-    <section class="question-card">
-      <h2 class="question">9. Describe the steps of preparation of cash flow statement under direct method. <span class="marks">8 marks</span></h2>
-      <p>A <strong>cash flow statement</strong> shows the inflow and outflow of cash and cash equivalents during an accounting period. Under the <strong>direct method</strong>, major classes of cash receipts and cash payments are shown separately.</p>
-      <ol>
-        <li><strong>Determine cash and cash equivalents:</strong> Find the opening balance of cash and cash equivalents.</li>
-        <li><strong>Calculate cash flow from operating activities:</strong> Identify actual cash received and paid in normal business operations.</li>
-        <li><strong>Calculate cash receipts from customers:</strong> Determine cash collected from sales and debtors.</li>
-        <li><strong>Calculate cash payments to suppliers:</strong> Find the amount paid for purchases of goods and services.</li>
-        <li><strong>Calculate cash payments to employees and for operating expenses:</strong> Include wages, salaries, administrative expenses, and other operating payments.</li>
-        <li><strong>Adjust for tax and interest:</strong> Cash paid for income tax and interest is shown according to the applicable accounting standard.</li>
-        <li><strong>Calculate cash flow from investing activities:</strong> Include purchase and sale of fixed assets, purchase and sale of investments, and interest/dividend received where applicable.</li>
-        <li><strong>Calculate cash flow from financing activities:</strong> Include issue and redemption of shares/debentures, borrowings and repayment of loans, and dividend/interest payments where applicable.</li>
-        <li><strong>Find net increase or decrease in cash:</strong> Add net cash flows from operating, investing, and financing activities.</li>
-        <li><strong>Determine closing cash balance:</strong> Opening cash balance + Net change in cash = Closing cash balance.</li>
-      </ol>
-    </section>
-
-    <section class="question-card">
-      <h2 class="question">10. Point out the uses and limitations of ratio analysis. <span class="marks">8 marks</span></h2>
-      <p><strong>Ratio analysis</strong> is a technique of analyzing financial statements by establishing relationships between different accounting figures.</p>
-
-      <h3>Uses of Ratio Analysis</h3>
-      <ol>
-        <li><strong>Measures profitability:</strong> Ratios help evaluate the earning capacity of a business.</li>
-        <li><strong>Measures liquidity:</strong> Current ratio and quick ratio show the ability of the firm to meet short-term obligations.</li>
-        <li><strong>Measures solvency:</strong> Ratios help determine the long-term financial stability of the firm.</li>
-        <li><strong>Helps comparison:</strong> Ratios enable comparison between different years and between different firms.</li>
-        <li><strong>Assists management in decision-making:</strong> Management can use ratios for planning, control, and financial decisions.</li>
-        <li><strong>Evaluates operating efficiency:</strong> Turnover ratios indicate how efficiently assets and resources are being utilized.</li>
-      </ol>
-
-      <h3>Limitations of Ratio Analysis</h3>
-      <ol>
-        <li><strong>Based on historical data:</strong> Ratios are calculated from past financial statements and may not predict future performance.</li>
-        <li><strong>Different accounting policies:</strong> Different depreciation or inventory valuation methods can make comparison difficult.</li>
-        <li><strong>Ignores qualitative factors:</strong> Ratios do not consider factors such as management quality, employee efficiency, and customer satisfaction.</li>
-        <li><strong>Effect of inflation:</strong> Changes in price levels can reduce the usefulness of ratios.</li>
-        <li><strong>Possibility of window dressing:</strong> Financial statements may be manipulated to show favorable ratios.</li>
-        <li><strong>No standard ratio for all firms:</strong> An ideal ratio may differ from one industry to another.</li>
-      </ol>
-      <p class="conclusion"><strong>Conclusion:</strong> Ratio analysis is a useful tool, but it should be used together with other financial and qualitative information.</p>
-    </section>
-
-    <section class="question-card">
-      <h2 class="question">11. Write down the rules of double entry-equation rule and types of account rule. <span class="marks">8 marks</span></h2>
-
-      <h3>A. Double-entry rule</h3>
-      <p>The <strong>double-entry system</strong> is based on the principle that every transaction has two aspects.</p>
-      <ol>
-        <li>Every transaction affects at least two accounts.</li>
-        <li>One account is debited and another account is credited.</li>
-        <li>Total debit must always be equal to total credit.</li>
-        <li>Assets = Liabilities + Capital.</li>
-        <li>An increase in assets is debited, while a decrease in assets is credited.</li>
-        <li>An increase in liabilities and capital is credited, while a decrease is debited.</li>
-        <li>Expenses and losses are debited.</li>
-        <li>Income and gains are credited.</li>
-      </ol>
-
-      <p class="formula">Accounting Equation: Assets = Capital + Liabilities</p>
-
-      <h3>B. Types of accounts and their rules</h3>
-      <ol>
-        <li><strong>Personal Account:</strong> Accounts relating to persons, firms, companies, and institutions.<br><strong>Rule:</strong> Debit the receiver, Credit the giver.</li>
-        <li><strong>Real Account:</strong> Accounts relating to assets and properties.<br><strong>Rule:</strong> Debit what comes in, Credit what goes out.</li>
-        <li><strong>Nominal Account:</strong> Accounts relating to expenses, losses, incomes, and gains.<br><strong>Rule:</strong> Debit all expenses and losses, Credit all incomes and gains.</li>
-      </ol>
-    </section>
-
-    <section class="question-card">
-      <h2 class="question">12. Describe the various types of costs encountered while managing receivable by a firm. <span class="marks">8 marks</span></h2>
-      <p><strong>Receivables</strong> arise when a firm sells goods or services on credit. Proper management of receivables involves several types of costs.</p>
-      <ol>
-        <li><strong>Collection Cost:</strong> Expenses incurred in collecting money from customers, such as salaries of collection staff, postage, telephone expenses, and legal charges.</li>
-        <li><strong>Capital Cost:</strong> Credit sales block funds in receivables. The firm incurs an opportunity cost because these funds could have been invested elsewhere.</li>
-        <li><strong>Delinquency Cost:</strong> This arises when customers do not pay on the due date. The firm incurs additional costs for reminders, follow-up, and collection.</li>
-        <li><strong>Default or Bad-Debt Cost:</strong> Some customers may fail to pay completely, creating irrecoverable bad-debt losses.</li>
-        <li><strong>Administrative Cost:</strong> Costs incurred for maintaining customer accounts, checking creditworthiness, billing, and maintaining credit records.</li>
-        <li><strong>Credit Investigation Cost:</strong> Expenses incurred to obtain credit reports and assess the financial position of customers before granting credit.</li>
-        <li><strong>Cash Discount Cost:</strong> Discounts offered to customers for early payment represent a cost to the firm.</li>
-        <li><strong>Opportunity Cost:</strong> Funds tied up in receivables cannot be used for other profitable purposes, resulting in a loss of potential income.</li>
-      </ol>
-      <p class="conclusion"><strong>Conclusion:</strong> A firm must balance the benefits of additional credit sales against the various costs associated with receivables.</p>
-    </section>
-
-    <section class="question-card">
-      <h2 class="question">13. Describe the various factors influencing the working capital requirements of a firm. <span class="marks">8 marks</span></h2>
-      <p><strong>Working capital</strong> refers to the funds required for the day-to-day operations of a business. The amount of working capital required differs from firm to firm.</p>
-      <ol>
-        <li><strong>Nature of business:</strong> Trading firms generally require more working capital than service firms because they maintain inventories.</li>
-        <li><strong>Size of business:</strong> Larger firms generally require more working capital due to a higher volume of operations.</li>
-        <li><strong>Production cycle:</strong> A longer production cycle requires more working capital because funds remain blocked for a longer period.</li>
-        <li><strong>Business cycle:</strong> During boom periods, sales and production increase, increasing working capital requirements. During recession, requirements may decline.</li>
-        <li><strong>Credit policy:</strong> Liberal credit terms to customers increase receivables and therefore increase working capital requirements.</li>
-        <li><strong>Credit available from suppliers:</strong> Longer credit periods provided by suppliers reduce the firm's working capital requirement.</li>
-        <li><strong>Inventory policy:</strong> A firm maintaining large inventories requires more working capital.</li>
-        <li><strong>Seasonal fluctuations:</strong> Seasonal businesses require higher working capital during peak seasons.</li>
-        <li><strong>Growth and expansion:</strong> A growing business needs additional working capital to finance increased production and sales.</li>
-        <li><strong>Operating efficiency:</strong> Efficient firms can manage inventories, receivables, and cash better and therefore require less working capital.</li>
-        <li><strong>Price-level changes:</strong> Inflation increases the cost of raw materials, wages, and other expenses, increasing working capital requirements.</li>
-        <li><strong>Availability of finance:</strong> Easy availability of bank credit may reduce the need to maintain a large amount of working capital.</li>
-      </ol>
-      <p class="conclusion"><strong>Conclusion:</strong> Working capital requirements depend on both internal and external factors. Proper estimation is necessary to maintain liquidity and smooth business operations.</p>
-    </section>
-
-    <footer>2022 - Account Questions</footer>
+<header>
+  <div class="wrap">
+    <h1>C++ OOP Exam Questions & Answers</h1>
+    <p>Simple, exam-friendly answers with short C++ programs.</p>
   </div>
+</header>
+
+<nav>
+  <a href="#q1">Q1 Operators</a>
+  <a href="#q2">Q2 Constructor</a>
+  <a href="#q3a">Q3(a) Class & Object</a>
+  <a href="#q3b">Q3(b) Inline</a>
+  <a href="#q4">Q4 Inheritance</a>
+  <a href="#q5">Q5 Array</a>
+  <a href="#q6">Q6 Operator +</a>
+  <a href="#q7">Q7 Class Conversion</a>
+  <a href="#q8">Q8 Template</a>
+  <a href="#q9">Q9 Polymorphism</a>
+  <a href="#q10">Q10 Access</a>
+  <a href="#short">Short Notes</a>
+</nav>
+
+<main>
+
+<section id="q1">
+  <h2>Q1. Operators in C++ and Function Overloading</h2>
+  <div class="q">List and explain different types of operators in C++. Explain function overloading with a suitable program.</div>
+
+  <h3>Types of Operators</h3>
+  <ol>
+    <li><b>Arithmetic:</b> <code>+ - * / %</code></li>
+    <li><b>Relational:</b> <code>== != &gt; &lt; &gt;= &lt;=</code></li>
+    <li><b>Logical:</b> <code>&amp;&amp; || !</code></li>
+    <li><b>Assignment:</b> <code>= += -= *= /= %=</code></li>
+    <li><b>Increment/Decrement:</b> <code>++ --</code></li>
+    <li><b>Bitwise:</b> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></li>
+    <li><b>Conditional:</b> <code>condition ? x : y</code></li>
+    <li><b>Special:</b> <code>sizeof, &, *, ::, ., -&gt;</code></li>
+  </ol>
+
+  <h3>Function Overloading</h3>
+  <p>Function overloading means using the <b>same function name</b> with different parameter lists. It is a type of <b>compile-time polymorphism</b>.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Addition {
+public:
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+};
+
+int main() {
+    Addition obj;
+
+    cout &lt;&lt; obj.add(10, 20) &lt;&lt; endl;
+    cout &lt;&lt; obj.add(10, 20, 30) &lt;&lt; endl;
+    cout &lt;&lt; obj.add(5.5, 2.5) &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+
+  <div class="examline"><b>Remember:</b> Function overloading is not the whole concept of polymorphism; it is one form of compile-time polymorphism.</div>
+</section>
+
+<section id="q2">
+  <h2>Q2. Constructor and Destructor</h2>
+  <div class="q">What is constructor? List and explain different types of constructors supported by C++ with examples. Explain destructor with an example.</div>
+
+  <p>A <b>constructor</b> is a special member function that is automatically called when an object is created. Its name is the same as the class name and it has no return type.</p>
+
+  <h3>Types of Constructors</h3>
+
+  <p><b>1. Default Constructor</b> — takes no arguments.</p>
+<pre><code>class Student {
+    int age;
+public:
+    Student() {
+        age = 20;
+    }
+};</code></pre>
+
+  <p><b>2. Parameterized Constructor</b> — takes one or more arguments.</p>
+<pre><code>class Student {
+    int age;
+public:
+    Student(int a) {
+        age = a;
+    }
+};</code></pre>
+
+  <p><b>3. Copy Constructor</b> — creates a new object by copying another object.</p>
+<pre><code>class Number {
+    int x;
+public:
+    Number(int a) {
+        x = a;
+    }
+
+    Number(const Number &amp;n) {
+        x = n.x;
+    }
+};</code></pre>
+
+  <p><b>4. Constructor with Default Arguments</b></p>
+<pre><code>class Test {
+    int a, b;
+public:
+    Test(int x = 10, int y = 20) {
+        a = x;
+        b = y;
+    }
+};</code></pre>
+
+  <p><b>5. Dynamic Constructor</b> — allocates memory dynamically using <code>new</code>.</p>
+<pre><code>class Test {
+    int *p;
+public:
+    Test() {
+        p = new int;
+        *p = 50;
+    }
+};</code></pre>
+
+  <h3>Destructor</h3>
+  <p>A <b>destructor</b> is automatically called when an object is destroyed. Its name is the class name preceded by <code>~</code>.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Test {
+public:
+    Test() {
+        cout &lt;&lt; "Constructor called" &lt;&lt; endl;
+    }
+
+    ~Test() {
+        cout &lt;&lt; "Destructor called" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Test t;
+    return 0;
+}</code></pre>
+</section>
+
+<section id="q3a">
+  <h2>Q3(a). Class and Object</h2>
+  <div class="q">What do you mean by class and object? Create a class named Employee with data members ID, name, position and salary. Write functions to initialize and display them.</div>
+
+  <p>A <b>class</b> is a user-defined data type that groups data members and member functions together.</p>
+  <p>An <b>object</b> is an instance of a class.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Employee {
+private:
+    int ID;
+    char name[30];
+    char position[30];
+    float salary;
+
+public:
+    void initialize() {
+        cout &lt;&lt; "Enter ID: ";
+        cin &gt;&gt; ID;
+
+        cout &lt;&lt; "Enter Name: ";
+        cin &gt;&gt; name;
+
+        cout &lt;&lt; "Enter Position: ";
+        cin &gt;&gt; position;
+
+        cout &lt;&lt; "Enter Salary: ";
+        cin &gt;&gt; salary;
+    }
+
+    void display() {
+        cout &lt;&lt; "ID: " &lt;&lt; ID &lt;&lt; endl;
+        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; "Position: " &lt;&lt; position &lt;&lt; endl;
+        cout &lt;&lt; "Salary: " &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Employee e;
+
+    e.initialize();
+    e.display();
+
+    return 0;
+}</code></pre>
+
+  <p class="small">Simple exam version: <code>cin &gt;&gt; name</code> reads one word only, which is fine for a basic exam program.</p>
+</section>
+
+<section id="q3b">
+  <h2>Q3(b). Inline Function</h2>
+  <div class="q">Explain inline function with example.</div>
+
+  <p>An <b>inline function</b> is a function whose code may be inserted directly at the place where the function is called. It is generally used for small functions and can reduce function-call overhead.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+inline int square(int x)
+{
+    return x * x;
+}
+
+int main()
+{
+    cout &lt;&lt; "Square = " &lt;&lt; square(5);
+    return 0;
+}</code></pre>
+
+  <p><b>Output:</b> <code>Square = 25</code></p>
+</section>
+
+<section id="q4">
+  <h2>Q4. Inheritance</h2>
+  <div class="q">What do you mean by inheritance? Explain types of inheritance with example.</div>
+
+  <p><b>Inheritance</b> is an OOP feature in which a new class acquires properties and functions of an existing class.</p>
+  <p>Existing class = <b>Base class</b>, new class = <b>Derived class</b>.</p>
+
+  <h3>Types</h3>
+  <ul>
+    <li><b>Single:</b> one derived class inherits one base class.</li>
+    <li><b>Multiple:</b> one derived class inherits two or more base classes.</li>
+    <li><b>Multilevel:</b> a class inherits from a derived class.</li>
+    <li><b>Hierarchical:</b> multiple derived classes inherit one base class.</li>
+    <li><b>Hybrid:</b> combination of two or more inheritance types.</li>
+  </ul>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    void eat() {
+        cout &lt;&lt; "Eating" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void bark() {
+        cout &lt;&lt; "Barking" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Dog d;
+    d.eat();
+    d.bark();
+
+    return 0;
+}</code></pre>
+</section>
+
+<section id="q5">
+  <h2>Q5. Sum and Average of Array</h2>
+  <div class="q">Write an object-oriented program to initialize an integer array of size 10 and find sum and average of array elements.</div>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Array {
+private:
+    int a[10];
+    int sum;
+
+public:
+    void input() {
+        cout &lt;&lt; "Enter 10 integers:" &lt;&lt; endl;
+
+        for (int i = 0; i &lt; 10; i++) {
+            cin &gt;&gt; a[i];
+        }
+    }
+
+    void calculate() {
+        sum = 0;
+
+        for (int i = 0; i &lt; 10; i++) {
+            sum = sum + a[i];
+        }
+
+        float average = sum / 10.0;
+
+        cout &lt;&lt; "Sum = " &lt;&lt; sum &lt;&lt; endl;
+        cout &lt;&lt; "Average = " &lt;&lt; average &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Array obj;
+
+    obj.input();
+    obj.calculate();
+
+    return 0;
+}</code></pre>
+</section>
+
+<section id="q6">
+  <h2>Q6. Overloading Binary + Operator</h2>
+  <div class="q">Write a program to add two strings "Hello" and "World" by overloading binary + operator.</div>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+class String {
+private:
+    char str[50];
+
+public:
+    String(const char s[] = "") {
+        strcpy(str, s);
+    }
+
+    String operator+(String s) {
+        String temp;
+
+        strcpy(temp.str, str);
+        strcat(temp.str, s.str);
+
+        return temp;
+    }
+
+    void display() {
+        cout &lt;&lt; str;
+    }
+};
+
+int main() {
+    String s1("Hello ");
+    String s2("World");
+    String s3;
+
+    s3 = s1 + s2;
+
+    cout &lt;&lt; "Combined String = ";
+    s3.display();
+
+    return 0;
+}</code></pre>
+
+  <p><b>Output:</b> <code>Combined String = Hello World</code></p>
+</section>
+
+<section id="q7">
+  <h2>Q7. Conversion from One Class to Another</h2>
+  <div class="q">Write a program to demonstrate conversion from one class to another class.</div>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Meter {
+private:
+    float m;
+
+public:
+    Meter(float x = 0) {
+        m = x;
+    }
+
+    float getMeter() {
+        return m;
+    }
+};
+
+class Centimeter {
+private:
+    float cm;
+
+public:
+    Centimeter() {
+        cm = 0;
+    }
+
+    Centimeter(Meter obj) {
+        cm = obj.getMeter() * 100;
+    }
+
+    void display() {
+        cout &lt;&lt; "Centimeter = " &lt;&lt; cm &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Meter m1(5);
+
+    Centimeter c1;
+    c1 = m1;
+
+    c1.display();
+
+    return 0;
+}</code></pre>
+
+  <p><b>Output:</b> <code>Centimeter = 500</code></p>
+</section>
+
+<section id="q8">
+  <h2>Q8. Container Class and Function Template</h2>
+  <div class="q">What is container class? Write a program using function template to find the largest number among given three numbers.</div>
+
+  <p>A <b>container class</b> is a class that contains an object of another class as a data member. It represents a <b>has-a relationship</b> and is also called composition.</p>
+
+<pre><code>class Engine {
+};
+
+class Car {
+    Engine e;
+};</code></pre>
+
+  <h3>Function Template Program</h3>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class T&gt;
+T largest(T a, T b, T c)
+{
+    T max = a;
+
+    if (b &gt; max)
+        max = b;
+
+    if (c &gt; max)
+        max = c;
+
+    return max;
+}
+
+int main()
+{
+    int a, b, c;
+
+    cout &lt;&lt; "Enter three numbers: ";
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+    cout &lt;&lt; "Largest number = "
+         &lt;&lt; largest(a, b, c);
+
+    return 0;
+}</code></pre>
+
+  <div class="examline"><b>Note:</b> <code>T</code> is only a name. You could use <code>TTT</code>, <code>Type</code>, etc., but <code>T</code> is the standard exam-friendly form.</div>
+</section>
+
+<section id="q9">
+  <h2>Q9. Abstract Base Class, Virtual Function and Polymorphism</h2>
+  <div class="q">What is abstract base class? Explain virtual function and polymorphism with example.</div>
+
+  <h3>Abstract Base Class</h3>
+  <p>An <b>abstract base class</b> is a class that contains at least one pure virtual function. We cannot create an object of an abstract class directly.</p>
+
+<pre><code>class Shape {
+public:
+    virtual void draw() = 0;
+};</code></pre>
+
+  <h3>Virtual Function</h3>
+  <p>A <b>virtual function</b> is declared using the keyword <code>virtual</code> in a base class. It allows the derived version of the function to be called through a base-class pointer or reference.</p>
+
+  <h3>Polymorphism</h3>
+  <p><b>Polymorphism</b> means one interface having many forms.</p>
+  <ul>
+    <li><b>Compile-time:</b> function overloading, operator overloading.</li>
+    <li><b>Run-time:</b> virtual functions / overriding.</li>
+  </ul>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    virtual void sound() {
+        cout &lt;&lt; "Animal sound" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal {
+public:
+    void sound() {
+        cout &lt;&lt; "Dog barks" &lt;&lt; endl;
+    }
+};
+
+class Cat : public Animal {
+public:
+    void sound() {
+        cout &lt;&lt; "Cat meows" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Animal *p;
+    Dog d;
+    Cat c;
+
+    p = &amp;d;
+    p-&gt;sound();
+
+    p = &amp;c;
+    p-&gt;sound();
+
+    return 0;
+}</code></pre>
+</section>
+
+<section id="q10">
+  <h2>Q10. Public, Protected and Private Members</h2>
+  <div class="q">Differentiate between public, protected and private class members with example.</div>
+
+  <table>
+    <tr>
+      <th>Access Specifier</th>
+      <th>Inside Same Class</th>
+      <th>Derived Class</th>
+      <th>Outside Class</th>
+    </tr>
+    <tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>protected</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>private</td><td>Yes</td><td>No</td><td>No</td></tr>
+  </table>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+public:
+    int a;
+
+protected:
+    int b;
+
+private:
+    int c;
+
+public:
+    void setValues() {
+        a = 10;
+        b = 20;
+        c = 30;
+    }
+};
+
+class Derived : public Base {
+public:
+    void show() {
+        cout &lt;&lt; a &lt;&lt; endl;   // allowed
+        cout &lt;&lt; b &lt;&lt; endl;   // allowed
+        // cout &lt;&lt; c;          // not allowed
+    }
+};</code></pre>
+
+  <p><b>Summary:</b> Public has the least restriction, protected is accessible in derived classes, and private has the highest restriction.</p>
+</section>
+
+<section id="short">
+  <h2>Short Notes (Any Two)</h2>
+
+  <h3>(a) <code>this</code> Pointer</h3>
+  <p><code>this</code> is a special pointer that points to the current object.</p>
+<pre><code>class Student {
+    int age;
+
+public:
+    void setAge(int age) {
+        this-&gt;age = age;
+    }
+};</code></pre>
+
+  <h3>(b) Class Template</h3>
+  <p>A <b>class template</b> allows one class to work with different data types.</p>
+<pre><code>template &lt;class T&gt;
+class Test {
+    T value;
+
+public:
+    Test(T v) {
+        value = v;
+    }
+
+    void display() {
+        cout &lt;&lt; value;
+    }
+};</code></pre>
+
+  <h3>(c) Encapsulation</h3>
+  <p><b>Encapsulation</b> means combining data and functions inside a class and restricting direct access to data.</p>
+<pre><code>class Account {
+private:
+    int balance;
+
+public:
+    void setBalance(int b) {
+        balance = b;
+    }
+
+    int getBalance() {
+        return balance;
+    }
+};</code></pre>
+</section>
+
+</main>
+
+<footer>
+  C++ OOP Exam Notes — simple revision format.
+</footer>
 </body>
 </html>
