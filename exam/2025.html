@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ OOP Exam Answers — Questions 1–12</title>
+  <style>
+    :root{
+      --bg:#f5f7fb; --paper:#fff; --text:#1f2937; --muted:#667085;
+      --accent:#3454d1; --border:#dfe3eb; --code:#f3f5f8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .page{max-width:1000px;margin:32px auto;background:var(--paper);padding:48px 56px;border-radius:14px;box-shadow:0 6px 28px rgba(0,0,0,.07)}
+    h1{margin:0 0 8px;font-size:32px;color:#172033}
+    h2{margin-top:44px;padding-bottom:8px;border-bottom:2px solid var(--border);color:#1f3158}
+    h3{margin-top:26px;color:#2c426f}
+    p{margin:10px 0}
+    ul,ol{margin-top:8px}
+    code{font-family:Consolas,"Courier New",monospace}
+    pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;white-space:pre;line-height:1.45}
+    .diagram{font-family:Consolas,"Courier New",monospace;background:#fafafa;border:1px dashed var(--border);padding:14px;border-radius:8px;white-space:pre;overflow-x:auto}
+    .formula{text-align:center;font-weight:700;margin:14px 0}
+    .note{background:#eef3ff;border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;margin:14px 0}
+    .footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+    @media print{
+      body{background:#fff}
+      .page{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:24px}
+      h2,h3{break-after:avoid}
+      pre,.diagram,.note{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <h1>C++ Object-Oriented Programming — Complete Exam Answers</h1>
+  <p><strong>Questions 1–12</strong></p>
+
+  <h2>1(a). Explain nesting of member function with suitable example.</h2>
+  <p><strong>Nesting of member functions</strong> means calling one member function of a class from another member function of the same class.</p>
+  <p>A member function can directly call another member function without using an object name.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Number
+{
+    int num;
+
+public:
+    void input()
+    {
+        cout &lt;&lt; "Enter a number: ";
+        cin &gt;&gt; num;
+    }
+
+    int square()
+    {
+        return num * num;
+    }
+
+    void display()
+    {
+        cout &lt;&lt; "Square = " &lt;&lt; square() &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Number n;
+    n.input();
+    n.display();
+
+    return 0;
+}</code></pre>
+  <p>Here, <code>display()</code> calls the member function <code>square()</code>. Hence, nesting of member functions is illustrated.</p>
+
+  <h2>1(b). Write an OOP to add two objects of class named Time by passing objects as argument.</h2>
+  <p>The <code>Time</code> class contains hour, minute and second as private data members.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Time
+{
+private:
+    int hour;
+    int minute;
+    int second;
+
+public:
+    void input()
+    {
+        cout &lt;&lt; "Enter hour, minute and second: ";
+        cin &gt;&gt; hour &gt;&gt; minute &gt;&gt; second;
+    }
+
+    void add(Time t1, Time t2)
+    {
+        second = t1.second + t2.second;
+        minute = t1.minute + t2.minute;
+        hour = t1.hour + t2.hour;
+
+        if (second &gt;= 60)
+        {
+            minute += second / 60;
+            second = second % 60;
+        }
+
+        if (minute &gt;= 60)
+        {
+            hour += minute / 60;
+            minute = minute % 60;
+        }
+    }
+
+    void display()
+    {
+        cout &lt;&lt; hour &lt;&lt; " hours "
+             &lt;&lt; minute &lt;&lt; " minutes "
+             &lt;&lt; second &lt;&lt; " seconds" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Time t1, t2, t3;
+
+    cout &lt;&lt; "Enter first time:" &lt;&lt; endl;
+    t1.input();
+
+    cout &lt;&lt; "Enter second time:" &lt;&lt; endl;
+    t2.input();
+
+    t3.add(t1, t2);
+
+    cout &lt;&lt; "Total time = ";
+    t3.display();
+
+    return 0;
+}</code></pre>
+
+  <h2>2(a). What is operator overloading? What are the rules and restrictions?</h2>
+  <p><strong>Operator overloading</strong> is a feature of C++ that allows existing operators such as <code>+</code>, <code>-</code>, <code>*</code>, <code>==</code>, etc. to work with user-defined objects.</p>
+  <p>For example, two objects may be added as:</p>
+  <pre><code>c3 = c1 + c2;</code></pre>
+  <h3>Rules and restrictions</h3>
+  <ol>
+    <li>Only existing C++ operators can be overloaded.</li>
+    <li>At least one operand must be a user-defined type.</li>
+    <li>Operator precedence cannot be changed.</li>
+    <li>Operator associativity cannot be changed.</li>
+    <li>The number of operands cannot be changed.</li>
+    <li>The meaning of operators for built-in data types cannot be changed.</li>
+    <li>Operators such as <code>::</code>, <code>.</code>, <code>.*</code>, <code>?:</code>, and <code>sizeof</code> cannot be overloaded.</li>
+    <li>Operators <code>=</code>, <code>[]</code>, <code>()</code>, and <code>-&gt;</code> must be overloaded as member functions.</li>
+  </ol>
+
+  <h2>2(b). Write a program to overload - operator and find difference between two complex numbers.</h2>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Complex
+{
+private:
+    float real;
+    float imag;
+
+public:
+    void input()
+    {
+        cout &lt;&lt; "Enter real part: ";
+        cin &gt;&gt; real;
+
+        cout &lt;&lt; "Enter imaginary part: ";
+        cin &gt;&gt; imag;
+    }
+
+    Complex operator-(Complex c)
+    {
+        Complex temp;
+
+        temp.real = real - c.real;
+        temp.imag = imag - c.imag;
+
+        return temp;
+    }
+
+    void display()
+    {
+        if (imag &gt;= 0)
+            cout &lt;&lt; real &lt;&lt; " + " &lt;&lt; imag &lt;&lt; "i" &lt;&lt; endl;
+        else
+            cout &lt;&lt; real &lt;&lt; " - " &lt;&lt; -imag &lt;&lt; "i" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Complex c1, c2, c3;
+
+    cout &lt;&lt; "Enter first complex number:" &lt;&lt; endl;
+    c1.input();
+
+    cout &lt;&lt; "Enter second complex number:" &lt;&lt; endl;
+    c2.input();
+
+    c3 = c1 - c2;
+
+    cout &lt;&lt; "Difference = ";
+    c3.display();
+
+    return 0;
+}</code></pre>
+
+  <h2>3(a). What are different features of friend function? Write a program to find the largest number of two classes using friend function.</h2>
+  <p>A <strong>friend function</strong> is a non-member function that is allowed to access private and protected members of a class.</p>
+  <h3>Features</h3>
+  <ul>
+    <li>It is not a member of the class.</li>
+    <li>It can access private and protected members.</li>
+    <li>It is declared with the keyword <code>friend</code>.</li>
+    <li>It is normally defined outside the class.</li>
+    <li>It is called like an ordinary function.</li>
+    <li>It does not use the <code>this</code> pointer.</li>
+    <li>One friend function can be a friend of more than one class.</li>
+  </ul>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class B;
+
+class A
+{
+private:
+    int x;
+
+public:
+    void input()
+    {
+        cout &lt;&lt; "Enter value for class A: ";
+        cin &gt;&gt; x;
+    }
+
+    friend void largest(A, B);
+};
+
+class B
+{
+private:
+    int y;
+
+public:
+    void input()
+    {
+        cout &lt;&lt; "Enter value for class B: ";
+        cin &gt;&gt; y;
+    }
+
+    friend void largest(A, B);
+};
+
+void largest(A a, B b)
+{
+    if (a.x &gt; b.y)
+        cout &lt;&lt; a.x &lt;&lt; " is largest." &lt;&lt; endl;
+    else if (b.y &gt; a.x)
+        cout &lt;&lt; b.y &lt;&lt; " is largest." &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Both numbers are equal." &lt;&lt; endl;
+}
+
+int main()
+{
+    A a;
+    B b;
+
+    a.input();
+    b.input();
+
+    largest(a, b);
+
+    return 0;
+}</code></pre>
+
+  <h2>3(b). Write down significance of new and delete operator in C++ with proper examples.</h2>
+  <p>The <code>new</code> and <code>delete</code> operators are used for <strong>dynamic memory management</strong> in C++.</p>
+  <h3>new operator</h3>
+  <p><code>new</code> allocates memory at runtime and returns the address of the allocated memory.</p>
+  <pre><code>int *p;
+p = new int;
+*p = 50;</code></pre>
+  <h3>delete operator</h3>
+  <p><code>delete</code> releases memory that was allocated using <code>new</code>.</p>
+  <pre><code>delete p;</code></pre>
+  <p>For arrays:</p>
+  <pre><code>int *arr = new int[5];
+delete[] arr;</code></pre>
+
+  <h2>4. What are constructor and destructor? Explain overloaded constructor with suitable example.</h2>
+  <h3>Constructor</h3>
+  <p>A <strong>constructor</strong> is a special member function automatically called when an object is created.</p>
+  <ul>
+    <li>Its name is the same as the class name.</li>
+    <li>It has no return type.</li>
+    <li>It is used to initialize objects.</li>
+    <li>It can be overloaded.</li>
+  </ul>
+  <h3>Destructor</h3>
+  <p>A <strong>destructor</strong> is a special member function automatically called when an object is destroyed. Its name is preceded by <code>~</code>.</p>
+  <pre><code>class Test
+{
+public:
+    Test()
+    {
+        cout &lt;&lt; "Constructor called";
+    }
+
+    ~Test()
+    {
+        cout &lt;&lt; "Destructor called";
+    }
+};</code></pre>
+  <h3>Constructor Overloading</h3>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle
+{
+    int length, breadth;
+
+public:
+    Rectangle()
+    {
+        length = 0;
+        breadth = 0;
+    }
+
+    Rectangle(int x)
+    {
+        length = x;
+        breadth = x;
+    }
+
+    Rectangle(int l, int b)
+    {
+        length = l;
+        breadth = b;
+    }
+
+    void display()
+    {
+        cout &lt;&lt; "Area = " &lt;&lt; length * breadth &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Rectangle r1;
+    Rectangle r2(5);
+    Rectangle r3(5, 10);
+
+    r1.display();
+    r2.display();
+    r3.display();
+
+    return 0;
+}</code></pre>
+
+  <h2>5. Write an OOP to illustrate multiple inheritance.</h2>
+  <p><strong>Multiple inheritance</strong> occurs when a derived class inherits from two or more base classes.</p>
+  <div class="diagram">Class A     Class B
+    \       /
+     \     /
+      Class C</div>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Theory
+{
+protected:
+    int theoryMarks;
+
+public:
+    void getTheory()
+    {
+        cout &lt;&lt; "Enter theory marks: ";
+        cin &gt;&gt; theoryMarks;
+    }
+};
+
+class Practical
+{
+protected:
+    int practicalMarks;
+
+public:
+    void getPractical()
+    {
+        cout &lt;&lt; "Enter practical marks: ";
+        cin &gt;&gt; practicalMarks;
+    }
+};
+
+class Result : public Theory, public Practical
+{
+public:
+    void display()
+    {
+        int total = theoryMarks + practicalMarks;
+
+        cout &lt;&lt; "Theory Marks = " &lt;&lt; theoryMarks &lt;&lt; endl;
+        cout &lt;&lt; "Practical Marks = " &lt;&lt; practicalMarks &lt;&lt; endl;
+        cout &lt;&lt; "Total = " &lt;&lt; total &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Result r;
+
+    r.getTheory();
+    r.getPractical();
+    r.display();
+
+    return 0;
+}</code></pre>
+
+  <h2>6. What is virtual function and why is it needed? Explain with example.</h2>
+  <p>A <strong>virtual function</strong> is a base-class member function declared with the keyword <code>virtual</code> and redefined in a derived class.</p>
+  <p>It is used to achieve <strong>runtime polymorphism</strong> or <strong>late binding</strong>.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Base
+{
+public:
+    virtual void show()
+    {
+        cout &lt;&lt; "Base class function" &lt;&lt; endl;
+    }
+};
+
+class Derived : public Base
+{
+public:
+    void show()
+    {
+        cout &lt;&lt; "Derived class function" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Base *ptr;
+    Derived d;
+
+    ptr = &amp;d;
+    ptr-&gt;show();
+
+    return 0;
+}</code></pre>
+  <div class="note"><strong>Output:</strong> Derived class function</div>
+
+  <h2>7. Define inline function with examples, merits and demerits.</h2>
+  <p>An <strong>inline function</strong> is a function whose code may be expanded at the place where it is called, reducing normal function-call overhead.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+inline int square(int x)
+{
+    return x * x;
+}
+
+int main()
+{
+    cout &lt;&lt; "Square = " &lt;&lt; square(5);
+    return 0;
+}</code></pre>
+  <h3>Merits</h3>
+  <ul>
+    <li>Reduces function-call overhead.</li>
+    <li>Can improve speed for small functions.</li>
+    <li>Useful for frequently called functions.</li>
+  </ul>
+  <h3>Demerits</h3>
+  <ul>
+    <li>Large inline functions may increase program size.</li>
+    <li>The compiler may ignore the <code>inline</code> request.</li>
+    <li>Not suitable for large and complex functions.</li>
+  </ul>
+
+  <h2>8. Explain private and public access specifier used in class. Write a program to find simple interest by passing object in a function and returning object as well.</h2>
+  <h3>Private</h3>
+  <p>Members under <code>private</code> can only be accessed by member functions and friends of the class.</p>
+  <h3>Public</h3>
+  <p>Members under <code>public</code> can be accessed from outside the class using an object.</p>
+  <p class="formula">SI = (P × T × R) / 100</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Interest
+{
+private:
+    float principal;
+    float time;
+    float rate;
+    float si;
+
+public:
+    void input()
+    {
+        cout &lt;&lt; "Enter principal: ";
+        cin &gt;&gt; principal;
+
+        cout &lt;&lt; "Enter time: ";
+        cin &gt;&gt; time;
+
+        cout &lt;&lt; "Enter rate: ";
+        cin &gt;&gt; rate;
+    }
+
+    void display()
+    {
+        cout &lt;&lt; "Simple Interest = " &lt;&lt; si &lt;&lt; endl;
+    }
+
+    friend Interest calculate(Interest);
+};
+
+Interest calculate(Interest x)
+{
+    Interest temp;
+
+    temp.principal = x.principal;
+    temp.time = x.time;
+    temp.rate = x.rate;
+
+    temp.si = (x.principal * x.time * x.rate) / 100;
+
+    return temp;
+}
+
+int main()
+{
+    Interest i1, i2;
+
+    i1.input();
+    i2 = calculate(i1);
+    i2.display();
+
+    return 0;
+}</code></pre>
+
+  <h2>9. Discuss about default argument with example. Write a program to calculate area of rectangle and circle using function overloading.</h2>
+  <h3>Default Argument</h3>
+  <p>A <strong>default argument</strong> is a value automatically used by a function when no value is supplied for that parameter.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+void display(int x = 10)
+{
+    cout &lt;&lt; x &lt;&lt; endl;
+}
+
+int main()
+{
+    display();
+    display(20);
+
+    return 0;
+}</code></pre>
+  <p>Default arguments are generally specified from right to left.</p>
+  <pre><code>void show(int a, int b = 5, int c = 10);</code></pre>
+
+  <h3>Function Overloading Program</h3>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Area
+{
+public:
+    float calculate(float radius)
+    {
+        return 3.14159f * radius * radius;
+    }
+
+    float calculate(float length, float breadth)
+    {
+        return length * breadth;
+    }
+};
+
+int main()
+{
+    Area a;
+    float r, l, b;
+
+    cout &lt;&lt; "Enter radius of circle: ";
+    cin &gt;&gt; r;
+
+    cout &lt;&lt; "Area of circle = "
+         &lt;&lt; a.calculate(r) &lt;&lt; endl;
+
+    cout &lt;&lt; "Enter length and breadth: ";
+    cin &gt;&gt; l &gt;&gt; b;
+
+    cout &lt;&lt; "Area of rectangle = "
+         &lt;&lt; a.calculate(l, b) &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+
+  <h2>10. Explain hierarchy of stream classes. Write the syntax for functions that are used to open and close a file.</h2>
+  <p>C++ uses stream classes to perform input and output operations.</p>
+  <div class="diagram">               ios
+              /   \
+       istream     ostream
+           \       /
+            iostream
+
+File stream classes:
+ifstream  -> input from file
+ofstream  -> output to file
+fstream   -> input and output with file</div>
+  <p>Important stream classes include <code>ios</code>, <code>istream</code>, <code>ostream</code>, <code>iostream</code>, <code>ifstream</code>, <code>ofstream</code>, and <code>fstream</code>.</p>
+  <h3>Opening a file</h3>
+  <pre><code>ifstream fin("data.txt");
+
+ofstream fout("data.txt");
+
+ifstream fin;
+fin.open("data.txt");
+
+fstream file;
+file.open("data.txt", ios::in | ios::out);</code></pre>
+  <h3>Closing a file</h3>
+  <pre><code>fin.close();
+fout.close();
+file.close();</code></pre>
+
+  <h2>11. Explain various characteristics of Object-Oriented Programming.</h2>
+  <p>Object-Oriented Programming organizes programs around classes and objects.</p>
+  <ul>
+    <li><strong>Class:</strong> A user-defined data type combining data and functions.</li>
+    <li><strong>Object:</strong> An instance of a class.</li>
+    <li><strong>Encapsulation:</strong> Combining data and functions into a single unit.</li>
+    <li><strong>Data Hiding:</strong> Restricting direct access to internal data.</li>
+    <li><strong>Abstraction:</strong> Showing essential details while hiding implementation.</li>
+    <li><strong>Inheritance:</strong> Creating a new class from an existing class.</li>
+    <li><strong>Polymorphism:</strong> One interface with many forms.</li>
+    <li><strong>Dynamic Binding:</strong> Selecting the function at runtime.</li>
+    <li><strong>Message Passing:</strong> Objects communicate through function calls.</li>
+  </ul>
+
+  <h2>12. Write short notes on any TWO.</h2>
+
+  <h3>(a) Virtual Base Class</h3>
+  <p>A <strong>virtual base class</strong> is used to avoid duplication of a base class in multiple inheritance, especially in the diamond problem.</p>
+  <div class="diagram">        A
+       / \
+      B   C
+       \ /
+        D</div>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class A
+{
+public:
+    int x;
+};
+
+class B : virtual public A
+{
+};
+
+class C : virtual public A
+{
+};
+
+class D : public B, public C
+{
+};
+
+int main()
+{
+    D obj;
+
+    obj.x = 10;
+    cout &lt;&lt; obj.x;
+
+    return 0;
+}</code></pre>
+
+  <h3>(b) Class to Basic Type Conversion</h3>
+  <p>Class-to-basic conversion means converting a class object into a basic data type such as <code>int</code>, <code>float</code>, or <code>double</code>. It is generally done using a conversion function.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Number
+{
+    int x;
+
+public:
+    Number(int a)
+    {
+        x = a;
+    }
+
+    operator int()
+    {
+        return x;
+    }
+};
+
+int main()
+{
+    Number n(50);
+
+    int a;
+    a = n;
+
+    cout &lt;&lt; a;
+
+    return 0;
+}</code></pre>
+
+  <h3>(c) Template</h3>
+  <p>A <strong>template</strong> allows one function or class to work with different data types. It supports generic programming and reduces repeated code.</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class T&gt;
+T maximum(T a, T b)
+{
+    if (a &gt; b)
+        return a;
+    else
+        return b;
+}
+
+int main()
+{
+    cout &lt;&lt; maximum(10, 20) &lt;&lt; endl;
+    cout &lt;&lt; maximum(5.5, 2.5) &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+
+  <div class="footer">Complete C++ OOP Exam Answers — Questions 1–12</div>
+</main>
+</body>
+</html>
