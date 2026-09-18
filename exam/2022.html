@@ -3,335 +3,427 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C++ OOP Exam Notes</title>
+<title>C++ OOP Exam Solutions</title>
 <style>
   :root{
     --bg:#f6f8fb;
     --card:#ffffff;
-    --text:#172033;
-    --muted:#5c667a;
-    --line:#dfe5ee;
-    --accent:#275efe;
-    --code:#111827;
-    --codeText:#e5e7eb;
-    --soft:#eef3ff;
+    --text:#1f2937;
+    --muted:#64748b;
+    --accent:#2563eb;
+    --accent2:#0f172a;
+    --border:#dbe3ee;
+    --code:#0b1220;
+    --codeText:#e5eefc;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     margin:0;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
     line-height:1.65;
   }
   header{
-    background:linear-gradient(135deg,#172033,#275efe);
-    color:white;
-    padding:42px 20px;
+    background:linear-gradient(135deg,#0f172a,#1d4ed8);
+    color:#fff;
+    padding:54px 20px 42px;
   }
-  header .wrap, main{max-width:1050px;margin:auto}
-  h1{margin:0 0 8px;font-size:2.1rem}
-  header p{margin:0;opacity:.9}
+  .wrap{max-width:1100px;margin:0 auto}
+  h1{margin:0 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05}
+  .subtitle{margin:0;color:#dbeafe;font-size:1.05rem}
+  .layout{
+    max-width:1100px;
+    margin:26px auto 60px;
+    padding:0 18px;
+    display:grid;
+    grid-template-columns:260px minmax(0,1fr);
+    gap:24px;
+  }
   nav{
-    max-width:1050px;
-    margin:20px auto;
-    background:white;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:16px;
     position:sticky;
-    top:10px;
-    z-index:10;
-    box-shadow:0 8px 24px rgba(20,30,55,.08);
+    top:18px;
+    align-self:start;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 10px 30px rgba(15,23,42,.06);
   }
+  nav h3{margin:0 0 10px;font-size:1rem}
   nav a{
-    display:inline-block;
-    margin:5px 7px 5px 0;
-    padding:7px 11px;
-    border-radius:9px;
+    display:block;
+    color:#334155;
     text-decoration:none;
-    color:var(--accent);
-    background:var(--soft);
-    font-weight:700;
-    font-size:.92rem;
+    padding:7px 8px;
+    border-radius:8px;
+    font-size:.93rem;
   }
-  main{padding:0 20px 50px}
+  nav a:hover{background:#eff6ff;color:var(--accent)}
+  main{min-width:0}
   section{
     background:var(--card);
-    border:1px solid var(--line);
-    border-radius:16px;
-    margin:20px 0;
+    border:1px solid var(--border);
+    border-radius:18px;
     padding:26px;
-    box-shadow:0 5px 18px rgba(20,30,55,.05);
+    margin-bottom:22px;
+    box-shadow:0 8px 25px rgba(15,23,42,.05);
   }
-  h2{margin-top:0;color:#17307a}
-  h3{color:#22366a;margin-top:24px}
-  .q{
-    font-weight:700;
-    font-size:1.03rem;
-    border-left:4px solid var(--accent);
+  h2{
+    margin-top:0;
+    color:var(--accent2);
+    border-bottom:2px solid #e5e7eb;
+    padding-bottom:10px;
+  }
+  h3{color:#1e3a8a;margin-top:26px}
+  h4{margin-bottom:8px;color:#334155}
+  p{margin:10px 0}
+  ul{padding-left:22px}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:16px 0;
+    font-size:.95rem;
+  }
+  th,td{
+    border:1px solid var(--border);
     padding:10px 12px;
-    background:#f7f9ff;
-    border-radius:8px;
+    text-align:left;
+    vertical-align:top;
   }
-  .examline{
-    background:#fff8e8;
-    border:1px solid #f1d08c;
-    padding:10px 12px;
-    border-radius:8px;
-    margin:12px 0;
-  }
+  th{background:#eff6ff}
   pre{
     background:var(--code);
     color:var(--codeText);
     padding:16px;
     border-radius:12px;
     overflow:auto;
-    font-size:.93rem;
+    font-size:.9rem;
+    line-height:1.5;
   }
-  code{font-family:Consolas, "Courier New", monospace}
-  table{
-    width:100%;
-    border-collapse:collapse;
-    margin:14px 0;
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+  .note{
+    background:#eff6ff;
+    border-left:4px solid var(--accent);
+    padding:12px 14px;
+    border-radius:8px;
+    margin:12px 0;
   }
-  th,td{
-    border:1px solid var(--line);
-    padding:10px;
-    text-align:left;
+  .group-title{
+    background:#0f172a;
+    color:#fff;
+    border-radius:16px;
+    padding:18px 22px;
+    margin:6px 0 22px;
   }
-  th{background:#f0f4fb}
-  ul{padding-left:22px}
-  .small{color:var(--muted);font-size:.95rem}
-  footer{
-    max-width:1050px;
-    margin:0 auto 30px;
-    padding:0 20px;
-    color:var(--muted);
+  .output{
+    background:#f8fafc;
+    border:1px dashed #94a3b8;
+    padding:12px 14px;
+    border-radius:10px;
+    font-family:monospace;
+    white-space:pre-wrap;
+  }
+  .footer{
     text-align:center;
+    color:var(--muted);
+    padding:10px 20px 40px;
+  }
+  @media(max-width:820px){
+    .layout{grid-template-columns:1fr}
+    nav{position:relative;top:0}
   }
   @media print{
+    body{background:#fff}
+    header{background:#fff;color:#000;padding:20px 0;border-bottom:2px solid #000}
+    .subtitle{color:#333}
+    .layout{display:block;max-width:none;margin:0;padding:0}
     nav{display:none}
-    body{background:white}
-    section{box-shadow:none;break-inside:avoid}
-    header{background:white;color:black;border-bottom:2px solid #000}
+    section{box-shadow:none;border:1px solid #aaa;break-inside:avoid}
+    pre{white-space:pre-wrap}
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>C++ OOP Exam Questions & Answers</h1>
-    <p>Simple, exam-friendly answers with short C++ programs.</p>
+    <h1>C++ Object-Oriented Programming</h1>
+    <p class="subtitle">Complete exam-ready solutions for Group A and Group B</p>
   </div>
 </header>
 
+<div class="layout">
 <nav>
-  <a href="#q1">Q1 Operators</a>
-  <a href="#q2">Q2 Constructor</a>
-  <a href="#q3a">Q3(a) Class & Object</a>
-  <a href="#q3b">Q3(b) Inline</a>
-  <a href="#q4">Q4 Inheritance</a>
-  <a href="#q5">Q5 Array</a>
-  <a href="#q6">Q6 Operator +</a>
-  <a href="#q7">Q7 Class Conversion</a>
-  <a href="#q8">Q8 Template</a>
-  <a href="#q9">Q9 Polymorphism</a>
-  <a href="#q10">Q10 Access</a>
-  <a href="#short">Short Notes</a>
+  <h3>Contents</h3>
+  <a href="#q1">1. Operators & Function Overloading</a>
+  <a href="#q2">2. Constructors & Destructor</a>
+  <a href="#q3a">3(a). Class, Object & Employee</a>
+  <a href="#q3b">3(b). Inline Function</a>
+  <a href="#q4">4. Inheritance</a>
+  <a href="#q5">5. Array Sum & Average</a>
+  <a href="#q6">6. Operator Overloading (+)</a>
+  <a href="#q7">7. Class-to-Class Conversion</a>
+  <a href="#q8">8. Container Class & Template</a>
+  <a href="#q9">9. Abstract Class & Polymorphism</a>
+  <a href="#q10">10. Access Specifiers</a>
+  <a href="#q11">11. Short Notes</a>
 </nav>
 
 <main>
+  <div class="group-title"><strong>Group A</strong> — Answer any TWO questions</div>
 
-<section id="q1">
-  <h2>Q1. Operators in C++ and Function Overloading</h2>
-  <div class="q">List and explain different types of operators in C++. Explain function overloading with a suitable program.</div>
+  <section id="q1">
+    <h2>1. Types of Operators in C++ and Function Overloading</h2>
+    <p>An <strong>operator</strong> is a symbol that performs an operation on one or more operands.</p>
 
-  <h3>Types of Operators</h3>
-  <ol>
-    <li><b>Arithmetic:</b> <code>+ - * / %</code></li>
-    <li><b>Relational:</b> <code>== != &gt; &lt; &gt;= &lt;=</code></li>
-    <li><b>Logical:</b> <code>&amp;&amp; || !</code></li>
-    <li><b>Assignment:</b> <code>= += -= *= /= %=</code></li>
-    <li><b>Increment/Decrement:</b> <code>++ --</code></li>
-    <li><b>Bitwise:</b> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></li>
-    <li><b>Conditional:</b> <code>condition ? x : y</code></li>
-    <li><b>Special:</b> <code>sizeof, &, *, ::, ., -&gt;</code></li>
-  </ol>
+    <table>
+      <thead><tr><th>Type</th><th>Operators</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Arithmetic</td><td><code>+ - * / %</code></td><td><code>c = a + b;</code></td></tr>
+        <tr><td>Relational</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>a &gt; b</code></td></tr>
+        <tr><td>Logical</td><td><code>&amp;&amp; || !</code></td><td><code>a &amp;&amp; b</code></td></tr>
+        <tr><td>Assignment</td><td><code>= += -= *= /= %=</code></td><td><code>a += 5;</code></td></tr>
+        <tr><td>Increment / Decrement</td><td><code>++ --</code></td><td><code>a++;</code></td></tr>
+        <tr><td>Bitwise</td><td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td><td><code>a &lt;&lt; 1</code></td></tr>
+        <tr><td>Conditional</td><td><code>?:</code></td><td><code>max = a &gt; b ? a : b;</code></td></tr>
+        <tr><td>Special</td><td><code>sizeof , &amp; * ::</code></td><td><code>sizeof(a)</code></td></tr>
+      </tbody>
+    </table>
 
-  <h3>Function Overloading</h3>
-  <p>Function overloading means using the <b>same function name</b> with different parameter lists. It is a type of <b>compile-time polymorphism</b>.</p>
+    <h3>Function Overloading</h3>
+    <p>Function overloading means defining more than one function with the same name but with different parameter lists. The compiler decides which function to call from the number and type of arguments.</p>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
-class Addition {
+class Calculator
+{
 public:
-    int add(int a, int b) {
+    int add(int a, int b)
+    {
         return a + b;
     }
 
-    int add(int a, int b, int c) {
+    float add(float a, float b)
+    {
+        return a + b;
+    }
+
+    int add(int a, int b, int c)
+    {
         return a + b + c;
-    }
-
-    double add(double a, double b) {
-        return a + b;
     }
 };
 
-int main() {
-    Addition obj;
+int main()
+{
+    Calculator c;
 
-    cout &lt;&lt; obj.add(10, 20) &lt;&lt; endl;
-    cout &lt;&lt; obj.add(10, 20, 30) &lt;&lt; endl;
-    cout &lt;&lt; obj.add(5.5, 2.5) &lt;&lt; endl;
+    cout &lt;&lt; "Integer sum = " &lt;&lt; c.add(10, 20) &lt;&lt; endl;
+    cout &lt;&lt; "Float sum = " &lt;&lt; c.add(2.5f, 3.5f) &lt;&lt; endl;
+    cout &lt;&lt; "Three numbers sum = " &lt;&lt; c.add(10, 20, 30);
 
     return 0;
 }</code></pre>
 
-  <div class="examline"><b>Remember:</b> Function overloading is not the whole concept of polymorphism; it is one form of compile-time polymorphism.</div>
-</section>
+    <div class="output">Integer sum = 30
+Float sum = 6
+Three numbers sum = 60</div>
 
-<section id="q2">
-  <h2>Q2. Constructor and Destructor</h2>
-  <div class="q">What is constructor? List and explain different types of constructors supported by C++ with examples. Explain destructor with an example.</div>
+    <div class="note">Function overloading is an example of <strong>compile-time polymorphism</strong>.</div>
+  </section>
 
-  <p>A <b>constructor</b> is a special member function that is automatically called when an object is created. Its name is the same as the class name and it has no return type.</p>
+  <section id="q2">
+    <h2>2. Constructor, Types of Constructors and Destructor</h2>
 
-  <h3>Types of Constructors</h3>
+    <h3>Constructor</h3>
+    <p>A <strong>constructor</strong> is a special member function of a class that is automatically called when an object is created.</p>
+    <ul>
+      <li>Its name is the same as the class name.</li>
+      <li>It has no return type.</li>
+      <li>It is mainly used to initialize objects.</li>
+    </ul>
 
-  <p><b>1. Default Constructor</b> — takes no arguments.</p>
-<pre><code>class Student {
-    int age;
+    <h3>1. Default Constructor</h3>
+    <p>A constructor having no arguments is called a default constructor.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Student
+{
 public:
-    Student() {
-        age = 20;
+    Student()
+    {
+        cout &lt;&lt; "Default constructor called";
     }
-};</code></pre>
+};
 
-  <p><b>2. Parameterized Constructor</b> — takes one or more arguments.</p>
-<pre><code>class Student {
+int main()
+{
+    Student s;
+    return 0;
+}</code></pre>
+
+    <h3>2. Parameterized Constructor</h3>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Student
+{
     int age;
+
 public:
-    Student(int a) {
+    Student(int a)
+    {
         age = a;
     }
-};</code></pre>
 
-  <p><b>3. Copy Constructor</b> — creates a new object by copying another object.</p>
-<pre><code>class Number {
+    void display()
+    {
+        cout &lt;&lt; "Age = " &lt;&lt; age;
+    }
+};
+
+int main()
+{
+    Student s(20);
+    s.display();
+    return 0;
+}</code></pre>
+
+    <h3>3. Copy Constructor</h3>
+    <p>A copy constructor initializes one object using another object of the same class.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Number
+{
     int x;
+
 public:
-    Number(int a) {
+    Number(int a)
+    {
         x = a;
     }
 
-    Number(const Number &amp;n) {
+    Number(const Number &amp;n)
+    {
         x = n.x;
     }
-};</code></pre>
 
-  <p><b>4. Constructor with Default Arguments</b></p>
-<pre><code>class Test {
-    int a, b;
-public:
-    Test(int x = 10, int y = 20) {
-        a = x;
-        b = y;
+    void display()
+    {
+        cout &lt;&lt; x;
     }
-};</code></pre>
+};
 
-  <p><b>5. Dynamic Constructor</b> — allocates memory dynamically using <code>new</code>.</p>
-<pre><code>class Test {
+int main()
+{
+    Number n1(10);
+    Number n2(n1);
+    n2.display();
+    return 0;
+}</code></pre>
+
+    <h3>4. Dynamic Constructor</h3>
+    <p>A constructor can dynamically allocate memory while creating an object.</p>
+<pre><code>class Test
+{
     int *p;
+
 public:
-    Test() {
+    Test()
+    {
         p = new int;
-        *p = 50;
     }
 };</code></pre>
 
-  <h3>Destructor</h3>
-  <p>A <b>destructor</b> is automatically called when an object is destroyed. Its name is the class name preceded by <code>~</code>.</p>
+    <h3>Destructor</h3>
+    <p>A <strong>destructor</strong> is a special member function that is automatically called when an object is destroyed. Its name is the class name preceded by <code>~</code>.</p>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
-class Test {
+class Demo
+{
 public:
-    Test() {
+    Demo()
+    {
         cout &lt;&lt; "Constructor called" &lt;&lt; endl;
     }
 
-    ~Test() {
-        cout &lt;&lt; "Destructor called" &lt;&lt; endl;
+    ~Demo()
+    {
+        cout &lt;&lt; "Destructor called";
     }
 };
 
-int main() {
-    Test t;
+int main()
+{
+    Demo d;
     return 0;
 }</code></pre>
-</section>
 
-<section id="q3a">
-  <h2>Q3(a). Class and Object</h2>
-  <div class="q">What do you mean by class and object? Create a class named Employee with data members ID, name, position and salary. Write functions to initialize and display them.</div>
+    <div class="output">Constructor called
+Destructor called</div>
+  </section>
 
-  <p>A <b>class</b> is a user-defined data type that groups data members and member functions together.</p>
-  <p>An <b>object</b> is an instance of a class.</p>
+  <section id="q3a">
+    <h2>3(a). Class, Object and Employee Program</h2>
+    <p>A <strong>class</strong> is a user-defined data type that combines data members and member functions into one unit.</p>
+    <p>An <strong>object</strong> is an instance of a class. Example: <code>Employee e;</code></p>
 
 <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
 using namespace std;
 
-class Employee {
+class Employee
+{
 private:
     int ID;
-    char name[30];
-    char position[30];
+    string name;
+    string position;
     float salary;
 
 public:
-    void initialize() {
+    void initialize()
+    {
         cout &lt;&lt; "Enter ID: ";
         cin &gt;&gt; ID;
 
-        cout &lt;&lt; "Enter Name: ";
+        cout &lt;&lt; "Enter name: ";
         cin &gt;&gt; name;
 
-        cout &lt;&lt; "Enter Position: ";
+        cout &lt;&lt; "Enter position: ";
         cin &gt;&gt; position;
 
-        cout &lt;&lt; "Enter Salary: ";
+        cout &lt;&lt; "Enter salary: ";
         cin &gt;&gt; salary;
     }
 
-    void display() {
-        cout &lt;&lt; "ID: " &lt;&lt; ID &lt;&lt; endl;
-        cout &lt;&lt; "Name: " &lt;&lt; name &lt;&lt; endl;
-        cout &lt;&lt; "Position: " &lt;&lt; position &lt;&lt; endl;
-        cout &lt;&lt; "Salary: " &lt;&lt; salary &lt;&lt; endl;
+    void display()
+    {
+        cout &lt;&lt; "\nEmployee Information" &lt;&lt; endl;
+        cout &lt;&lt; "ID       : " &lt;&lt; ID &lt;&lt; endl;
+        cout &lt;&lt; "Name     : " &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; "Position : " &lt;&lt; position &lt;&lt; endl;
+        cout &lt;&lt; "Salary   : " &lt;&lt; salary &lt;&lt; endl;
     }
 };
 
-int main() {
+int main()
+{
     Employee e;
-
     e.initialize();
     e.display();
-
     return 0;
 }</code></pre>
+  </section>
 
-  <p class="small">Simple exam version: <code>cin &gt;&gt; name</code> reads one word only, which is fine for a basic exam program.</p>
-</section>
-
-<section id="q3b">
-  <h2>Q3(b). Inline Function</h2>
-  <div class="q">Explain inline function with example.</div>
-
-  <p>An <b>inline function</b> is a function whose code may be inserted directly at the place where the function is called. It is generally used for small functions and can reduce function-call overhead.</p>
+  <section id="q3b">
+    <h2>3(b). Inline Function</h2>
+    <p>An <strong>inline function</strong> is a function whose code may be inserted directly at the place where it is called. It is declared using the <code>inline</code> keyword and is suitable for small, frequently called functions.</p>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
@@ -347,77 +439,74 @@ int main()
     return 0;
 }</code></pre>
 
-  <p><b>Output:</b> <code>Square = 25</code></p>
-</section>
+    <div class="output">Square = 25</div>
+  </section>
 
-<section id="q4">
-  <h2>Q4. Inheritance</h2>
-  <div class="q">What do you mean by inheritance? Explain types of inheritance with example.</div>
+  <div class="group-title"><strong>Group B</strong> — Answer any SEVEN questions</div>
 
-  <p><b>Inheritance</b> is an OOP feature in which a new class acquires properties and functions of an existing class.</p>
-  <p>Existing class = <b>Base class</b>, new class = <b>Derived class</b>.</p>
+  <section id="q4">
+    <h2>4. Inheritance and Types of Inheritance</h2>
+    <p><strong>Inheritance</strong> is the mechanism by which one class acquires the properties and functions of another class. The existing class is called the <strong>base class</strong> and the new class is called the <strong>derived class</strong>.</p>
 
-  <h3>Types</h3>
-  <ul>
-    <li><b>Single:</b> one derived class inherits one base class.</li>
-    <li><b>Multiple:</b> one derived class inherits two or more base classes.</li>
-    <li><b>Multilevel:</b> a class inherits from a derived class.</li>
-    <li><b>Hierarchical:</b> multiple derived classes inherit one base class.</li>
-    <li><b>Hybrid:</b> combination of two or more inheritance types.</li>
-  </ul>
+    <h3>1. Single Inheritance</h3>
+<pre><code>class A
+{
+public:
+    void showA() {}
+};
+
+class B : public A
+{
+};</code></pre>
+
+    <h3>2. Multilevel Inheritance</h3>
+<pre><code>class A {};
+class B : public A {};
+class C : public B {};</code></pre>
+
+    <h3>3. Multiple Inheritance</h3>
+<pre><code>class A {};
+class B {};
+class C : public A, public B {};</code></pre>
+
+    <h3>4. Hierarchical Inheritance</h3>
+<pre><code>class A {};
+class B : public A {};
+class C : public A {};</code></pre>
+
+    <h3>5. Hybrid Inheritance</h3>
+    <p>Hybrid inheritance is a combination of two or more forms of inheritance.</p>
+  </section>
+
+  <section id="q5">
+    <h2>5. Object-Oriented Program for Array Sum and Average</h2>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
-class Animal {
-public:
-    void eat() {
-        cout &lt;&lt; "Eating" &lt;&lt; endl;
-    }
-};
-
-class Dog : public Animal {
-public:
-    void bark() {
-        cout &lt;&lt; "Barking" &lt;&lt; endl;
-    }
-};
-
-int main() {
-    Dog d;
-    d.eat();
-    d.bark();
-
-    return 0;
-}</code></pre>
-</section>
-
-<section id="q5">
-  <h2>Q5. Sum and Average of Array</h2>
-  <div class="q">Write an object-oriented program to initialize an integer array of size 10 and find sum and average of array elements.</div>
-
-<pre><code>#include &lt;iostream&gt;
-using namespace std;
-
-class Array {
+class Array
+{
 private:
     int a[10];
-    int sum;
 
 public:
-    void input() {
-        cout &lt;&lt; "Enter 10 integers:" &lt;&lt; endl;
+    void input()
+    {
+        cout &lt;&lt; "Enter 10 numbers:" &lt;&lt; endl;
 
-        for (int i = 0; i &lt; 10; i++) {
+        for (int i = 0; i &lt; 10; i++)
+        {
             cin &gt;&gt; a[i];
         }
     }
 
-    void calculate() {
-        sum = 0;
+    void calculate()
+    {
+        int sum = 0;
 
-        for (int i = 0; i &lt; 10; i++) {
-            sum = sum + a[i];
+        for (int i = 0; i &lt; 10; i++)
+        {
+            sum += a[i];
         }
 
         float average = sum / 10.0;
@@ -427,130 +516,131 @@ public:
     }
 };
 
-int main() {
+int main()
+{
     Array obj;
-
     obj.input();
     obj.calculate();
-
     return 0;
 }</code></pre>
-</section>
 
-<section id="q6">
-  <h2>Q6. Overloading Binary + Operator</h2>
-  <div class="q">Write a program to add two strings "Hello" and "World" by overloading binary + operator.</div>
+    <div class="output">Input: 1 2 3 4 5 6 7 8 9 10
+
+Sum = 55
+Average = 5.5</div>
+  </section>
+
+  <section id="q6">
+    <h2>6. Add “Hello” and “World” by Overloading Binary + Operator</h2>
 
 <pre><code>#include &lt;iostream&gt;
-#include &lt;cstring&gt;
+#include &lt;string&gt;
 using namespace std;
 
-class String {
+class String
+{
 private:
-    char str[50];
+    string str;
 
 public:
-    String(const char s[] = "") {
-        strcpy(str, s);
+    String(string s = "")
+    {
+        str = s;
     }
 
-    String operator+(String s) {
+    String operator+(String s)
+    {
         String temp;
-
-        strcpy(temp.str, str);
-        strcat(temp.str, s.str);
-
+        temp.str = str + " " + s.str;
         return temp;
     }
 
-    void display() {
+    void display()
+    {
         cout &lt;&lt; str;
     }
 };
 
-int main() {
-    String s1("Hello ");
+int main()
+{
+    String s1("Hello");
     String s2("World");
     String s3;
 
     s3 = s1 + s2;
-
-    cout &lt;&lt; "Combined String = ";
     s3.display();
 
     return 0;
 }</code></pre>
 
-  <p><b>Output:</b> <code>Combined String = Hello World</code></p>
-</section>
+    <div class="output">Hello World</div>
+    <p>The expression <code>s1 + s2</code> is internally interpreted as <code>s1.operator+(s2)</code>.</p>
+  </section>
 
-<section id="q7">
-  <h2>Q7. Conversion from One Class to Another</h2>
-  <div class="q">Write a program to demonstrate conversion from one class to another class.</div>
+  <section id="q7">
+    <h2>7. Conversion from One Class to Another Class</h2>
+    <p>Class-to-class conversion means converting an object of one class into an object of another class.</p>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
-class Meter {
+class Meter
+{
 private:
     float m;
 
 public:
-    Meter(float x = 0) {
+    Meter(float x)
+    {
         m = x;
     }
 
-    float getMeter() {
+    float getMeter()
+    {
         return m;
     }
 };
 
-class Centimeter {
+class Centimeter
+{
 private:
     float cm;
 
 public:
-    Centimeter() {
+    Centimeter()
+    {
         cm = 0;
     }
 
-    Centimeter(Meter obj) {
-        cm = obj.getMeter() * 100;
+    Centimeter(Meter m)
+    {
+        cm = m.getMeter() * 100;
     }
 
-    void display() {
-        cout &lt;&lt; "Centimeter = " &lt;&lt; cm &lt;&lt; endl;
+    void display()
+    {
+        cout &lt;&lt; "Centimeter = " &lt;&lt; cm;
     }
 };
 
-int main() {
-    Meter m1(5);
-
-    Centimeter c1;
-    c1 = m1;
-
-    c1.display();
-
+int main()
+{
+    Meter m(5);
+    Centimeter c = m;
+    c.display();
     return 0;
 }</code></pre>
 
-  <p><b>Output:</b> <code>Centimeter = 500</code></p>
-</section>
+    <div class="output">Centimeter = 500</div>
+  </section>
 
-<section id="q8">
-  <h2>Q8. Container Class and Function Template</h2>
-  <div class="q">What is container class? Write a program using function template to find the largest number among given three numbers.</div>
+  <section id="q8">
+    <h2>8. Container Class and Function Template</h2>
 
-  <p>A <b>container class</b> is a class that contains an object of another class as a data member. It represents a <b>has-a relationship</b> and is also called composition.</p>
+    <h3>Container Class</h3>
+    <p>A <strong>container class</strong> is a class used to contain and manage a collection of objects or values. Common C++ Standard Library container classes include <code>vector</code>, <code>list</code>, <code>set</code>, and <code>map</code>.</p>
 
-<pre><code>class Engine {
-};
-
-class Car {
-    Engine e;
-};</code></pre>
-
-  <h3>Function Template Program</h3>
+    <h3>Function Template to Find Largest of Three Numbers</h3>
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
@@ -570,101 +660,118 @@ T largest(T a, T b, T c)
 
 int main()
 {
-    int a, b, c;
+    cout &lt;&lt; "Largest integer = "
+         &lt;&lt; largest(10, 25, 15) &lt;&lt; endl;
 
-    cout &lt;&lt; "Enter three numbers: ";
-    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
-
-    cout &lt;&lt; "Largest number = "
-         &lt;&lt; largest(a, b, c);
+    cout &lt;&lt; "Largest float = "
+         &lt;&lt; largest(2.5, 8.4, 5.6) &lt;&lt; endl;
 
     return 0;
 }</code></pre>
 
-  <div class="examline"><b>Note:</b> <code>T</code> is only a name. You could use <code>TTT</code>, <code>Type</code>, etc., but <code>T</code> is the standard exam-friendly form.</div>
-</section>
+    <div class="output">Largest integer = 25
+Largest float = 8.4</div>
+  </section>
 
-<section id="q9">
-  <h2>Q9. Abstract Base Class, Virtual Function and Polymorphism</h2>
-  <div class="q">What is abstract base class? Explain virtual function and polymorphism with example.</div>
+  <section id="q9">
+    <h2>9. Abstract Base Class, Virtual Function and Polymorphism</h2>
 
-  <h3>Abstract Base Class</h3>
-  <p>An <b>abstract base class</b> is a class that contains at least one pure virtual function. We cannot create an object of an abstract class directly.</p>
+    <h3>Abstract Base Class</h3>
+    <p>A class containing at least one <strong>pure virtual function</strong> is called an abstract base class.</p>
+<pre><code>virtual void show() = 0;</code></pre>
 
-<pre><code>class Shape {
-public:
-    virtual void draw() = 0;
-};</code></pre>
+    <h3>Virtual Function</h3>
+    <p>A virtual function is declared using the keyword <code>virtual</code>. It allows a derived-class implementation to be called through a base-class pointer or reference.</p>
 
-  <h3>Virtual Function</h3>
-  <p>A <b>virtual function</b> is declared using the keyword <code>virtual</code> in a base class. It allows the derived version of the function to be called through a base-class pointer or reference.</p>
-
-  <h3>Polymorphism</h3>
-  <p><b>Polymorphism</b> means one interface having many forms.</p>
-  <ul>
-    <li><b>Compile-time:</b> function overloading, operator overloading.</li>
-    <li><b>Run-time:</b> virtual functions / overriding.</li>
-  </ul>
+    <h3>Polymorphism</h3>
+    <p>Polymorphism means <strong>one interface having many forms</strong>. It can be compile-time polymorphism or run-time polymorphism.</p>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
-class Animal {
+class Shape
+{
 public:
-    virtual void sound() {
-        cout &lt;&lt; "Animal sound" &lt;&lt; endl;
+    virtual void area() = 0;
+};
+
+class Rectangle : public Shape
+{
+private:
+    int length, breadth;
+
+public:
+    Rectangle(int l, int b)
+    {
+        length = l;
+        breadth = b;
+    }
+
+    void area()
+    {
+        cout &lt;&lt; "Rectangle area = "
+             &lt;&lt; length * breadth &lt;&lt; endl;
     }
 };
 
-class Dog : public Animal {
+class Square : public Shape
+{
+private:
+    int side;
+
 public:
-    void sound() {
-        cout &lt;&lt; "Dog barks" &lt;&lt; endl;
+    Square(int s)
+    {
+        side = s;
+    }
+
+    void area()
+    {
+        cout &lt;&lt; "Square area = "
+             &lt;&lt; side * side &lt;&lt; endl;
     }
 };
 
-class Cat : public Animal {
-public:
-    void sound() {
-        cout &lt;&lt; "Cat meows" &lt;&lt; endl;
-    }
-};
+int main()
+{
+    Rectangle r(10, 5);
+    Square s(4);
 
-int main() {
-    Animal *p;
-    Dog d;
-    Cat c;
+    Shape *p;
 
-    p = &amp;d;
-    p-&gt;sound();
+    p = &amp;r;
+    p-&gt;area();
 
-    p = &amp;c;
-    p-&gt;sound();
+    p = &amp;s;
+    p-&gt;area();
 
     return 0;
 }</code></pre>
-</section>
 
-<section id="q10">
-  <h2>Q10. Public, Protected and Private Members</h2>
-  <div class="q">Differentiate between public, protected and private class members with example.</div>
+    <div class="output">Rectangle area = 50
+Square area = 16</div>
+  </section>
 
-  <table>
-    <tr>
-      <th>Access Specifier</th>
-      <th>Inside Same Class</th>
-      <th>Derived Class</th>
-      <th>Outside Class</th>
-    </tr>
-    <tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-    <tr><td>protected</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-    <tr><td>private</td><td>Yes</td><td>No</td><td>No</td></tr>
-  </table>
+  <section id="q10">
+    <h2>10. Public, Protected and Private Class Members</h2>
+
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>Public</th><th>Protected</th><th>Private</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Same class</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Derived class</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Outside class</td><td>Yes</td><td>No</td><td>No</td></tr>
+        <tr><td>Accessible through object</td><td>Yes</td><td>No</td><td>No</td></tr>
+      </tbody>
+    </table>
 
 <pre><code>#include &lt;iostream&gt;
 using namespace std;
 
-class Base {
+class Base
+{
 public:
     int a;
 
@@ -673,78 +780,157 @@ protected:
 
 private:
     int c;
+};
 
+class Derived : public Base
+{
 public:
-    void setValues() {
-        a = 10;
-        b = 20;
-        c = 30;
+    void setData()
+    {
+        a = 10;   // allowed
+        b = 20;   // allowed
+
+        // c = 30;  // not allowed
     }
 };
 
-class Derived : public Base {
-public:
-    void show() {
-        cout &lt;&lt; a &lt;&lt; endl;   // allowed
-        cout &lt;&lt; b &lt;&lt; endl;   // allowed
-        // cout &lt;&lt; c;          // not allowed
-    }
-};</code></pre>
+int main()
+{
+    Derived d;
 
-  <p><b>Summary:</b> Public has the least restriction, protected is accessible in derived classes, and private has the highest restriction.</p>
-</section>
+    d.a = 100;       // allowed
 
-<section id="short">
-  <h2>Short Notes (Any Two)</h2>
+    // d.b = 200;    // not allowed
+    // d.c = 300;    // not allowed
 
-  <h3>(a) <code>this</code> Pointer</h3>
-  <p><code>this</code> is a special pointer that points to the current object.</p>
-<pre><code>class Student {
+    return 0;
+}</code></pre>
+
+    <ul>
+      <li><strong>Public:</strong> accessible from anywhere.</li>
+      <li><strong>Protected:</strong> accessible within the class and derived classes.</li>
+      <li><strong>Private:</strong> accessible only inside the class itself.</li>
+    </ul>
+  </section>
+
+  <section id="q11">
+    <h2>11. Short Notes</h2>
+
+    <h3>(a) <code>this</code> Pointer</h3>
+    <p><code>this</code> is a special pointer automatically available inside non-static member functions. It contains the address of the current object.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Student
+{
     int age;
 
 public:
-    void setAge(int age) {
+    void setAge(int age)
+    {
         this-&gt;age = age;
     }
-};</code></pre>
 
-  <h3>(b) Class Template</h3>
-  <p>A <b>class template</b> allows one class to work with different data types.</p>
-<pre><code>template &lt;class T&gt;
-class Test {
-    T value;
-
-public:
-    Test(T v) {
-        value = v;
+    void display()
+    {
+        cout &lt;&lt; "Age = " &lt;&lt; this-&gt;age;
     }
+};
 
-    void display() {
-        cout &lt;&lt; value;
-    }
-};</code></pre>
+int main()
+{
+    Student s;
+    s.setAge(20);
+    s.display();
+    return 0;
+}</code></pre>
 
-  <h3>(c) Encapsulation</h3>
-  <p><b>Encapsulation</b> means combining data and functions inside a class and restricting direct access to data.</p>
-<pre><code>class Account {
+    <h3>(b) Class Template</h3>
+    <p>A <strong>class template</strong> allows the same class to work with different data types.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class T&gt;
+class Number
+{
 private:
-    int balance;
+    T x;
 
 public:
-    void setBalance(int b) {
-        balance = b;
+    Number(T a)
+    {
+        x = a;
     }
 
-    int getBalance() {
+    void display()
+    {
+        cout &lt;&lt; x &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Number&lt;int&gt; n1(10);
+    Number&lt;float&gt; n2(5.5);
+
+    n1.display();
+    n2.display();
+
+    return 0;
+}</code></pre>
+
+    <div class="output">10
+5.5</div>
+
+    <h3>(c) Encapsulation</h3>
+    <p><strong>Encapsulation</strong> is the process of combining data and functions into one class and restricting direct access to the data.</p>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class BankAccount
+{
+private:
+    float balance;
+
+public:
+    void setBalance(float b)
+    {
+        if (b &gt;= 0)
+            balance = b;
+    }
+
+    float getBalance()
+    {
         return balance;
     }
-};</code></pre>
-</section>
+};
 
+int main()
+{
+    BankAccount a;
+
+    a.setBalance(5000);
+
+    cout &lt;&lt; "Balance = " &lt;&lt; a.getBalance();
+
+    return 0;
+}</code></pre>
+
+    <p>Advantages of encapsulation include data hiding, controlled access, improved security, and easier maintenance.</p>
+  </section>
+
+  <section>
+    <h2>High-Priority Revision Topics</h2>
+    <p>For exam preparation, pay special attention to constructors/destructors, inheritance types, operator overloading, function overloading, virtual functions and polymorphism, templates, access specifiers, and class/object programs.</p>
+  </section>
 </main>
+</div>
 
-<footer>
-  C++ OOP Exam Notes — simple revision format.
-</footer>
+<div class="footer">
+  C++ OOP Exam Solutions • Printable and mobile-friendly HTML
+</div>
 </body>
 </html>

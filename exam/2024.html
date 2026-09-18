@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ Exam Solved Questions</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f6f7fb;color:#1f2937;line-height:1.6;margin:0}.wrap{max-width:1000px;margin:30px auto;padding:0 20px}.hero{background:#1d4ed8;color:#fff;padding:28px;border-radius:14px}.group{margin-top:30px;background:#e8eefc;border-left:5px solid #1d4ed8;padding:12px 16px;border-radius:8px}.card{background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:22px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.04)}h2,h3{color:#123a8f}pre{background:#111827;color:#f9fafb;padding:15px;border-radius:9px;overflow-x:auto}code{font-family:Consolas,monospace}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dbe2ea;padding:9px;text-align:left}th{background:#eef3ff}.priority{background:#ecfdf5}@media print{body{background:white}.wrap{max-width:none;margin:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><h1>C++ Exam Solved Questions</h1><p>Complete exam-ready answers for Group A and Group B.</p></div>
+
+<h1 class="group">Group A</h1>
+
+<div class="card">
+<h2>1(a) What is operator overloading? What are its benefits? Explain with example.</h2>
+<p><b>Operator overloading</b> is a feature of C++ that allows an existing operator such as +, -, *, ==, etc. to perform operations on user-defined data types such as classes and objects.</p>
+<h3>Benefits</h3>
+<ol><li>Makes programs easier to read and understand.</li><li>Allows objects to be operated on like built-in data types.</li><li>Reduces the need for special function names.</li><li>Supports compile-time polymorphism.</li><li>Makes code shorter and more natural.</li></ol>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Complex {
+    int real, imag;
+public:
+    Complex(int r = 0, int i = 0) { real = r; imag = i; }
+
+    Complex operator + (Complex c) {
+        Complex temp;
+        temp.real = real + c.real;
+        temp.imag = imag + c.imag;
+        return temp;
+    }
+
+    void display() { cout &lt;&lt; real &lt;&lt; " + " &lt;&lt; imag &lt;&lt; "i"; }
+};
+
+int main() {
+    Complex c1(5, 3), c2(2, 4);
+    Complex c3 = c1 + c2;
+    c3.display();
+    return 0;
+}</code></pre>
+<p><b>Output:</b> 7 + 7i</p>
+</div>
+
+<div class="card">
+<h2>1(b) Write a program to overload "-" operator and find difference between two complex numbers.</h2>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Complex {
+    float real, imag;
+public:
+    void input() {
+        cout &lt;&lt; "Enter real part: "; cin &gt;&gt; real;
+        cout &lt;&lt; "Enter imaginary part: "; cin &gt;&gt; imag;
+    }
+
+    Complex operator - (Complex c) {
+        Complex temp;
+        temp.real = real - c.real;
+        temp.imag = imag - c.imag;
+        return temp;
+    }
+
+    void display() {
+        cout &lt;&lt; real;
+        if (imag &gt;= 0) cout &lt;&lt; " + " &lt;&lt; imag &lt;&lt; "i";
+        else cout &lt;&lt; " - " &lt;&lt; -imag &lt;&lt; "i";
+    }
+};
+
+int main() {
+    Complex c1, c2, c3;
+    cout &lt;&lt; "Enter first complex number:\n"; c1.input();
+    cout &lt;&lt; "\nEnter second complex number:\n"; c2.input();
+    c3 = c1 - c2;
+    cout &lt;&lt; "\nDifference = "; c3.display();
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>2(a) What is inheritance? What are its types? Explain any two with example.</h2>
+<p><b>Inheritance</b> is an OOP feature in which one class acquires the properties and functions of another class. The existing class is called the base/parent class and the new class is called the derived/child class.</p>
+<p><b>Types:</b> Single, Multiple, Multilevel, Hierarchical, Hybrid/Multipath.</p>
+<h3>Single inheritance</h3>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal {
+public:
+    void eat() { cout &lt;&lt; "Animal eats\n"; }
+};
+
+class Dog : public Animal {
+public:
+    void bark() { cout &lt;&lt; "Dog barks\n"; }
+};
+
+int main() {
+    Dog d;
+    d.eat();
+    d.bark();
+    return 0;
+}</code></pre>
+<h3>Multilevel inheritance</h3>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class A { public: void showA(){ cout &lt;&lt; "Class A\n"; } };
+class B : public A { public: void showB(){ cout &lt;&lt; "Class B\n"; } };
+class C : public B { public: void showC(){ cout &lt;&lt; "Class C\n"; } };
+
+int main() {
+    C obj;
+    obj.showA(); obj.showB(); obj.showC();
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>2(b) Add two objects of class “Time” passing objects as argument.</h2>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Time {
+private:
+    int hour, minute, second;
+public:
+    void input() {
+        cout &lt;&lt; "Enter hour: "; cin &gt;&gt; hour;
+        cout &lt;&lt; "Enter minute: "; cin &gt;&gt; minute;
+        cout &lt;&lt; "Enter second: "; cin &gt;&gt; second;
+    }
+
+    void add(Time t1, Time t2) {
+        second = t1.second + t2.second;
+        minute = t1.minute + t2.minute;
+        hour = t1.hour + t2.hour;
+
+        if (second &gt;= 60) {
+            minute += second / 60;
+            second %= 60;
+        }
+        if (minute &gt;= 60) {
+            hour += minute / 60;
+            minute %= 60;
+        }
+    }
+
+    void display() {
+        cout &lt;&lt; hour &lt;&lt; " hours " &lt;&lt; minute &lt;&lt; " minutes " &lt;&lt; second &lt;&lt; " seconds";
+    }
+};
+
+int main() {
+    Time t1, t2, t3;
+    cout &lt;&lt; "Enter first time:\n"; t1.input();
+    cout &lt;&lt; "\nEnter second time:\n"; t2.input();
+    t3.add(t1, t2);
+    cout &lt;&lt; "\nTotal Time = "; t3.display();
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>3(a) Features of friend function. Convert meter to kilometer using friend function.</h2>
+<p>A <b>friend function</b> is not a member of a class but can access its private and protected members.</p>
+<ul><li>Declared using the keyword <code>friend</code>.</li><li>Usually defined outside the class.</li><li>Not a class member.</li><li>Can access private and protected members.</li><li>Called like a normal function.</li><li>Does not use the <code>this</code> pointer.</li></ul>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Distance {
+private:
+    float meter;
+public:
+    void input() {
+        cout &lt;&lt; "Enter distance in meter: ";
+        cin &gt;&gt; meter;
+    }
+    friend void convert(Distance);
+};
+
+void convert(Distance d) {
+    float km = d.meter / 1000.0;
+    cout &lt;&lt; "Distance in kilometer = " &lt;&lt; km &lt;&lt; " km";
+}
+
+int main() {
+    Distance d;
+    d.input();
+    convert(d);
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>3(b) Significance of new and delete operators in C++.</h2>
+<p><code>new</code> allocates memory dynamically during program execution, while <code>delete</code> releases dynamically allocated memory.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int *p = new int;
+    cout &lt;&lt; "Enter a number: ";
+    cin &gt;&gt; *p;
+    cout &lt;&lt; "Number = " &lt;&lt; *p;
+    delete p;
+    return 0;
+}</code></pre>
+<p>For arrays: <code>int *p = new int[10];</code> and release with <code>delete[] p;</code>.</p>
+</div>
+
+<h1 class="group">Group B</h1>
+
+<div class="card">
+<h2>4. What are constructor and destructor? Explain types of constructor.</h2>
+<p>A <b>constructor</b> is a special member function automatically called when an object is created. It has the same name as the class and no return type.</p>
+<p>A <b>destructor</b> is automatically called when an object is destroyed. Its name is the class name preceded by <code>~</code>.</p>
+<h3>Types of constructors</h3>
+<p><b>Default constructor</b></p>
+<pre><code>class Student {
+public:
+    Student() { cout &lt;&lt; "Default constructor"; }
+};</code></pre>
+<p><b>Parameterized constructor</b></p>
+<pre><code>class Student {
+    int age;
+public:
+    Student(int a) { age = a; }
+};</code></pre>
+<p><b>Copy constructor</b></p>
+<pre><code>Student(const Student &amp;s) { age = s.age; }</code></pre>
+<p><b>Dynamic constructor</b></p>
+<pre><code>class Test {
+    int *p;
+public:
+    Test() { p = new int; }
+    ~Test() { delete p; }
+};</code></pre>
+</div>
+
+<div class="card">
+<h2>5. Ambiguity in multipath inheritance and how to solve it.</h2>
+<p>Multipath inheritance occurs when a derived class receives the same base class through more than one path. This can create two copies of the same base class and cause ambiguity.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class A { public: void show(){ cout &lt;&lt; "Class A"; } };
+class B : virtual public A {};
+class C : virtual public A {};
+class D : public B, public C {};
+
+int main() {
+    D obj;
+    obj.show();
+    return 0;
+}</code></pre>
+<p>Using a <b>virtual base class</b> ensures only one common copy of class A exists.</p>
+</div>
+
+<div class="card">
+<h2>6. Explain template in C++. Find largest among 10 numbers using function template.</h2>
+<p>A <b>template</b> allows us to write generic functions or classes that work with different data types.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class T&gt;
+T largest(T a[], int size) {
+    T max = a[0];
+    for (int i = 1; i &lt; size; i++)
+        if (a[i] &gt; max) max = a[i];
+    return max;
+}
+
+int main() {
+    int a[10];
+    cout &lt;&lt; "Enter 10 numbers:\n";
+    for (int i = 0; i &lt; 10; i++) cin &gt;&gt; a[i];
+    cout &lt;&lt; "Largest number = " &lt;&lt; largest(a, 10);
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>7. What do you mean by conversion? Write a program using put() and get().</h2>
+<p><b>Type conversion</b> is the process of converting a value from one data type to another.</p>
+<p><b>Implicit:</b> <code>float x = 10;</code></p>
+<p><b>Explicit:</b> <code>float x = 10.5; int y = (int)x;</code></p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char ch;
+    cout &lt;&lt; "Enter text: ";
+    while (cin.get(ch)) {
+        if (ch == '\n') break;
+        cout.put(ch);
+    }
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>8. Explain access specifiers with proper examples.</h2>
+<table><tr><th>Specifier</th><th>Same class</th><th>Derived class</th><th>Outside class</th></tr><tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>protected</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>private</td><td>Yes</td><td>No directly</td><td>No</td></tr></table>
+<pre><code>class A {
+public:
+    int publicData;
+protected:
+    int protectedData;
+private:
+    int privateData;
+};</code></pre>
+<p><b>Public</b> members are accessible from anywhere. <b>Protected</b> members are accessible inside the class and derived classes. <b>Private</b> members are accessible only inside the class and by friends.</p>
+</div>
+
+<div class="card">
+<h2>9. Discuss default argument and its rules. Calculate area of circle using default arguments.</h2>
+<p>A <b>default argument</b> is a predefined value used when the caller does not supply that argument.</p>
+<ol><li>Usually specified in the function declaration.</li><li>Must be supplied from right to left.</li><li>Once a parameter has a default, parameters to its right must also have defaults.</li><li>A supplied value overrides the default.</li><li>A default value should normally be specified only once.</li></ol>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+double area(double r, double pi = 3.14159) {
+    return pi * r * r;
+}
+
+int main() {
+    double radius;
+    cout &lt;&lt; "Enter radius: ";
+    cin &gt;&gt; radius;
+    cout &lt;&lt; "Area of circle = " &lt;&lt; area(radius);
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>10. Explain various characteristics of Object-Oriented Programming.</h2>
+<ul><li><b>Class:</b> Blueprint used to create objects.</li><li><b>Object:</b> Instance of a class.</li><li><b>Encapsulation:</b> Combining data and functions into one unit.</li><li><b>Data hiding:</b> Restricting direct access to internal data.</li><li><b>Abstraction:</b> Showing essential details while hiding implementation.</li><li><b>Inheritance:</b> Acquiring properties of an existing class.</li><li><b>Polymorphism:</b> One name, many forms.</li><li><b>Dynamic binding:</b> Deciding function calls at runtime.</li><li><b>Message passing:</b> Objects communicate through member-function calls.</li></ul>
+<p>OOP improves modularity, security, code reuse, maintainability and flexibility.</p>
+</div>
+
+<div class="card">
+<h2>11(a) Short note: Namespace</h2>
+<p>A <b>namespace</b> creates a separate scope for identifiers and helps avoid naming conflicts.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+namespace First { int x = 10; }
+namespace Second { int x = 20; }
+
+int main() {
+    cout &lt;&lt; First::x &lt;&lt; endl;
+    cout &lt;&lt; Second::x;
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>11(b) Short note: Inline function</h2>
+<p>An <b>inline function</b> is a function for which the compiler may insert the function code directly at the point of call, reducing function-call overhead for small functions.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+inline int square(int x) { return x * x; }
+
+int main() {
+    cout &lt;&lt; square(5);
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>11(c) Short note: Early and late binding</h2>
+<p><b>Early binding</b> is performed at compile time and is also called static or compile-time binding.</p>
+<p><b>Late binding</b> is performed at runtime and is also called dynamic or runtime binding. It is commonly achieved using virtual functions.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Base {
+public:
+    virtual void show() { cout &lt;&lt; "Base"; }
+};
+
+class Derived : public Base {
+public:
+    void show() { cout &lt;&lt; "Derived"; }
+};
+
+int main() {
+    Base *p;
+    Derived d;
+    p = &amp;d;
+    p-&gt;show();
+    return 0;
+}</code></pre>
+</div>
+
+<div class="card priority"><h2>High-Priority Questions to Memorize</h2><p><b>Group A:</b> Operator overloading, complex subtraction, inheritance, Time object addition, friend function.</p><p><b>Group B:</b> Constructors/destructors, multipath inheritance, templates, access specifiers, default arguments, OOP characteristics.</p></div>
+
+</div>
+</body>
+</html>

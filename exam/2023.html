@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ OOP Exam Solutions</title>
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 30px;
+        color: #222;
+        background: #fff;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+    .subtitle {
+        text-align: center;
+        color: #555;
+        margin-bottom: 32px;
+    }
+    h2 {
+        margin-top: 40px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 6px;
+    }
+    h3 {
+        margin-top: 28px;
+    }
+    h4 {
+        margin-top: 20px;
+    }
+    code {
+        font-family: Consolas, Monaco, monospace;
+    }
+    pre {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 14px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+    }
+    th, td {
+        border: 1px solid #aaa;
+        padding: 8px 10px;
+        text-align: left;
+    }
+    th {
+        background: #f1f1f1;
+    }
+    ul, ol {
+        margin-top: 8px;
+    }
+    .question {
+        margin-bottom: 36px;
+    }
+    .note {
+        background: #f8f8f8;
+        border-left: 4px solid #555;
+        padding: 12px 16px;
+        margin: 16px 0;
+    }
+    @media print {
+        body {
+            max-width: none;
+            padding: 0.5in;
+        }
+        pre {
+            page-break-inside: avoid;
+        }
+        h2, h3 {
+            page-break-after: avoid;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>C++ Object-Oriented Programming</h1>
+<div class="subtitle">Exam-Ready Solutions</div>
+
+<div class="note">
+<strong>Exam pattern:</strong> Answer TWO questions from Group A and SEVEN questions from Group B.
+</div>
+
+<h2>Group A</h2>
+
+<div class="question">
+<h3>1. Operator Overloading</h3>
+
+<h4>Definition</h4>
+<p><strong>Operator overloading</strong> is the process of giving an existing C++ operator an additional meaning for user-defined data types such as classes.</p>
+
+<p>For example, the <code>+</code> operator normally adds numbers, but it can be overloaded to concatenate two string objects.</p>
+
+<h4>How is it done?</h4>
+<p>An operator is overloaded using a special member function called an <strong>operator function</strong>.</p>
+
+<pre><code>return_type operator symbol(arguments)
+{
+    // statements
+}</code></pre>
+
+<h4>Program to overload + to concatenate two strings</h4>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+class String
+{
+    char str[100];
+
+public:
+    void input()
+    {
+        cin.getline(str, 100);
+    }
+
+    void display()
+    {
+        cout &lt;&lt; str;
+    }
+
+    String operator+(String s)
+    {
+        String temp;
+
+        strcpy(temp.str, str);
+        strcat(temp.str, s.str);
+
+        return temp;
+    }
+};
+
+int main()
+{
+    String s1, s2, s3;
+
+    cout &lt;&lt; "Enter first string: ";
+    s1.input();
+
+    cout &lt;&lt; "Enter second string: ";
+    s2.input();
+
+    s3 = s1 + s2;
+
+    cout &lt;&lt; "Concatenated string: ";
+    s3.display();
+
+    return 0;
+}</code></pre>
+
+<h4>Output</h4>
+<pre><code>Enter first string: Hello
+Enter second string: World
+Concatenated string: HelloWorld</code></pre>
+</div>
+
+<div class="question">
+<h3>2. Constructor and Destructor</h3>
+
+<h4>Constructor</h4>
+<p>A <strong>constructor</strong> is a special member function of a class that is automatically called when an object is created.</p>
+
+<ul>
+<li>Same name as the class.</li>
+<li>Has no return type.</li>
+<li>Used to initialize data members.</li>
+<li>Called automatically when an object is created.</li>
+<li>Can be overloaded.</li>
+</ul>
+
+<h4>Destructor</h4>
+<p>A <strong>destructor</strong> is a special member function that is automatically called when an object is destroyed.</p>
+
+<ul>
+<li>Same name as the class preceded by <code>~</code>.</li>
+<li>Has no return type.</li>
+<li>Takes no arguments.</li>
+<li>Cannot be overloaded.</li>
+<li>Used to release resources.</li>
+</ul>
+
+<pre><code>~Student()
+{
+}</code></pre>
+
+<h4>Program</h4>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student
+{
+    int roll;
+    string name;
+    int age;
+    string address;
+
+public:
+    Student(int r, string n, int a, string ad)
+    {
+        roll = r;
+        name = n;
+        age = a;
+        address = ad;
+    }
+
+    void display()
+    {
+        cout &lt;&lt; "\nRoll: " &lt;&lt; roll;
+        cout &lt;&lt; "\nName: " &lt;&lt; name;
+        cout &lt;&lt; "\nAge: " &lt;&lt; age;
+        cout &lt;&lt; "\nAddress: " &lt;&lt; address;
+    }
+
+    ~Student()
+    {
+        cout &lt;&lt; "\nObject destroyed.";
+    }
+};
+
+int main()
+{
+    Student s(101, "Ram", 20, "Kathmandu");
+
+    s.display();
+
+    return 0;
+}</code></pre>
+
+<h4>Output</h4>
+<pre><code>Roll: 101
+Name: Ram
+Age: 20
+Address: Kathmandu
+Object destroyed.</code></pre>
+</div>
+
+<div class="question">
+<h3>3. Inheritance and Its Types</h3>
+
+<h4>Definition</h4>
+<p><strong>Inheritance</strong> is an OOP feature through which one class acquires the properties and functions of another class.</p>
+
+<p>The existing class is called the <strong>base class</strong>, while the new class is called the <strong>derived class</strong>.</p>
+
+<pre><code>class Derived : public Base
+{
+};</code></pre>
+
+<h4>Types of inheritance</h4>
+<ol>
+<li>Single inheritance</li>
+<li>Multiple inheritance</li>
+<li>Multilevel inheritance</li>
+<li>Hierarchical inheritance</li>
+<li>Hybrid inheritance</li>
+</ol>
+
+<h4>A. Multilevel Inheritance</h4>
+<p>In multilevel inheritance, one class is derived from another derived class.</p>
+
+<pre><code>A
+|
+B
+|
+C</code></pre>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class A
+{
+public:
+    void showA()
+    {
+        cout &lt;&lt; "Class A" &lt;&lt; endl;
+    }
+};
+
+class B : public A
+{
+public:
+    void showB()
+    {
+        cout &lt;&lt; "Class B" &lt;&lt; endl;
+    }
+};
+
+class C : public B
+{
+public:
+    void showC()
+    {
+        cout &lt;&lt; "Class C" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    C obj;
+
+    obj.showA();
+    obj.showB();
+    obj.showC();
+
+    return 0;
+}</code></pre>
+
+<h4>B. Multiple Inheritance</h4>
+<p>In multiple inheritance, one derived class inherits from two or more base classes.</p>
+
+<pre><code>A       B
+ \     /
+   C</code></pre>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Father
+{
+public:
+    void father()
+    {
+        cout &lt;&lt; "Father class" &lt;&lt; endl;
+    }
+};
+
+class Mother
+{
+public:
+    void mother()
+    {
+        cout &lt;&lt; "Mother class" &lt;&lt; endl;
+    }
+};
+
+class Child : public Father, public Mother
+{
+public:
+    void child()
+    {
+        cout &lt;&lt; "Child class" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Child c;
+
+    c.father();
+    c.mother();
+    c.child();
+
+    return 0;
+}</code></pre>
+</div>
+
+<h2>Group B</h2>
+
+<div class="question">
+<h3>4. Friend Function</h3>
+
+<h4>Definition</h4>
+<p>A <strong>friend function</strong> is a non-member function that is allowed to access the private and protected members of a class.</p>
+
+<p>It is declared inside the class using the keyword <code>friend</code>.</p>
+
+<pre><code>friend void display(Test);</code></pre>
+
+<h4>Characteristics</h4>
+<ul>
+<li>It is not a member of the class.</li>
+<li>It can access private and protected members.</li>
+<li>It is declared using <code>friend</code>.</li>
+<li>It is called like a normal function.</li>
+<li>It does not use an object with the dot operator to call it.</li>
+<li>It can be a friend of more than one class.</li>
+<li>It does not have a <code>this</code> pointer.</li>
+</ul>
+
+<h4>Example</h4>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Test
+{
+    int x;
+
+public:
+    Test()
+    {
+        x = 10;
+    }
+
+    friend void display(Test t);
+};
+
+void display(Test t)
+{
+    cout &lt;&lt; "Value = " &lt;&lt; t.x;
+}
+
+int main()
+{
+    Test t;
+    display(t);
+
+    return 0;
+}</code></pre>
+
+<h4>Why is it useful?</h4>
+<p>Friend functions are useful when an external function needs access to private data of a class. They are commonly used in operator overloading, communication between classes, and controlled access to private data.</p>
+</div>
+
+<div class="question">
+<h3>5. Input and Output Streams and Stream Class Hierarchy</h3>
+
+<p>A <strong>stream</strong> is a sequence or flow of data between a program and an input/output device.</p>
+
+<h4>Input Stream</h4>
+<p>An input stream transfers data from an input device to the program.</p>
+<pre><code>cin &gt;&gt; x;</code></pre>
+
+<h4>Output Stream</h4>
+<p>An output stream transfers data from the program to an output device.</p>
+<pre><code>cout &lt;&lt; x;</code></pre>
+
+<h4>Important Stream Objects</h4>
+
+<table>
+<tr><th>Object</th><th>Purpose</th></tr>
+<tr><td><code>cin</code></td><td>Standard input</td></tr>
+<tr><td><code>cout</code></td><td>Standard output</td></tr>
+<tr><td><code>cerr</code></td><td>Standard error output</td></tr>
+<tr><td><code>clog</code></td><td>Buffered error output</td></tr>
+</table>
+
+<h4>Stream Class Hierarchy</h4>
+
+<pre><code>ios
+|
++-- istream
+|     |
+|     +-- ifstream
+|
++-- ostream
+|     |
+|     +-- ofstream
+|
++-- iostream
+      |
+      +-- fstream</code></pre>
+
+<p><strong>ios:</strong> Base class of input/output stream classes.</p>
+<p><strong>istream:</strong> Handles input operations.</p>
+<p><strong>ostream:</strong> Handles output operations.</p>
+<p><strong>iostream:</strong> Supports both input and output.</p>
+<p><strong>ifstream:</strong> Used to read from files.</p>
+<p><strong>ofstream:</strong> Used to write to files.</p>
+<p><strong>fstream:</strong> Used for both reading and writing files.</p>
+</div>
+
+<div class="question">
+<h3>6. Object-Oriented Programming</h3>
+
+<p><strong>Object-Oriented Programming (OOP)</strong> is a programming approach in which programs are organized around objects and classes rather than only functions.</p>
+
+<h4>Features / Characteristics of OOP</h4>
+
+<ol>
+<li><strong>Class:</strong> A blueprint or template used to create objects.</li>
+<li><strong>Object:</strong> An instance of a class.</li>
+<li><strong>Encapsulation:</strong> Combining data and functions into a single unit called a class.</li>
+<li><strong>Data Hiding:</strong> Private data cannot be directly accessed from outside the class.</li>
+<li><strong>Abstraction:</strong> Displaying essential information while hiding implementation details.</li>
+<li><strong>Inheritance:</strong> Allows one class to acquire properties of another class.</li>
+<li><strong>Polymorphism:</strong> One interface, many forms.</li>
+<li><strong>Dynamic Binding:</strong> The function to execute is determined at runtime.</li>
+<li><strong>Message Passing:</strong> Objects communicate by calling member functions.</li>
+</ol>
+
+<h4>Advantages</h4>
+<ul>
+<li>Code reusability</li>
+<li>Easy maintenance</li>
+<li>Better security</li>
+<li>Reduced complexity</li>
+<li>Easy modification</li>
+<li>Modular programming</li>
+</ul>
+</div>
+
+<div class="question">
+<h3>7. Type Conversion and Class-to-Basic Conversion</h3>
+
+<p><strong>Type conversion</strong> is the process of converting a value from one data type into another data type.</p>
+
+<p>Main user-defined conversions:</p>
+<ol>
+<li>Basic type to class type</li>
+<li>Class type to basic type</li>
+<li>Class type to class type</li>
+</ol>
+
+<h4>Class to Basic Type Conversion</h4>
+<p>Class-to-basic conversion is done using a <strong>conversion function</strong>.</p>
+
+<pre><code>operator type()
+{
+    return value;
+}</code></pre>
+
+<h4>Program</h4>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Distance
+{
+    float meter;
+
+public:
+    Distance(float m)
+    {
+        meter = m;
+    }
+
+    operator float()
+    {
+        return meter;
+    }
+};
+
+int main()
+{
+    Distance d(25.5);
+
+    float x;
+    x = d;
+
+    cout &lt;&lt; "Distance = " &lt;&lt; x &lt;&lt; " meters";
+
+    return 0;
+}</code></pre>
+
+<h4>Output</h4>
+<pre><code>Distance = 25.5 meters</code></pre>
+</div>
+
+<div class="question">
+<h3>8. Templates and Generic Programming</h3>
+
+<p>A <strong>template</strong> allows the same program code to work with different data types. This is called <strong>generic programming</strong>.</p>
+
+<h4>Syntax</h4>
+
+<pre><code>template &lt;class T&gt;
+class ClassName
+{
+    T data;
+};</code></pre>
+
+<h4>Class Template Program</h4>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+template &lt;class T&gt;
+class Calculator
+{
+    T a, b;
+
+public:
+    Calculator(T x, T y)
+    {
+        a = x;
+        b = y;
+    }
+
+    T add()
+    {
+        return a + b;
+    }
+};
+
+int main()
+{
+    Calculator&lt;int&gt; c1(10, 20);
+    cout &lt;&lt; "Integer sum = " &lt;&lt; c1.add() &lt;&lt; endl;
+
+    Calculator&lt;float&gt; c2(10.5, 20.5);
+    cout &lt;&lt; "Float sum = " &lt;&lt; c2.add();
+
+    return 0;
+}</code></pre>
+
+<h4>Advantages of Templates</h4>
+<ul>
+<li>Code reusability</li>
+<li>Reduces duplicate code</li>
+<li>Works with different data types</li>
+<li>Provides type safety</li>
+<li>Makes generic programming possible</li>
+</ul>
+</div>
+
+<div class="question">
+<h3>9. Virtual and Pure Virtual Functions</h3>
+
+<h4>Virtual Function</h4>
+<p>A <strong>virtual function</strong> is a member function of a base class that can be redefined in a derived class. It is used to achieve runtime polymorphism.</p>
+
+<pre><code>virtual void display();</code></pre>
+
+<h4>Pure Virtual Function</h4>
+<p>A pure virtual function is declared using <code>= 0</code>.</p>
+
+<pre><code>virtual void display() = 0;</code></pre>
+
+<p>A class containing a pure virtual function is called an <strong>abstract class</strong>. Objects of an abstract class cannot be created.</p>
+
+<h4>Program</h4>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape
+{
+public:
+    virtual void display()
+    {
+        cout &lt;&lt; "This is Shape" &lt;&lt; endl;
+    }
+
+    virtual void area() = 0;
+};
+
+class Rectangle : public Shape
+{
+    int l, b;
+
+public:
+    Rectangle(int x, int y)
+    {
+        l = x;
+        b = y;
+    }
+
+    void display()
+    {
+        cout &lt;&lt; "Rectangle" &lt;&lt; endl;
+    }
+
+    void area()
+    {
+        cout &lt;&lt; "Area = " &lt;&lt; l * b &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Rectangle r(5, 4);
+
+    Shape *ptr;
+    ptr = &r;
+
+    ptr-&gt;display();
+    ptr-&gt;area();
+
+    return 0;
+}</code></pre>
+
+<h4>Output</h4>
+<pre><code>Rectangle
+Area = 20</code></pre>
+</div>
+
+<div class="question">
+<h3>10. Early Binding vs Late Binding</h3>
+
+<table>
+<tr>
+<th>Early Binding</th>
+<th>Late Binding</th>
+</tr>
+<tr>
+<td>Occurs at compile time</td>
+<td>Occurs at runtime</td>
+</tr>
+<tr>
+<td>Also called static binding</td>
+<td>Also called dynamic binding</td>
+</tr>
+<tr>
+<td>Faster</td>
+<td>Slightly slower</td>
+</tr>
+<tr>
+<td>Does not require <code>virtual</code></td>
+<td>Uses virtual functions</td>
+</tr>
+<tr>
+<td>Less flexible</td>
+<td>More flexible</td>
+</tr>
+<tr>
+<td>Used in compile-time polymorphism</td>
+<td>Used in runtime polymorphism</td>
+</tr>
+</table>
+
+<h4>Program to Create, Read, Display and Close a Text File</h4>
+
+<pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main()
+{
+    ofstream fout;
+
+    fout.open("student.txt");
+
+    fout &lt;&lt; "Welcome to C++ Programming." &lt;&lt; endl;
+    fout &lt;&lt; "This is a text file.";
+
+    fout.close();
+
+    ifstream fin;
+    fin.open("student.txt");
+
+    string line;
+
+    cout &lt;&lt; "Contents of file:" &lt;&lt; endl;
+
+    while (getline(fin, line))
+    {
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+
+    fin.close();
+
+    return 0;
+}</code></pre>
+</div>
+
+<div class="question">
+<h3>11. Short Notes</h3>
+
+<h4>(a) Exception Handling</h4>
+<p><strong>Exception handling</strong> is a mechanism for detecting and handling runtime errors so that a program does not terminate abnormally.</p>
+
+<p>C++ uses:</p>
+<ul>
+<li><code>try</code> — contains statements that may generate an exception.</li>
+<li><code>throw</code> — generates an exception.</li>
+<li><code>catch</code> — handles the exception.</li>
+</ul>
+
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a = 10, b = 0;
+
+    try
+    {
+        if (b == 0)
+            throw b;
+
+        cout &lt;&lt; a / b;
+    }
+    catch (int x)
+    {
+        cout &lt;&lt; "Division by zero is not possible.";
+    }
+
+    return 0;
+}</code></pre>
+
+<h4>(b) Enumeration</h4>
+<p>An <strong>enumeration</strong> is a user-defined data type consisting of a set of named integral constants.</p>
+
+<pre><code>enum Day
+{
+    Sunday,
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday
+};</code></pre>
+
+<p>By default, <code>Sunday = 0</code>, <code>Monday = 1</code>, and so on.</p>
+
+<h4>(c) new and delete Operators</h4>
+<p><code>new</code> and <code>delete</code> are used for dynamic memory management.</p>
+
+<pre><code>int *p = new int;
+*p = 100;
+
+cout &lt;&lt; *p;
+
+delete p;</code></pre>
+
+<p>For arrays:</p>
+
+<pre><code>int *p = new int[10];
+
+delete[] p;</code></pre>
+</div>
+
+<h2>Suggested Exam Preparation</h2>
+
+<p><strong>Group A:</strong> Q1 and Q2 are the easiest to memorize and reproduce accurately. Q3 is also straightforward if inheritance is comfortable.</p>
+
+<p><strong>Group B:</strong> A good set to prepare first is Q4, Q6, Q7, Q8, Q10, Q11, plus either Q5 or Q9.</p>
+
+<p>Focus on understanding the structure of each program rather than memorizing every character.</p>
+
+</body>
+</html>
