@@ -2,681 +2,349 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discrete Mathematics — Full-Mark Exam Solutions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discrete Mathematics Full-Mark Solutions — Paper 4</title>
 <style>
-:root{--ink:#172033;--muted:#5d687b;--line:#d9dfeb;--soft:#f6f8fc;--blue:#1d4ed8;--green:#0f766e;--amber:#9a6700;--red:#b42318;--paper:#fff}
-*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:#eef2f7;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.62}
-.page{max-width:1040px;margin:28px auto;background:var(--paper);padding:48px 60px 68px;border-radius:12px;box-shadow:0 10px 36px rgba(30,41,59,.08)}
-h1,h2,h3,h4{font-family:Arial,Helvetica,sans-serif;color:#111827;line-height:1.25}h1{font-size:2.15rem;margin:0 0 8px}h2{font-size:1.58rem;margin-top:48px;padding-bottom:9px;border-bottom:2px solid var(--line)}h3{font-size:1.18rem;margin-top:28px}h4{font-size:1.02rem;margin-top:21px}
-p{margin:.68rem 0}.subtitle{color:var(--muted);margin-bottom:24px}.small{font-size:.93rem;color:var(--muted)}
-.toc{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 24px;margin:24px 0 34px}.toc ol{columns:2;column-gap:38px;padding-left:23px}.toc a{color:var(--blue);text-decoration:none}
-.question{border-left:5px solid var(--blue);padding:13px 16px;background:#f7fbff;margin:20px 0;font-weight:700}.marks{font-family:Arial,Helvetica,sans-serif;font-size:.78rem;color:#1e3a8a;background:#eaf1ff;border-radius:999px;padding:3px 8px;margin-left:7px;white-space:nowrap}.answer-intro{background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:12px 16px;margin:14px 0}.definition{background:#eefdf8;border-left:4px solid var(--green);padding:11px 14px;margin:14px 0}.exam-tip{background:#fff8e8;border-left:4px solid #d97706;padding:11px 14px;margin:14px 0}.important{background:#f8f5ff;border-left:4px solid #7c3aed;padding:11px 14px;margin:14px 0}.warning{background:#fff1f2;border-left:4px solid var(--red);padding:11px 14px;margin:14px 0}
-.eq{text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;margin:13px 0}.math{font-family:"Cambria Math","Times New Roman",serif}.box{border:1px solid var(--line);background:#fbfcfe;border-radius:9px;padding:14px 18px;margin:14px 0}.result{border:2px solid #b6d7cd;background:#f0fdf9;border-radius:9px;padding:12px 16px;margin:15px 0;text-align:center;font-size:1.06em}.proof{border-left:3px solid #94a3b8;padding-left:17px;margin:13px 0}.step{margin:11px 0 11px 16px}
-table{width:100%;border-collapse:collapse;margin:14px 0 21px;font-size:.96rem}th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}th{background:#f3f6fb;font-family:Arial,Helvetica,sans-serif;text-align:left}.center{text-align:center}.diagram{overflow-x:auto;text-align:center;margin:18px auto;padding:15px;background:#fff;border:1px solid var(--line);border-radius:10px}.diagram svg{max-width:100%;height:auto}.caption{font-size:.91rem;color:var(--muted);margin-top:4px;text-align:center}.matrix{display:inline-table;border-left:2px solid #111827;border-right:2px solid #111827;padding:2px 8px;margin:0 4px;vertical-align:middle}.matrix span{display:table-row}.matrix i{display:table-cell;font-style:normal;padding:0 8px;text-align:center}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.memory{margin-top:48px;background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:18px 22px}.memory h2{margin-top:0;border:0}.footer{margin-top:46px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}ul,ol{margin:.5rem 0 .8rem}.no-break{break-inside:avoid}
-@media(max-width:760px){.page{margin:0;border-radius:0;padding:28px 20px 44px}.toc ol{columns:1}.two-col{grid-template-columns:1fr}}
-@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:16mm 15mm}.toc{break-after:page}h2{break-before:page}.memory h2{break-before:auto}.diagram,table,.box,.definition,.result,.exam-tip,.important{break-inside:avoid}a{color:inherit;text-decoration:none}}
+body{font:16px/1.55 Georgia,serif;color:#18222d;background:#eef1f4;margin:0}
+main{max-width:1050px;margin:24px auto;background:white;padding:44px 54px;box-shadow:0 3px 18px #0001}
+h1,h2,h3{font-family:Arial,sans-serif;color:#183653}
+h1{margin-top:0} h2{margin-top:44px;border-bottom:2px solid #234f78;padding-bottom:6px}
+h3{margin-top:26px}
+.q{background:#eaf2f8;border-left:5px solid #234f78;padding:12px 15px;margin-top:24px;font-family:Arial,sans-serif;font-weight:bold}
+.box{background:#f6f9fb;border-left:4px solid #4c7ba5;padding:12px 15px;margin:14px 0}
+.exam{background:#edf8ef;border-left:4px solid #4e8c58;padding:12px 15px;margin:14px 0}
+.note{background:#fff8e5;border-left:4px solid #d29c28;padding:12px 15px;margin:14px 0}
+.formula{text-align:center;font-size:1.08em;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{border:1px solid #adb7c0;padding:8px;text-align:center;vertical-align:middle}
+th{background:#edf2f5;font-family:Arial,sans-serif}
+.left{text-align:left}
+svg{max-width:100%;height:auto}
+.figure{border:1px solid #d3d9df;border-radius:7px;padding:10px;margin:16px 0;overflow:auto}
+.caption{text-align:center;color:#667;font-size:.92em}
+.answer{font-weight:bold;color:#173f65}
+.toc{background:#f7f9fb;border:1px solid #d3d9df;padding:18px 24px;border-radius:8px}
+.toc a{text-decoration:none;color:#17466f}
+.matrix{display:inline-block;border-left:2px solid #222;border-right:2px solid #222;padding:2px 10px;line-height:1.4}
+@media print{body{background:white}main{margin:0;max-width:none;box-shadow:none;padding:0}.toc{page-break-after:always}}
 </style>
 </head>
-<body><main class="page">
+<body><main>
 <h1>Discrete Mathematics — Full-Mark Exam Solutions</h1>
-<p class="subtitle">Expanded, exam-ready answers for every question visible in the two supplied exam pages. The proofs, DFA construction, transitive relation, POSET proof, matrices, recurrence, induction, functions and BST sections are written with enough reasoning to show the method—not only the final answer.</p>
-<div class="exam-tip"><strong>How to use this document in the exam:</strong> write the definition first, then the formula/property, then the working or proof, and finally a clearly boxed conclusion. For diagram questions, draw the diagram and also include a transition/traversal table so the examiner can award method marks even if the drawing is imperfect.</div>
-<section class="toc"><strong>Contents</strong><ol>
-<li><a href="#q1">Permutation &amp; Combination</a></li><li><a href="#q2">Finite State Automata + DFA Construction</a></li><li><a href="#q3">Transitive Relation + Matrices</a></li><li><a href="#q4">Recurrence Relation</a></li><li><a href="#q5">Pigeonhole Principle</a></li><li><a href="#q6">Mathematical Induction</a></li><li><a href="#q7">Tautology, Contradiction &amp; Contingency</a></li><li><a href="#q8">MISSISSIPPI Permutations</a></li><li><a href="#q9">Functions, Bijection &amp; Inverse</a></li><li><a href="#q10">POSET Proof</a></li><li><a href="#q11">Binary Search Tree</a></li></ol></section>
+<p>Detailed, exam-ready answers for the supplied paper. The solutions include full definitions, proofs, truth tables, a DFA state diagram, Warshall matrices, graph-degree working, and final answers.</p>
 
-<section id="q1">
-<h2>1. Permutation and Combination <span class="marks">12 marks</span></h2>
-<div class="question">Explain the concept of permutation and combination, providing detailed examples of how to apply them in solving counting problems, particularly those involving recurrence relations.</div>
-<div class="answer-intro"><strong>Full-mark structure:</strong> define both ideas, give the formulas, explain the difference, solve at least one example of each, state their relationship, and then show how a counting identity can be written as a recurrence.</div>
-<h3>1.1 Factorial and the basic counting principle</h3>
-<p>For a positive integer <span class="math">n</span>, the factorial is</p><div class="eq"><strong>n! = n(n−1)(n−2)⋯2·1</strong>, &nbsp; and &nbsp; <strong>0! = 1</strong>.</div>
-<p>The <strong>multiplication principle</strong> says that if a task has <span class="math">m</span> choices for the first step and <span class="math">n</span> choices for the second step, then there are <span class="math">mn</span> ways to perform both steps. Permutation formulas are obtained from this idea.</p>
-<h3>1.2 Permutation</h3>
-<div class="definition"><strong>Definition:</strong> A permutation is an <strong>arrangement</strong> of objects in which the order of the selected objects matters.</div>
-<p>If <span class="math">r</span> objects are selected and arranged from <span class="math">n</span> distinct objects, the number of permutations is</p><div class="eq"><strong><sup>n</sup>P<sub>r</sub> = n!/(n−r)!</strong>.</div>
-<p><strong>Why?</strong> There are <span class="math">n</span> choices for the first position, <span class="math">n−1</span> for the second, and so on until <span class="math">r</span> positions are filled:</p><div class="eq">n(n−1)(n−2)⋯(n−r+1) = n!/(n−r)!.</div>
-<div class="box"><strong>Example 1:</strong> Five students are available and three different offices—President, Secretary and Treasurer—must be filled. Since the offices are different, order matters.<div class="eq"><sup>5</sup>P<sub>3</sub> = 5!/(5−3)! = 5!/2! = 5×4×3 = <strong>60</strong>.</div>Therefore, the three offices can be filled in <strong>60 ways</strong>.</div>
-<p>If all <span class="math">n</span> distinct objects are arranged, then <span class="math"><sup>n</sup>P<sub>n</sub> = n!</span>.</p>
-<h4>Permutation when some objects are repeated</h4>
-<p>If there are <span class="math">n</span> objects in total and identical objects occur <span class="math">n<sub>1</sub>, n<sub>2</sub>, …, n<sub>k</sub></span> times, then the number of distinct arrangements is</p><div class="eq"><strong>n!/(n<sub>1</sub>! n<sub>2</sub>! ⋯ n<sub>k</sub>!)</strong>.</div>
-<p>This formula will be used again in Question 8 for the word <em>MISSISSIPPI</em>.</p>
-<h3>1.3 Combination</h3>
-<div class="definition"><strong>Definition:</strong> A combination is a <strong>selection</strong> of objects in which order does not matter.</div>
-<p>The number of ways to choose <span class="math">r</span> objects from <span class="math">n</span> distinct objects is</p><div class="eq"><strong><sup>n</sup>C<sub>r</sub> = n!/[r!(n−r)!]</strong>.</div>
-<div class="box"><strong>Example 2:</strong> Select a committee of three students from five students. A committee containing A, B and C is the same committee whether we write ABC, BAC or CBA, so order does not matter.<div class="eq"><sup>5</sup>C<sub>3</sub> = 5!/(3!2!) = 120/(6×2) = <strong>10</strong>.</div>Therefore, <strong>10 different committees</strong> can be formed.</div>
-<h3>1.4 Difference and relationship</h3>
-<table><tr><th>Permutation</th><th>Combination</th></tr><tr><td>Order matters.</td><td>Order does not matter.</td></tr><tr><td>Used for ranks, seats, posts, arrangements.</td><td>Used for teams, committees, selections.</td></tr><tr><td><span class="math"><sup>n</sup>P<sub>r</sub>=n!/(n−r)!</span></td><td><span class="math"><sup>n</sup>C<sub>r</sub>=n!/[r!(n−r)!]</span></td></tr></table>
-<p>Once <span class="math">r</span> objects are selected, they can be arranged in <span class="math">r!</span> ways. Hence</p><div class="eq"><strong><sup>n</sup>P<sub>r</sub> = r! · <sup>n</sup>C<sub>r</sub></strong>.</div>
-<h3>1.5 Use in recurrence relations — Pascal's identity</h3>
-<p>Counting problems can often be solved by dividing all possible objects into cases and expressing the current answer in terms of smaller answers. This gives a <strong>recurrence relation</strong>.</p>
-<div class="important"><strong>Pascal's recurrence:</strong><div class="eq"><strong><sup>n</sup>C<sub>r</sub> = <sup>n−1</sup>C<sub>r</sub> + <sup>n−1</sup>C<sub>r−1</sub></strong>.</div></div>
-<p><strong>Combinatorial proof:</strong> Suppose we want to choose <span class="math">r</span> people from <span class="math">n</span> people and focus on one particular person P.</p>
-<ol><li>If P is <strong>not selected</strong>, all <span class="math">r</span> people must be chosen from the remaining <span class="math">n−1</span>, giving <span class="math"><sup>n−1</sup>C<sub>r</sub></span> choices.</li><li>If P <strong>is selected</strong>, we need only <span class="math">r−1</span> more people from the remaining <span class="math">n−1</span>, giving <span class="math"><sup>n−1</sup>C<sub>r−1</sub></span> choices.</li></ol>
-<p>The two cases are disjoint and cover every possible selection, so they are added:</p><div class="eq"><sup>n</sup>C<sub>r</sub> = <sup>n−1</sup>C<sub>r</sub> + <sup>n−1</sup>C<sub>r−1</sub>.</div>
-<div class="box"><strong>Example:</strong><div class="eq"><sup>5</sup>C<sub>2</sub> = <sup>4</sup>C<sub>2</sub> + <sup>4</sup>C<sub>1</sub> = 6+4 = <strong>10</strong>.</div></div>
-<h4>Another recurrence-based counting example</h4>
-<p>Let <span class="math">a<sub>n</sub></span> be the number of binary strings of length <span class="math">n</span> containing no two consecutive 1s. Such a string either ends in 0, after which the first <span class="math">n−1</span> symbols can be any valid string (<span class="math">a<sub>n−1</sub></span> choices), or it ends in 01, after which the first <span class="math">n−2</span> symbols can be any valid string (<span class="math">a<sub>n−2</sub></span> choices). Thus</p><div class="eq"><strong>a<sub>n</sub> = a<sub>n−1</sub> + a<sub>n−2</sub></strong>.</div>
-<p>This illustrates the main idea: <strong>counting by cases naturally produces recurrence relations</strong>.</p>
-<div class="result"><strong>Conclusion:</strong> permutation is used when order matters; combination is used when only selection matters; recurrence relations arise when a counting problem is expressed in terms of smaller instances.</div>
-</section>
+<div class="exam"><b>Full-mark pattern:</b> start with the definition or theorem, introduce notation, show all important steps, draw the requested diagram/table, and finish with a clear conclusion.</div>
 
-<section id="q2">
-<h2>2. Finite State Automata, DFA and NFA</h2>
-<div class="question">2(a) Define finite state automata. Differentiate between deterministic finite automata and non-deterministic finite automata. <span class="marks">2+4 marks</span></div>
-<h3>2(a).1 Definition of a finite state automaton</h3>
-<div class="definition"><strong>Definition:</strong> A finite state automaton (FSA) is an abstract mathematical machine having a finite number of states. It reads an input string one symbol at a time, changes state according to a transition rule, and accepts the string if it finishes in an accepting state.</div>
-<p>A finite automaton is formally represented by the 5-tuple</p><div class="eq"><strong>M = (Q, Σ, δ, q<sub>0</sub>, F)</strong></div>
-<ul><li><strong>Q</strong> = finite set of states.</li><li><strong>Σ</strong> = finite input alphabet.</li><li><strong>δ</strong> = transition function.</li><li><strong>q<sub>0</sub></strong> = initial/start state, where <span class="math">q<sub>0</sub>∈Q</span>.</li><li><strong>F</strong> = set of final/accepting states, where <span class="math">F⊆Q</span>.</li></ul>
-<h3>2(a).2 DFA versus NFA</h3>
-<table><tr><th>Deterministic Finite Automaton (DFA)</th><th>Non-deterministic Finite Automaton (NFA)</th></tr>
-<tr><td>For each state and each input symbol there is <strong>exactly one</strong> next state.</td><td>For a state and input symbol there may be <strong>zero, one, or several</strong> possible next states.</td></tr>
-<tr><td>Transition function: <span class="math">δ:Q×Σ→Q</span>.</td><td>Transition function: <span class="math">δ:Q×Σ→2<sup>Q</sup></span> (or <span class="math">Q×(Σ∪{ε})→2<sup>Q</sup></span> if ε-moves are allowed).</td></tr>
-<tr><td>There is only one computation path for a given input.</td><td>There may be many possible computation paths for one input.</td></tr>
-<tr><td>ε-transitions are not allowed.</td><td>ε-transitions may be allowed in the usual ε-NFA model.</td></tr>
-<tr><td>The machine accepts if its single path ends in a final state.</td><td>The machine accepts if <strong>at least one</strong> possible path ends in a final state after consuming the input.</td></tr>
-<tr><td>Often easier to implement directly.</td><td>Often easier to design from a language description.</td></tr></table>
-<div class="important"><strong>Important:</strong> DFA and NFA have the same expressive power. Every NFA can be converted to an equivalent DFA, and both recognize exactly the <strong>regular languages</strong>.</div>
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#q1">Logic, propositions, tautology, contradiction and truth table</a></li>
+<li><a href="#q2">Mathematical induction — sum of squares</a></li>
+<li><a href="#q3">DFA vs NFA; DFA for odd zeros and odd ones</a></li>
+<li><a href="#q4">Basic counting principle and passwords</a></li>
+<li><a href="#q5">Combination and committee selection</a></li>
+<li><a href="#q6">Warshall's algorithm and transitive closure</a></li>
+<li><a href="#q7">Pigeonhole principle proof</a></li>
+<li><a href="#q8">Graph and degrees of vertices</a></li>
+<li><a href="#q9">Union, intersection and set difference</a></li>
+<li><a href="#q10">Relations: reflexive, symmetric and transitive</a></li>
+<li><a href="#q11">Recurrence relation</a></li>
+</ol></div>
 
-<div class="question">2(b) Construct a DFA over Σ = {0,1} whose language is the set of strings that end with 111 and contain an odd number of 1s. <span class="marks">6 marks</span></div>
-<h3>2(b).1 What information must the DFA remember?</h3>
-<p>The condition has two independent parts:</p><ol><li>the <strong>parity</strong> of the total number of 1s read so far—Even (E) or Odd (O);</li><li>the progress toward the required ending <strong>111</strong>—the current suffix has 0, 1, 2, or at least 3 consecutive 1s.</li></ol>
-<p>Therefore we use product states <span class="math">E0,O0,E1,O1,E2,O2,E3,O3</span>. The letter gives the parity of the total number of 1s. The number gives the length of the current trailing run of 1s, capped at 3.</p>
-<table><tr><th>State</th><th>Meaning</th></tr><tr><td>E0</td><td>Even number of 1s; string does not currently end in 1.</td></tr><tr><td>O0</td><td>Odd number of 1s; string does not currently end in 1.</td></tr><tr><td>E1 / O1</td><td>Even/odd total number of 1s; current suffix is 1.</td></tr><tr><td>E2 / O2</td><td>Even/odd total number of 1s; current suffix is 11.</td></tr><tr><td>E3 / O3</td><td>Even/odd total number of 1s; current suffix contains at least 111.</td></tr></table>
-<p><strong>Start state:</strong> E0, because before any input is read there are 0 ones, and 0 is even.</p>
-<p><strong>Accepting state:</strong> O3 only, because acceptance requires both an odd total number of 1s and an ending of at least three consecutive 1s, i.e. the string ends in 111.</p>
-<h3>2(b).2 State diagram</h3>
-<div class="diagram"><svg width="466pt" height="343pt"
- viewBox="0.00 0.00 465.56 342.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 328.52)">
-<title>DFA</title>
-<!-- start -->
-<g id="node1" class="node">
-<title>start</title>
-<ellipse fill="#334155" stroke="#334155" stroke-width="1.6" cx="2.88" cy="-241.62" rx="2.88" ry="2.88"/>
+<h2 id="q1">Question 1 — Logic and Propositions</h2>
+<div class="q">1(a) What is Logic? What are propositions? Differentiate between Tautology and Contradiction with examples. Draw a truth table for (p→q) ∧ (¬q→¬p).</div>
+
+<h3>Logic</h3>
+<div class="box"><b>Logic</b> is the branch of mathematics concerned with valid reasoning and with the rules used to determine whether statements and arguments are true, false, valid or invalid.</div>
+<p>Propositional logic uses connectives such as NOT (¬), AND (∧), OR (∨), implication (→) and biconditional (↔).</p>
+
+<h3>Proposition</h3>
+<div class="box">A <b>proposition</b> is a declarative sentence having exactly one truth value: true or false.</div>
+<p>Examples: “2+3=5” is true; “10 is odd” is false. A command such as “Close the door” is not a proposition.</p>
+
+<h3>Tautology and contradiction</h3>
+<table>
+<tr><th>Tautology</th><th>Contradiction</th></tr>
+<tr><td class="left">A compound proposition true for every possible truth assignment.</td><td class="left">A compound proposition false for every possible truth assignment.</td></tr>
+<tr><td class="left">Example: p∨¬p.</td><td class="left">Example: p∧¬p.</td></tr>
+</table>
+
+<table style="max-width:600px;margin:auto">
+<tr><th>p</th><th>¬p</th><th>p∨¬p</th><th>p∧¬p</th></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+</table>
+
+<h3>Truth table</h3>
+<table>
+<tr><th>p</th><th>q</th><th>p→q</th><th>¬q</th><th>¬p</th><th>¬q→¬p</th><th>(p→q)∧(¬q→¬p)</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td><b>T</b></td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td><b>F</b></td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td><b>T</b></td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td><b>T</b></td></tr>
+</table>
+<p class="answer">The final column contains both T and F, so the expression is a contingency, not a tautology or contradiction.</p>
+
+<h2 id="q2">Question 2 — Mathematical Induction</h2>
+<div class="q">What is mathematical induction? Prove 1²+2²+3²+···+n² = n(n+1)(2n+1)/6.</div>
+
+<div class="box"><b>Mathematical induction</b> proves a statement P(n) for all positive integers by: (1) proving a base case, (2) assuming P(k), and (3) proving P(k+1).</div>
+
+<p>We prove</p>
+<div class="formula">P(n): 1²+2²+···+n² = n(n+1)(2n+1)/6.</div>
+
+<h3>Base case</h3>
+<p>For n=1:</p>
+<div class="formula">LHS=1, &nbsp; RHS=1(2)(3)/6=1.</div>
+<p>Hence P(1) is true.</p>
+
+<h3>Induction hypothesis</h3>
+<p>Assume for n=k:</p>
+<div class="formula">1²+2²+···+k² = k(k+1)(2k+1)/6.</div>
+
+<h3>Induction step</h3>
+<div class="formula">
+1²+···+k²+(k+1)²<br>
+= k(k+1)(2k+1)/6 + (k+1)²<br>
+= (k+1)[k(2k+1)+6(k+1)]/6<br>
+= (k+1)(2k²+7k+6)/6<br>
+= (k+1)(k+2)(2k+3)/6<br>
+= (k+1)[(k+1)+1][2(k+1)+1]/6.
+</div>
+<p>This is exactly P(k+1).</p>
+<p class="answer">Therefore, by mathematical induction, 1²+2²+···+n²=n(n+1)(2n+1)/6 for every positive integer n.</p>
+
+<h2 id="q3">Question 3 — DFA and NFA</h2>
+<div class="q">3(a) Differentiate between deterministic finite automata and non-deterministic finite automata.</div>
+
+<table>
+<tr><th class="left">DFA</th><th class="left">NFA</th></tr>
+<tr><td class="left">Exactly one next state for each state/input pair.</td><td class="left">May have zero, one or many next states.</td></tr>
+<tr><td class="left">δ:Q×Σ→Q.</td><td class="left">δ:Q×Σ→2<sup>Q</sup>.</td></tr>
+<tr><td class="left">One computation path for an input.</td><td class="left">Possibly many computation paths.</td></tr>
+<tr><td class="left">No ε-transitions in an ordinary DFA.</td><td class="left">ε-NFA may use ε-transitions.</td></tr>
+<tr><td class="left">Accepted if the unique path ends in a final state.</td><td class="left">Accepted if at least one path ends in a final state.</td></tr>
+<tr><td class="left">Often convenient to implement.</td><td class="left">Often convenient to design.</td></tr>
+</table>
+<p>DFA and NFA are equivalent in expressive power: both recognize the regular languages.</p>
+
+<div class="q">3(b) Design a DFA accepting binary strings having an odd number of zeros and an odd number of ones.</div>
+
+<p>Use four parity states:</p>
+<ul>
+<li>qEE: even 0s, even 1s — start state.</li>
+<li>qOE: odd 0s, even 1s.</li>
+<li>qEO: even 0s, odd 1s.</li>
+<li>qOO: odd 0s, odd 1s — only accepting state.</li>
+</ul>
+
+<table>
+<tr><th>State</th><th>0</th><th>1</th></tr>
+<tr><td>→ qEE</td><td>qOE</td><td>qEO</td></tr>
+<tr><td>qOE</td><td>qEE</td><td>qOO</td></tr>
+<tr><td>qEO</td><td>qOO</td><td>qEE</td></tr>
+<tr><td>* qOO</td><td>qEO</td><td>qOE</td></tr>
+</table>
+
+<div class="figure">
+<svg width="820" height="430" viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#222"/></marker></defs>
+<line x1="25" y1="100" x2="85" y2="100" stroke="#222" stroke-width="2" marker-end="url(#arr)"/>
+<g fill="#fff" stroke="#222" stroke-width="2">
+<circle cx="125" cy="100" r="35"/><circle cx="560" cy="100" r="35"/>
+<circle cx="125" cy="330" r="35"/><circle cx="560" cy="330" r="35"/><circle cx="560" cy="330" r="29"/>
 </g>
-<!-- E0 -->
-<g id="node3" class="node">
-<title>E0</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="86.26" cy="-241.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="86.26" y="-238.52" font-family="Arial" font-size="12.00">E0</text>
+<g font-size="18" text-anchor="middle">
+<text x="125" y="106">qEE</text><text x="560" y="106">qOE</text>
+<text x="125" y="336">qEO</text><text x="560" y="336">qOO</text>
 </g>
-<!-- start&#45;&gt;E0 -->
-<g id="edge1" class="edge">
-<title>start&#45;&gt;E0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M5.89,-241.62C12.94,-241.62 37.14,-241.62 56.98,-241.62"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="57.11,-244.25 64.61,-241.62 57.11,-239 57.11,-244.25"/>
+<g fill="none" stroke="#222" stroke-width="2" marker-end="url(#arr)">
+<path d="M160 88 C270 48,420 48,525 88"/>
+<path d="M525 112 C410 156,270 156,160 112"/>
+<path d="M160 318 C270 278,420 278,525 318"/>
+<path d="M525 342 C410 388,270 388,160 342"/>
+<path d="M112 134 C78 195,78 245,112 296"/>
+<path d="M138 296 C172 245,172 195,138 134"/>
+<path d="M547 134 C513 195,513 245,547 296"/>
+<path d="M573 296 C607 245,607 195,573 134"/>
 </g>
-<!-- O3 -->
-<g id="node2" class="node">
-<title>O3</title>
-<ellipse fill="none" stroke="#0f766e" stroke-width="2" cx="411.26" cy="-36.62" rx="21.5" ry="21.5"/>
-<ellipse fill="none" stroke="#0f766e" stroke-width="2" cx="411.26" cy="-36.62" rx="25.5" ry="25.5"/>
-<text text-anchor="middle" x="411.26" y="-33.52" font-family="Arial" font-size="12.00">O3</text>
-</g>
-<!-- O0 -->
-<g id="node4" class="node">
-<title>O0</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="86.26" cy="-22.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="86.26" y="-19.52" font-family="Arial" font-size="12.00">O0</text>
-</g>
-<!-- O3&#45;&gt;O0 -->
-<g id="edge14" class="edge">
-<title>O3&#45;&gt;O0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M386.37,-30.87C349.72,-22.39 277.29,-6.94 214.76,-1.62 195.72,0 190.86,-1.08 171.76,-1.62 156.19,-2.07 151.99,-0.35 136.76,-3.62 128.93,-5.3 120.71,-8.04 113.26,-10.91"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="112.08,-8.56 106.11,-13.8 114.05,-13.42 112.08,-8.56"/>
-<text text-anchor="middle" x="246.76" y="-8.62" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- E3 -->
-<g id="node9" class="node">
-<title>E3</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="411.26" cy="-163.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="411.26" y="-160.52" font-family="Arial" font-size="12.00">E3</text>
-</g>
-<!-- O3&#45;&gt;E3 -->
-<g id="edge15" class="edge">
-<title>O3&#45;&gt;E3</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M411.26,-62.32C411.26,-83.11 411.26,-112.39 411.26,-134.13"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="408.64,-134.27 411.26,-141.77 413.89,-134.27 408.64,-134.27"/>
-<text text-anchor="middle" x="402.76" y="-99.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- E0&#45;&gt;E0 -->
-<g id="edge2" class="edge">
-<title>E0&#45;&gt;E0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M78.74,-262.1C74.72,-281.71 77.23,-303.12 86.26,-303.12 94.09,-303.12 97.02,-287.02 95.03,-269.95"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="97.55,-269.09 93.78,-262.1 92.37,-269.92 97.55,-269.09"/>
-<text text-anchor="middle" x="86.26" y="-306.12" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- O1 -->
-<g id="node5" class="node">
-<title>O1</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="193.26" cy="-69.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="193.26" y="-66.52" font-family="Arial" font-size="12.00">O1</text>
-</g>
-<!-- E0&#45;&gt;O1 -->
-<g id="edge3" class="edge">
-<title>E0&#45;&gt;O1</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M98.3,-223.54C117.2,-192.57 155.8,-129.34 177.18,-94.33"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="179.54,-95.49 181.21,-87.72 175.06,-92.75 179.54,-95.49"/>
-<text text-anchor="middle" x="139.76" y="-158.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- O0&#45;&gt;O0 -->
-<g id="edge4" class="edge">
-<title>O0&#45;&gt;O0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M78.74,-43.1C74.72,-62.71 77.23,-84.12 86.26,-84.12 94.09,-84.12 97.02,-68.02 95.03,-50.95"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="97.55,-50.09 93.78,-43.1 92.37,-50.92 97.55,-50.09"/>
-<text text-anchor="middle" x="86.26" y="-87.12" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- E1 -->
-<g id="node6" class="node">
-<title>E1</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="193.26" cy="-152.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="193.26" y="-149.52" font-family="Arial" font-size="12.00">E1</text>
-</g>
-<!-- O0&#45;&gt;E1 -->
-<g id="edge5" class="edge">
-<title>O0&#45;&gt;E1</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M100.56,-39.08C119.26,-62.24 153.37,-104.47 174.3,-130.39"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="172.31,-132.1 179.07,-136.29 176.4,-128.81 172.31,-132.1"/>
-<text text-anchor="middle" x="139.76" y="-90.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- O1&#45;&gt;O0 -->
-<g id="edge6" class="edge">
-<title>O1&#45;&gt;O0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M173.12,-61.05C156.44,-53.58 132.07,-42.68 113.55,-34.39"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="114.44,-31.91 106.52,-31.24 112.29,-36.7 114.44,-31.91"/>
-<text text-anchor="middle" x="139.76" y="-49.62" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- E2 -->
-<g id="node7" class="node">
-<title>E2</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="300.26" cy="-146.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="300.26" y="-143.52" font-family="Arial" font-size="12.00">E2</text>
-</g>
-<!-- O1&#45;&gt;E2 -->
-<g id="edge7" class="edge">
-<title>O1&#45;&gt;E2</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M214.82,-69.26C225.89,-69.94 239.37,-72.23 249.76,-78.62 265.8,-88.48 278.23,-105.65 286.63,-120.27"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="284.52,-121.88 290.43,-127.2 289.12,-119.36 284.52,-121.88"/>
-<text text-anchor="middle" x="246.76" y="-81.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- E1&#45;&gt;E0 -->
-<g id="edge8" class="edge">
-<title>E1&#45;&gt;E0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M176.16,-166.26C158.22,-181.48 129.09,-206.17 109.1,-223.11"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="107.23,-221.25 103.21,-228.1 110.63,-225.26 107.23,-221.25"/>
-<text text-anchor="middle" x="139.76" y="-199.62" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- O2 -->
-<g id="node8" class="node">
-<title>O2</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="300.26" cy="-63.62" rx="21.5" ry="21.5"/>
-<text text-anchor="middle" x="300.26" y="-60.52" font-family="Arial" font-size="12.00">O2</text>
-</g>
-<!-- E1&#45;&gt;O2 -->
-<g id="edge9" class="edge">
-<title>E1&#45;&gt;O2</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M210.21,-139.1C228.09,-123.94 257.21,-99.26 277.26,-82.27"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="279.14,-84.12 283.16,-77.26 275.74,-80.11 279.14,-84.12"/>
-<text text-anchor="middle" x="246.76" y="-111.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- E2&#45;&gt;O3 -->
-<g id="edge11" class="edge">
-<title>E2&#45;&gt;O3</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M315.96,-131.79C334.2,-113.37 365.53,-81.76 387.03,-60.06"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="389.13,-61.67 392.55,-54.49 385.4,-57.97 389.13,-61.67"/>
-<text text-anchor="middle" x="353.76" y="-98.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- E2&#45;&gt;E0 -->
-<g id="edge10" class="edge">
-<title>E2&#45;&gt;E0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M281.58,-157.79C264.79,-168.13 238.63,-183.53 214.76,-194.62 181.07,-210.27 140.59,-224.45 114.42,-233.05"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="113.42,-230.61 107.1,-235.42 115.05,-235.6 113.42,-230.61"/>
-<text text-anchor="middle" x="193.26" y="-214.62" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- O2&#45;&gt;O0 -->
-<g id="edge12" class="edge">
-<title>O2&#45;&gt;O0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M282.57,-50.94C266.27,-39.42 240.27,-23.24 214.76,-16.62 181.32,-7.95 141.34,-12.06 115.17,-16.6"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="114.42,-14.07 107.52,-18.02 115.37,-19.24 114.42,-14.07"/>
-<text text-anchor="middle" x="193.26" y="-19.62" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
-<!-- O2&#45;&gt;E3 -->
-<g id="edge13" class="edge">
-<title>O2&#45;&gt;E3</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M321.81,-62.85C333.01,-63.39 346.61,-65.68 356.76,-72.62 378.81,-87.71 393.1,-115.13 401.31,-135.94"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="398.87,-136.9 403.97,-143 403.78,-135.05 398.87,-136.9"/>
-<text text-anchor="middle" x="353.76" y="-75.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- E3&#45;&gt;O3 -->
-<g id="edge17" class="edge">
-<title>E3&#45;&gt;O3</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M417.45,-142.99C420.46,-131.88 423.75,-117.88 425.26,-105.12 426.7,-92.96 424.82,-79.74 422.03,-68.19"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="424.55,-67.45 420.09,-60.87 419.47,-68.79 424.55,-67.45"/>
-<text text-anchor="middle" x="419.76" y="-99.62" font-family="Arial" font-size="10.00" fill="#334155">1</text>
-</g>
-<!-- E3&#45;&gt;E0 -->
-<g id="edge16" class="edge">
-<title>E3&#45;&gt;E0</title>
-<path fill="none" stroke="#475569" stroke-width="1.2" d="M391.39,-172.7C348.48,-192.74 239.79,-240.13 142.76,-254.62 133.2,-256.05 122.86,-254.49 113.72,-252.03"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.2" points="114.31,-249.46 106.37,-249.78 112.78,-254.48 114.31,-249.46"/>
-<text text-anchor="middle" x="246.76" y="-232.62" font-family="Arial" font-size="10.00" fill="#334155">0</text>
-</g>
+<g font-size="17">
+<text x="342" y="58">0</text><text x="342" y="154">0</text>
+<text x="342" y="288">0</text><text x="342" y="400">0</text>
+<text x="74" y="225">1</text><text x="176" y="225">1</text>
+<text x="510" y="225">1</text><text x="612" y="225">1</text>
 </g>
 </svg>
-<div class="caption">Double circle = accepting state O3. Every transition labelled 1 flips parity; every 0 preserves parity and resets the trailing-1 count to 0.</div></div>
-<h3>2(b).3 Transition table</h3>
-<table><tr><th>Present state</th><th>Input 0</th><th>Input 1</th><th>Reason</th></tr>
-<tr><td><strong>E0</strong></td><td>E0</td><td>O1</td><td>0 changes nothing; 1 makes parity odd and creates suffix 1.</td></tr>
-<tr><td><strong>O0</strong></td><td>O0</td><td>E1</td><td>1 flips odd→even and creates suffix 1.</td></tr>
-<tr><td><strong>E1</strong></td><td>E0</td><td>O2</td><td>0 breaks the run; 1 changes suffix 1→11 and flips parity.</td></tr>
-<tr><td><strong>O1</strong></td><td>O0</td><td>E2</td><td>Same reasoning with opposite parity.</td></tr>
-<tr><td><strong>E2</strong></td><td>E0</td><td>O3</td><td>Reading 1 changes suffix 11→111 and even→odd.</td></tr>
-<tr><td><strong>O2</strong></td><td>O0</td><td>E3</td><td>Reading 1 changes suffix 11→111 and odd→even.</td></tr>
-<tr><td><strong>E3</strong></td><td>E0</td><td>O3</td><td>Another 1 still leaves a suffix ending in 111; parity flips.</td></tr>
-<tr><td><strong>O3</strong></td><td>O0</td><td>E3</td><td>0 destroys the ending 111; 1 keeps the ending but flips parity.</td></tr></table>
-<h3>2(b).4 Formal DFA</h3>
-<p>The required DFA may be written as</p><div class="eq"><strong>M=(Q,{0,1},δ,E0,{O3})</strong></div>
-<p>where <span class="math">Q={E0,O0,E1,O1,E2,O2,E3,O3}</span> and <span class="math">δ</span> is defined by the transition table above.</p>
-<h3>2(b).5 Checking sample strings</h3>
-<table><tr><th>String</th><th>Number of 1s</th><th>Ends in 111?</th><th>Result</th></tr><tr><td>111</td><td>3 (odd)</td><td>Yes</td><td><strong>Accepted</strong></td></tr><tr><td>00111</td><td>3 (odd)</td><td>Yes</td><td><strong>Accepted</strong></td></tr><tr><td>1111</td><td>4 (even)</td><td>Yes</td><td>Rejected</td></tr><tr><td>10111</td><td>4 (even)</td><td>Yes</td><td>Rejected</td></tr><tr><td>110111</td><td>5 (odd)</td><td>Yes</td><td><strong>Accepted</strong></td></tr><tr><td>1110</td><td>3 (odd)</td><td>No</td><td>Rejected</td></tr></table>
-<div class="result"><strong>Final answer:</strong> the DFA has start state E0 and sole final state O3, with the state diagram and transition table shown above.</div>
-</section>
+<div class="caption">Reading 0 toggles zero parity; reading 1 toggles one parity. qOO is final.</div>
+</div>
 
-<section id="q3">
-<h2>3. Transitive Relation and Matrices</h2>
-<div class="question">3(a) What is a transitive relation? Give an example of a relation that is transitive and one that is not. <span class="marks">2+4 marks</span></div>
-<h3>3(a).1 Definition</h3>
-<div class="definition"><strong>Definition:</strong> A relation <span class="math">R</span> on a set <span class="math">A</span> is called <strong>transitive</strong> if, for every <span class="math">a,b,c∈A</span>,<div class="eq"><strong>aRb and bRc ⇒ aRc.</strong></div>Equivalently, if <span class="math">(a,b)∈R</span> and <span class="math">(b,c)∈R</span>, then <span class="math">(a,c)∈R</span>.</div>
-<p>The important point is that whenever a two-step relation <span class="math">a→b→c</span> exists, the direct relation <span class="math">a→c</span> must also exist.</p>
-<h3>3(a).2 Example of a transitive relation</h3>
-<p>Let <span class="math">A={1,2,3}</span> and</p><div class="eq"><strong>R={(1,2),(2,3),(1,3)}.</strong></div>
-<p>Because <span class="math">(1,2)∈R</span> and <span class="math">(2,3)∈R</span>, transitivity requires <span class="math">(1,3)∈R</span>, and it is present. There is no other pair of edges that creates an unmet two-step requirement. Hence <span class="math">R</span> is transitive.</p>
-<div class="diagram"><svg width="286pt" height="106pt"
- viewBox="0.00 0.00 285.80 105.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 91.4)">
-<title>T</title>
-<!-- 1 -->
-<g id="node1" class="node">
-<title>1</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="18" cy="-18" rx="18" ry="18"/>
-<text text-anchor="middle" x="18" y="-14.9" font-family="Arial" font-size="12.00">1</text>
+<p><b>Example:</b> 01 has one 0 and one 1, so it is accepted.</p>
+
+<h2 id="q4">Question 4 — Basic Principle of Counting</h2>
+<div class="q">Discuss the basic principle of counting. An 8-character password contains one digit followed by seven uppercase alphabets. How many passwords are possible when repetition is allowed?</div>
+
+<div class="box"><b>Addition rule:</b> mutually exclusive alternatives with m and n possibilities give m+n choices.<br><br>
+<b>Multiplication rule:</b> successive stages with m and n possibilities give m×n complete outcomes.</div>
+
+<p>There are 10 choices for the first digit and 26 choices independently for each of the following seven letters. Therefore</p>
+<div class="formula">10×26<sup>7</sup> = <b>80,318,101,760</b>.</div>
+<p class="answer">Hence 80,318,101,760 passwords are possible.</p>
+
+<h2 id="q5">Question 5 — Combination</h2>
+<div class="q">What is combination? Form a committee of 7 consisting of 4 men and 3 women from 10 men and 8 women.</div>
+
+<div class="box">A <b>combination</b> is a selection in which order does not matter. 
+<div class="formula"><sup>n</sup>C<sub>r</sub>=n!/[r!(n−r)!].</div></div>
+
+<p>Choose 4 men from 10 and 3 women from 8:</p>
+<div class="formula">
+<sup>10</sup>C<sub>4</sub> × <sup>8</sup>C<sub>3</sub>
+=210×56
+=<b>11,760</b>.
+</div>
+<p class="answer">The committee can be formed in 11,760 ways.</p>
+
+<h2 id="q6">Question 6 — Warshall's Algorithm</h2>
+<div class="q">Use Warshall's algorithm to find the transitive closure of R={(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)}.</div>
+
+<p>The initial adjacency matrix is</p>
+<div class="formula">
+W⁽⁰⁾ =
+<span class="matrix">0&nbsp;1&nbsp;1&nbsp;1<br>0&nbsp;0&nbsp;1&nbsp;1<br>0&nbsp;0&nbsp;0&nbsp;1<br>0&nbsp;0&nbsp;0&nbsp;0</span>.
+</div>
+
+<div class="box">Warshall update:
+<div class="formula">wᵢⱼ⁽ᵏ⁾ = wᵢⱼ⁽ᵏ⁻¹⁾ ∨ (wᵢₖ⁽ᵏ⁻¹⁾ ∧ wₖⱼ⁽ᵏ⁻¹⁾).</div></div>
+
+<p><b>k=1:</b> no edge enters vertex 1, so no new pair is added.</p>
+<p><b>k=2:</b> 1→2→3 requires 1→3, already present; 1→2→4 requires 1→4, already present.</p>
+<p><b>k=3:</b> 1→3→4 and 2→3→4 require 1→4 and 2→4, both already present.</p>
+<p><b>k=4:</b> vertex 4 has no outgoing edge, so no new pair is added.</p>
+
+<p>Thus every Warshall stage has the same matrix:</p>
+<div class="formula">
+W⁽⁴⁾ =
+<span class="matrix">0&nbsp;1&nbsp;1&nbsp;1<br>0&nbsp;0&nbsp;1&nbsp;1<br>0&nbsp;0&nbsp;0&nbsp;1<br>0&nbsp;0&nbsp;0&nbsp;0</span>.
+</div>
+
+<p class="answer">Therefore R is already transitive, and its transitive closure is R itself.</p>
+
+<h2 id="q7">Question 7 — Pigeonhole Principle</h2>
+<div class="q">State Pigeonhole principle. Show that among any eight positive integers, two have the same remainder when divided by 7.</div>
+
+<div class="box"><b>Pigeonhole Principle:</b> if more than n objects are placed into n boxes, at least one box contains at least two objects.</div>
+
+<p>Division by 7 gives only seven possible remainders:</p>
+<div class="formula">0,1,2,3,4,5,6.</div>
+<p>These seven remainder classes are the “boxes.” The eight chosen integers are the “objects.” Since 8 objects are placed into only 7 possible remainder classes, at least two integers must lie in the same class.</p>
+<p class="answer">Hence two of the eight integers have the same remainder when divided by 7.</p>
+
+<h2 id="q8">Question 8 — Graph and Degree</h2>
+<div class="q">What is graph? Find the degree of each vertex of the given graph.</div>
+
+<div class="box">A <b>graph</b> G=(V,E) consists of a nonempty set V of vertices and a set E of edges joining pairs of vertices. The degree deg(v) is the number of edge-ends incident with v. A loop contributes 2 to the degree.</div>
+
+<div class="figure">
+<svg width="730" height="400" viewBox="0 0 730 400" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#222" stroke-width="3" fill="none">
+<line x1="155" y1="75" x2="500" y2="62"/>
+<line x1="500" y1="62" x2="520" y2="275"/>
+<line x1="520" y1="275" x2="175" y2="295"/>
+<line x1="175" y1="295" x2="155" y2="75"/>
+<line x1="155" y1="75" x2="520" y2="275"/>
+<path d="M520 275 C598 218,661 255,615 298 C578 330,536 314,520 275"/>
+<path d="M520 275 C594 299,636 365,574 365 C526 365,501 316,520 275"/>
 </g>
-<!-- 2 -->
-<g id="node2" class="node">
-<title>2</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="128.5" cy="-59" rx="18" ry="18"/>
-<text text-anchor="middle" x="128.5" y="-55.9" font-family="Arial" font-size="12.00">2</text>
-</g>
-<!-- 1&#45;&gt;2 -->
-<g id="edge1" class="edge">
-<title>1&#45;&gt;2</title>
-<path fill="none" stroke="#475569" stroke-width="1.4" d="M35.01,-24.05C53.2,-30.92 83.06,-42.21 103.92,-50.09"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.4" points="102.95,-52.72 111.42,-52.93 104.93,-47.48 102.95,-52.72"/>
-<text text-anchor="middle" x="58" y="-36" font-family="Arial" font-size="10.00">R</text>
-</g>
-<!-- 3 -->
-<g id="node3" class="node">
-<title>3</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="239" cy="-18" rx="18" ry="18"/>
-<text text-anchor="middle" x="239" y="-14.9" font-family="Arial" font-size="12.00">3</text>
-</g>
-<!-- 1&#45;&gt;3 -->
-<g id="edge3" class="edge">
-<title>1&#45;&gt;3</title>
-<path fill="none" stroke="#0f766e" stroke-width="1.4" d="M35.68,-13.46C47.85,-10.38 64.82,-6.6 80,-5 122.87,-0.48 134.13,-0.48 177,-5 189.1,-6.27 202.33,-8.94 213.37,-11.52"/>
-<polygon fill="#0f766e" stroke="#0f766e" stroke-width="1.4" points="212.89,-14.28 221.32,-13.46 214.21,-8.84 212.89,-14.28"/>
-<text text-anchor="middle" x="128.5" y="-8" font-family="Arial" font-size="10.00" fill="#0f766e">required by transitivity</text>
-</g>
-<!-- 2&#45;&gt;3 -->
-<g id="edge2" class="edge">
-<title>2&#45;&gt;3</title>
-<path fill="none" stroke="#475569" stroke-width="1.4" d="M145.51,-52.95C163.7,-46.08 193.56,-34.79 214.42,-26.91"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.4" points="215.43,-29.52 221.92,-24.07 213.45,-24.28 215.43,-29.52"/>
-<text text-anchor="middle" x="199" y="-36" font-family="Arial" font-size="10.00">R</text>
-</g>
-</g>
+<g fill="#111"><circle cx="155" cy="75" r="6"/><circle cx="500" cy="62" r="6"/><circle cx="520" cy="275" r="6"/><circle cx="175" cy="295" r="6"/></g>
+<g font-size="21"><text x="115" y="65">v₄</text><text x="515" y="55">v₃</text><text x="532" y="305">v₂</text><text x="137" y="325">v₁</text></g>
 </svg>
-<div class="caption">The direct arrow 1→3 is exactly the arrow required by transitivity from 1→2 and 2→3.</div></div>
-<p>A familiar numerical example is the relation <span class="math">≤</span> on integers: if <span class="math">a≤b</span> and <span class="math">b≤c</span>, then necessarily <span class="math">a≤c</span>. Therefore <span class="math">≤</span> is transitive.</p>
-<h3>3(a).3 Example of a non-transitive relation</h3>
-<p>Let</p><div class="eq"><strong>S={(1,2),(2,3)}</strong> on <strong>A={1,2,3}</strong>.</div>
-<p>We have <span class="math">(1,2)∈S</span> and <span class="math">(2,3)∈S</span>. If <span class="math">S</span> were transitive, <span class="math">(1,3)</span> would also have to belong to <span class="math">S</span>. But <span class="math">(1,3)∉S</span>. Therefore <span class="math">S</span> is <strong>not transitive</strong>.</p>
-<div class="diagram"><svg width="225pt" height="106pt"
- viewBox="0.00 0.00 224.80 105.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 91.4)">
-<title>NT</title>
-<!-- 1 -->
-<g id="node1" class="node">
-<title>1</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="18" cy="-18" rx="18" ry="18"/>
-<text text-anchor="middle" x="18" y="-14.9" font-family="Arial" font-size="12.00">1</text>
-</g>
-<!-- 2 -->
-<g id="node2" class="node">
-<title>2</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="98" cy="-59" rx="18" ry="18"/>
-<text text-anchor="middle" x="98" y="-55.9" font-family="Arial" font-size="12.00">2</text>
-</g>
-<!-- 1&#45;&gt;2 -->
-<g id="edge1" class="edge">
-<title>1&#45;&gt;2</title>
-<path fill="none" stroke="#475569" stroke-width="1.4" d="M34.41,-26.1C45.84,-32.11 61.6,-40.39 74.45,-47.15"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.4" points="73.24,-49.67 81.62,-50.92 75.84,-44.72 73.24,-49.67"/>
-<text text-anchor="middle" x="58" y="-42" font-family="Arial" font-size="10.00">R</text>
-</g>
-<!-- 3 -->
-<g id="node3" class="node">
-<title>3</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="178" cy="-18" rx="18" ry="18"/>
-<text text-anchor="middle" x="178" y="-14.9" font-family="Arial" font-size="12.00">3</text>
-</g>
-<!-- 1&#45;&gt;3 -->
-<g id="edge3" class="edge">
-<title>1&#45;&gt;3</title>
-<path fill="none" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5,2" d="M35.68,-13.46C47.85,-10.38 64.82,-6.6 80,-5 95.91,-3.32 100.09,-3.32 116,-5 131.18,-6.6 148.15,-10.38 160.32,-13.46"/>
-<text text-anchor="middle" x="98" y="-8" font-family="Arial" font-size="10.00" fill="#b91c1c">missing</text>
-</g>
-<!-- 2&#45;&gt;3 -->
-<g id="edge2" class="edge">
-<title>2&#45;&gt;3</title>
-<path fill="none" stroke="#475569" stroke-width="1.4" d="M114.41,-50.9C125.84,-44.89 141.6,-36.61 154.45,-29.85"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.4" points="155.84,-32.28 161.62,-26.08 153.24,-27.33 155.84,-32.28"/>
-<text text-anchor="middle" x="138" y="-42" font-family="Arial" font-size="10.00">R</text>
-</g>
-</g>
-</svg>
-<div class="caption">The dashed 1→3 arrow is missing from the relation, so the relation fails the transitivity condition.</div></div>
-<div class="exam-tip"><strong>Exam test for transitivity:</strong> do not check only whether arrows “look connected.” Find every pair <span class="math">(a,b)</span> and <span class="math">(b,c)</span>. For each such pair, verify that <span class="math">(a,c)</span> is also in the relation. One missing required pair is enough to prove the relation is not transitive.</div>
+<div class="caption">Reconstruction of the scan; two loops are visible at v₂.</div>
+</div>
 
-<div class="question">3(b) Explain the types of matrices: square, diagonal, identity and zero. Find A<sup>−1</sup> by the adjoint method for A = [[4,3],[3,2]]. <span class="marks">4+2 marks</span></div>
-<h3>3(b).1 Types of matrices</h3>
-<p><strong>Square matrix:</strong> A matrix having the same number of rows and columns, i.e. order <span class="math">n×n</span>. Example:</p><div class="eq"><span class="matrix"><span><i>1</i><i>2</i></span><span><i>3</i><i>4</i></span></span>.</div>
-<p><strong>Diagonal matrix:</strong> A square matrix whose entries outside the main diagonal are all zero. Diagonal entries may be zero or non-zero. Example:</p><div class="eq"><span class="matrix"><span><i>2</i><i>0</i><i>0</i></span><span><i>0</i><i>5</i><i>0</i></span><span><i>0</i><i>0</i><i>7</i></span></span>.</div>
-<p><strong>Identity matrix:</strong> A diagonal matrix whose diagonal entries are all 1. It is denoted by <span class="math">I</span> and satisfies <span class="math">AI=IA=A</span>. Example:</p><div class="eq"><span class="matrix"><span><i>1</i><i>0</i></span><span><i>0</i><i>1</i></span></span>.</div>
-<p><strong>Zero matrix:</strong> A matrix in which every entry is zero. Example:</p><div class="eq"><span class="matrix"><span><i>0</i><i>0</i></span><span><i>0</i><i>0</i></span></span>.</div>
-<h3>3(b).2 Find the inverse by adjoint method</h3>
-<p>Given</p><div class="eq"><strong>A = </strong><span class="matrix"><span><i>4</i><i>3</i></span><span><i>3</i><i>2</i></span></span>.</div>
-<p>The adjoint formula is</p><div class="eq"><strong>A<sup>−1</sup> = (1/|A|) adj(A)</strong>, provided <strong>|A|≠0</strong>.</div>
-<div class="proof"><p><strong>Step 1: determinant</strong></p><div class="eq">|A| = 4·2 − 3·3 = 8−9 = <strong>−1</strong>.</div><p>Since <span class="math">|A|=−1≠0</span>, the inverse exists.</p>
-<p><strong>Step 2: cofactors</strong></p><p>For a 2×2 matrix, the cofactor signs are <span class="math">(+,-;-,+)</span>. Thus</p><div class="eq">C = <span class="matrix"><span><i>2</i><i>−3</i></span><span><i>−3</i><i>4</i></span></span>.</div>
-<p><strong>Step 3: adjoint</strong></p><p>The adjoint is the transpose of the cofactor matrix:</p><div class="eq">adj(A)=C<sup>T</sup>=<span class="matrix"><span><i>2</i><i>−3</i></span><span><i>−3</i><i>4</i></span></span>.</div>
-<p><strong>Step 4: inverse</strong></p><div class="eq">A<sup>−1</sup> = (1/−1)<span class="matrix"><span><i>2</i><i>−3</i></span><span><i>−3</i><i>4</i></span></span> = <span class="matrix"><span><i>−2</i><i>3</i></span><span><i>3</i><i>−4</i></span></span>.</div></div>
-<div class="result"><strong>A<sup>−1</sup> = </strong><span class="matrix"><span><i>−2</i><i>3</i></span><span><i>3</i><i>−4</i></span></span>.</div>
-<p><strong>Quick verification:</strong> multiplying <span class="math">A A<sup>−1</sup></span> gives the identity matrix:</p><div class="eq"><span class="matrix"><span><i>4</i><i>3</i></span><span><i>3</i><i>2</i></span></span><span class="matrix"><span><i>−2</i><i>3</i></span><span><i>3</i><i>−4</i></span></span> = <span class="matrix"><span><i>1</i><i>0</i></span><span><i>0</i><i>1</i></span></span>.</div>
-</section>
+<ul>
+<li>deg(v₁)=2: edges v₁v₄ and v₁v₂.</li>
+<li>deg(v₃)=2: edges v₃v₄ and v₃v₂.</li>
+<li>deg(v₄)=3: edges v₄v₁, v₄v₃ and v₄v₂.</li>
+<li>deg(v₂)=3+2+2=7: three ordinary incident edges plus two loops.</li>
+</ul>
+<div class="formula"><b>deg(v₁)=2, deg(v₂)=7, deg(v₃)=2, deg(v₄)=3.</b></div>
+<p>Check: 2+7+2+3=14=2|E|, hence |E|=7, matching 5 ordinary edges and 2 loops.</p>
 
-<section id="q4">
-<h2>4. Linear Recurrence Relation with a Repeated Root</h2>
-<div class="question">Consider the recurrence relation a<sub>n</sub> = 4a<sub>n−1</sub> − 4a<sub>n−2</sub>. Find the general solution. (i) Find the solution when a<sub>0</sub>=1, a<sub>1</sub>=2. (ii) Find the solution when a<sub>0</sub>=1, a<sub>1</sub>=8.</div>
-<h3>4.1 Form the characteristic equation</h3>
-<p>Rewrite the recurrence in homogeneous form:</p><div class="eq">a<sub>n</sub> − 4a<sub>n−1</sub> + 4a<sub>n−2</sub> = 0.</div>
-<p>Assume a trial solution <span class="math">a<sub>n</sub>=r<sup>n</sup></span>. Substitution gives</p><div class="eq">r<sup>n</sup> − 4r<sup>n−1</sup> + 4r<sup>n−2</sup> = 0.</div>
-<p>For <span class="math">r≠0</span>, divide by <span class="math">r<sup>n−2</sup></span>:</p><div class="eq">r² − 4r + 4 = 0.</div>
-<p>Factor:</p><div class="eq"><strong>(r−2)²=0.</strong></div>
-<p>Thus the characteristic equation has the repeated root <span class="math">r=2</span> of multiplicity 2.</p>
-<div class="important"><strong>Repeated-root rule:</strong> if the characteristic root <span class="math">r</span> is repeated twice, the solution is not merely <span class="math">C<sub>1</sub>r<sup>n</sup>+C<sub>2</sub>r<sup>n</sup></span>. The second independent term must be multiplied by <span class="math">n</span>:</div>
-<div class="eq"><strong>a<sub>n</sub> = (C<sub>1</sub> + C<sub>2</sub>n)2<sup>n</sup>.</strong></div>
-<h3>4.2 Part (i): a<sub>0</sub>=1 and a<sub>1</sub>=2</h3>
-<p>Set <span class="math">n=0</span>:</p><div class="eq">a<sub>0</sub>=(C<sub>1</sub>+0)2⁰=C<sub>1</sub>=1.</div>
-<p>So <span class="math">C<sub>1</sub>=1</span>. Now set <span class="math">n=1</span>:</p><div class="eq">a<sub>1</sub>=(1+C<sub>2</sub>)2=2.</div>
-<div class="eq">1+C<sub>2</sub>=1 ⇒ C<sub>2</sub>=0.</div>
-<div class="result"><strong>Therefore, a<sub>n</sub>=2<sup>n</sup>.</strong></div>
-<p>Check: <span class="math">a<sub>0</sub>=1</span>, <span class="math">a<sub>1</sub>=2</span>, and <span class="math">a<sub>2</sub>=4·2−4·1=4=2²</span>.</p>
-<h3>4.3 Part (ii): a<sub>0</sub>=1 and a<sub>1</sub>=8</h3>
-<p>Again <span class="math">a<sub>0</sub>=C<sub>1</sub>=1</span>. For <span class="math">n=1</span>:</p><div class="eq">8=(1+C<sub>2</sub>)2.</div><div class="eq">1+C<sub>2</sub>=4 ⇒ C<sub>2</sub>=3.</div>
-<div class="result"><strong>Therefore, a<sub>n</sub>=(1+3n)2<sup>n</sup>.</strong></div>
-<p>Check: at <span class="math">n=1</span>, <span class="math">a<sub>1</sub>=(1+3)2=8</span>, as required.</p>
-</section>
+<h2 id="q9">Question 9 — Union, Intersection and Difference</h2>
+<div class="q">Discuss union, intersection and difference of two sets with example.</div>
 
-<section id="q5">
-<h2>5. Pigeonhole Principle and Applications</h2>
-<div class="question">Explain the pigeonhole principle and its applications.</div>
-<h3>5.1 Basic pigeonhole principle</h3>
-<div class="definition"><strong>Pigeonhole Principle:</strong> If more than <span class="math">n</span> objects are placed into <span class="math">n</span> boxes, then at least one box contains at least two objects.</div>
-<p>The principle sounds simple, but it is a powerful existence proof. It does not necessarily tell us <em>which</em> box contains the repeated objects; it guarantees that such a box must exist.</p>
-<div class="box"><strong>Example 1 — birthdays:</strong> If there are 13 people, at least two of them were born in the same month. The 13 people are the objects and the 12 months are the boxes. Since 13&gt;12, some month must contain at least two birthdays.</div>
-<h3>5.2 Generalized pigeonhole principle</h3>
-<div class="definition">If <span class="math">N</span> objects are distributed among <span class="math">k</span> boxes, then at least one box contains at least<div class="eq"><strong>⌈N/k⌉</strong></div>objects, where <span class="math">⌈x⌉</span> is the smallest integer greater than or equal to <span class="math">x</span>.</div>
-<div class="box"><strong>Example 2:</strong> If 10 balls are placed into 3 boxes, at least one box contains at least<div class="eq">⌈10/3⌉ = ⌈3.333…⌉ = <strong>4</strong></div>balls.</div>
-<h3>5.3 Why the generalized form is true</h3>
-<p>Assume, for contradiction, that every box contains at most <span class="math">⌈N/k⌉−1</span> objects. Then all <span class="math">k</span> boxes together can contain fewer than <span class="math">N</span> objects, contradicting the fact that <span class="math">N</span> objects were placed. Therefore at least one box must contain <span class="math">⌈N/k⌉</span> or more objects.</p>
-<h3>5.4 Typical applications</h3>
-<ul><li><strong>Duplicate/repetition arguments:</strong> showing that two people share a birthday month or two files have the same hash bucket.</li><li><strong>Number theory:</strong> proving that some integers have the same remainder modulo <span class="math">m</span>.</li><li><strong>Computer science:</strong> collisions in hashing and distribution of records among storage buckets.</li><li><strong>Graph theory:</strong> proving that certain vertices must have repeated degrees under suitable conditions.</li><li><strong>Scheduling and allocation:</strong> guaranteeing that some time slot/resource contains a minimum number of tasks.</li></ul>
-<div class="box"><strong>Example 3 — remainders:</strong> Choose any 6 integers. When divided by 5, an integer can have only one of 5 remainders: 0,1,2,3,4. Thus 6 integers are placed into 5 remainder classes. By the pigeonhole principle, at least two of the integers have the same remainder when divided by 5.</div>
-<div class="result"><strong>Key idea:</strong> more objects than categories force repetition; in the generalized version, at least one category contains at least ⌈N/k⌉ objects.</div>
-</section>
+<div class="box"><b>Union:</b> A∪B={x | x∈A or x∈B}.<br><br>
+<b>Intersection:</b> A∩B={x | x∈A and x∈B}.<br><br>
+<b>Difference:</b> A−B={x | x∈A and x∉B}.</div>
 
-<section id="q6">
-<h2>6. Mathematical Induction</h2>
-<div class="question">What steps do we follow to prove P(n) by induction? Then prove, for n≥1 and a≠1, that 1+a+a²+⋯+a<sup>n</sup> = (a<sup>n+1</sup>−1)/(a−1). <span class="marks">3+5 marks</span></div>
-<h3>6.1 Steps of mathematical induction</h3>
-<ol><li><strong>Base step:</strong> verify that the statement is true for the first allowed value, usually <span class="math">n=1</span>.</li><li><strong>Induction hypothesis:</strong> assume that the statement is true for an arbitrary positive integer <span class="math">n=k</span>.</li><li><strong>Induction step:</strong> using the induction hypothesis, prove that the statement is true for <span class="math">n=k+1</span>.</li><li><strong>Conclusion:</strong> therefore, by the principle of mathematical induction, the statement is true for every integer <span class="math">n≥1</span>.</li></ol>
-<h3>6.2 Statement to prove</h3>
-<div class="eq"><strong>P(n): 1+a+a²+⋯+a<sup>n</sup> = (a<sup>n+1</sup>−1)/(a−1), &nbsp; a≠1.</strong></div>
-<h3>6.3 Base case: n=1</h3>
-<p>The left-hand side is</p><div class="eq">LHS = 1+a.</div>
-<p>The right-hand side is</p><div class="eq">RHS = (a²−1)/(a−1) = [(a−1)(a+1)]/(a−1) = a+1.</div>
-<p>Since <span class="math">a≠1</span>, division by <span class="math">a−1</span> is valid. Thus <span class="math">LHS=RHS</span>, so <span class="math">P(1)</span> is true.</p>
-<h3>6.4 Induction hypothesis</h3>
-<p>Assume that the result is true for some <span class="math">k≥1</span>:</p><div class="eq"><strong>1+a+a²+⋯+a<sup>k</sup> = (a<sup>k+1</sup>−1)/(a−1).</strong></div>
-<h3>6.5 Prove P(k+1)</h3>
-<p>For <span class="math">k+1</span>, the left side is</p><div class="eq">1+a+a²+⋯+a<sup>k</sup>+a<sup>k+1</sup>.</div>
-<p>Use the induction hypothesis on the first part:</p><div class="eq">= (a<sup>k+1</sup>−1)/(a−1) + a<sup>k+1</sup>.</div>
-<p>Take the common denominator <span class="math">a−1</span>:</p><div class="eq">= [a<sup>k+1</sup>−1 + a<sup>k+1</sup>(a−1)]/(a−1).</div>
-<div class="eq">= [a<sup>k+1</sup>−1+a<sup>k+2</sup>−a<sup>k+1</sup>]/(a−1).</div>
-<div class="eq">= <strong>(a<sup>k+2</sup>−1)/(a−1)</strong>.</div>
-<p>This is exactly the required formula with <span class="math">n=k+1</span>, because <span class="math">(k+1)+1=k+2</span>. Hence <span class="math">P(k+1)</span> is true whenever <span class="math">P(k)</span> is true.</p>
-<div class="result"><strong>Therefore, by mathematical induction, 1+a+a²+⋯+a<sup>n</sup> = (a<sup>n+1</sup>−1)/(a−1) for all n≥1 and a≠1.</strong></div>
-</section>
+<p>Example: let A={1,2,3,4} and B={3,4,5,6}. Then</p>
+<div class="formula">
+A∪B={1,2,3,4,5,6}<br>
+A∩B={3,4}<br>
+A−B={1,2}<br>
+B−A={5,6}.
+</div>
+<p>Union and intersection are commutative; set difference generally is not.</p>
 
-<section id="q7">
-<h2>7. Tautology, Contradiction, Contingency and Contrapositive</h2>
-<div class="question">Explain tautology, contradiction and contingency with examples. Show that implication (P→Q) and contrapositive (¬Q→¬P) are equivalent. <span class="marks">6+2 marks</span></div>
-<h3>7.1 Tautology</h3>
-<div class="definition"><strong>Tautology:</strong> A compound proposition that is true for every possible assignment of truth values to its variables.</div>
-<p>Example: <span class="math">P∨¬P</span>.</p>
-<table><tr><th>P</th><th>¬P</th><th>P∨¬P</th></tr><tr><td>T</td><td>F</td><td><strong>T</strong></td></tr><tr><td>F</td><td>T</td><td><strong>T</strong></td></tr></table>
-<p>The final column is always true, so <span class="math">P∨¬P</span> is a tautology.</p>
-<h3>7.2 Contradiction</h3>
-<div class="definition"><strong>Contradiction:</strong> A compound proposition that is false for every possible assignment of truth values.</div>
-<p>Example: <span class="math">P∧¬P</span>.</p>
-<table><tr><th>P</th><th>¬P</th><th>P∧¬P</th></tr><tr><td>T</td><td>F</td><td><strong>F</strong></td></tr><tr><td>F</td><td>T</td><td><strong>F</strong></td></tr></table>
-<h3>7.3 Contingency</h3>
-<div class="definition"><strong>Contingency:</strong> A compound proposition that is true for some assignments and false for others; therefore it is neither a tautology nor a contradiction.</div>
-<p>Example: <span class="math">P∧Q</span>.</p>
-<table><tr><th>P</th><th>Q</th><th>P∧Q</th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td></tr></table>
-<p>The final column contains both true and false values, so the expression is a contingency.</p>
-<h3>7.4 Equivalence of implication and contrapositive</h3>
-<p>The contrapositive of <span class="math">P→Q</span> is <span class="math">¬Q→¬P</span>. To prove logical equivalence, compare their truth values for all cases:</p>
-<table><tr><th>P</th><th>Q</th><th>P→Q</th><th>¬Q</th><th>¬P</th><th>¬Q→¬P</th></tr><tr><td>T</td><td>T</td><td><strong>T</strong></td><td>F</td><td>F</td><td><strong>T</strong></td></tr><tr><td>T</td><td>F</td><td><strong>F</strong></td><td>T</td><td>F</td><td><strong>F</strong></td></tr><tr><td>F</td><td>T</td><td><strong>T</strong></td><td>F</td><td>T</td><td><strong>T</strong></td></tr><tr><td>F</td><td>F</td><td><strong>T</strong></td><td>T</td><td>T</td><td><strong>T</strong></td></tr></table>
-<p>The columns for <span class="math">P→Q</span> and <span class="math">¬Q→¬P</span> are identical in every row.</p>
-<div class="result"><strong>P→Q ≡ ¬Q→¬P.</strong> Therefore an implication and its contrapositive are logically equivalent.</div>
-</section>
+<h2 id="q10">Question 10 — Relations</h2>
+<div class="q">What is relation? Discuss reflexive, symmetric and transitive relation with examples.</div>
 
-<section id="q8">
-<h2>8. Different Permutations of “MISSISSIPPI”</h2>
-<div class="question">How many different permutations can be formed from the letters of the word “MISSISSIPPI”?</div>
-<h3>8.1 Count the letters</h3>
-<p>The word <strong>MISSISSIPPI</strong> has 11 letters in total:</p>
-<table><tr><th>Letter</th><th>Number of occurrences</th></tr><tr><td>M</td><td>1</td></tr><tr><td>I</td><td>4</td></tr><tr><td>S</td><td>4</td></tr><tr><td>P</td><td>2</td></tr></table>
-<p>If all 11 letters were different, there would be <span class="math">11!</span> arrangements. But swapping identical I's, identical S's, or identical P's does not create a new word. Therefore we divide by the factorials of the repetition counts:</p>
-<div class="eq"><strong>Number = 11!/(4!4!2!).</strong></div>
-<h3>8.2 Calculate</h3>
-<div class="eq">11! = 39,916,800, &nbsp; 4!4!2! = 24×24×2 = 1,152.</div>
-<div class="eq">39,916,800 / 1,152 = <strong>34,650</strong>.</div>
-<div class="result"><strong>Therefore, 34,650 different permutations can be formed.</strong></div>
-<div class="exam-tip"><strong>Common mistake:</strong> do not use 11! directly. The repeated I, S and P letters must be accounted for by dividing by 4!, 4! and 2! respectively.</div>
-</section>
+<div class="box">A binary relation R from A to B is any subset of A×B. A relation on A is a subset of A×A.</div>
 
-<section id="q9">
-<h2>9. Types of Function, Bijection and Inverse</h2>
-<div class="question">List the types of function. Consider f:R→R defined by f(x)=3x+2. (i) Show that f is bijective. (ii) Find f<sup>−1</sup>(x). (iii) Verify that f(f<sup>−1</sup>(x))=x and f<sup>−1</sup>(f(x))=x. <span class="marks">2+6 marks</span></div>
-<h3>9.1 Common types of functions</h3>
-<table><tr><th>Type</th><th>Meaning</th></tr><tr><td><strong>One-to-one (injective)</strong></td><td>Different inputs have different outputs; equivalently <span class="math">f(x<sub>1</sub>)=f(x<sub>2</sub>)⇒x<sub>1</sub>=x<sub>2</sub></span>.</td></tr><tr><td><strong>Many-to-one</strong></td><td>Two or more distinct inputs may have the same output.</td></tr><tr><td><strong>Onto (surjective)</strong></td><td>Every element of the codomain is the image of at least one element of the domain.</td></tr><tr><td><strong>Into</strong></td><td>At least one element of the codomain has no preimage.</td></tr><tr><td><strong>Bijective</strong></td><td>Both one-to-one and onto.</td></tr><tr><td><strong>Identity</strong></td><td><span class="math">f(x)=x</span> for every element in the domain.</td></tr><tr><td><strong>Constant</strong></td><td><span class="math">f(x)=c</span> for the same fixed value <span class="math">c</span> for all inputs.</td></tr></table>
-<h3>9.2 Show that f(x)=3x+2 is injective</h3>
-<p>Let <span class="math">x<sub>1</sub>,x<sub>2</sub>∈R</span> and assume</p><div class="eq">f(x<sub>1</sub>) = f(x<sub>2</sub>).</div>
-<p>Then</p><div class="eq">3x<sub>1</sub>+2 = 3x<sub>2</sub>+2.</div><div class="eq">3x<sub>1</sub>=3x<sub>2</sub> ⇒ x<sub>1</sub>=x<sub>2</sub>.</div>
-<p>Hence <span class="math">f</span> is one-to-one.</p>
-<h3>9.3 Show that f is surjective</h3>
-<p>Take an arbitrary <span class="math">y∈R</span>. We must show that there is some <span class="math">x∈R</span> such that <span class="math">f(x)=y</span>.</p>
-<div class="eq">y=3x+2 ⇒ x=(y−2)/3.</div>
-<p>Because <span class="math">y∈R</span>, the number <span class="math">(y−2)/3</span> is also real. Therefore every real <span class="math">y</span> has a preimage, so <span class="math">f</span> is onto.</p>
-<div class="result"><strong>Since f is both injective and surjective, f is bijective.</strong></div>
-<h3>9.4 Find the inverse function</h3>
-<p>Start with <span class="math">y=3x+2</span>. Solve for <span class="math">x</span>:</p><div class="eq">x=(y−2)/3.</div>
-<p>Interchange the variable names <span class="math">x</span> and <span class="math">y</span>:</p><div class="result"><strong>f<sup>−1</sup>(x)=(x−2)/3.</strong></div>
-<h3>9.5 Verify the inverse</h3>
-<p>First:</p><div class="eq">f(f<sup>−1</sup>(x)) = f((x−2)/3) = 3((x−2)/3)+2 = x−2+2 = <strong>x</strong>.</div>
-<p>Second:</p><div class="eq">f<sup>−1</sup>(f(x)) = f<sup>−1</sup>(3x+2) = [(3x+2)−2]/3 = 3x/3 = <strong>x</strong>.</div>
-<div class="result"><strong>Thus f(f<sup>−1</sup>(x))=x and f<sup>−1</sup>(f(x))=x; the inverse is verified.</strong></div>
-</section>
+<h3>Reflexive</h3>
+<p>R is reflexive if (a,a)∈R for every a∈A. Example: ≤ on integers, because a≤a.</p>
 
-<section id="q10">
-<h2>10. POSET and Proof that ≥ is a Partial Order on Z</h2>
-<div class="question">Define POSET. Show that ≥ is a partial order on the set of integers Z.</div>
-<h3>10.1 Definition of a relation and a POSET</h3>
-<p>A binary relation <span class="math">R</span> on a set <span class="math">A</span> is any subset of <span class="math">A×A</span>. We write <span class="math">aRb</span> when <span class="math">(a,b)∈R</span>.</p>
-<div class="definition"><strong>Partial order:</strong> A binary relation <span class="math">R</span> on a set <span class="math">A</span> is a partial order if it is <strong>reflexive, antisymmetric and transitive</strong>. The ordered pair <span class="math">(A,R)</span> is then called a <strong>partially ordered set (POSET)</strong>.</div>
-<p>The three required properties are:</p>
-<ol><li><strong>Reflexive:</strong> <span class="math">aRa</span> for every <span class="math">a∈A</span>.</li><li><strong>Antisymmetric:</strong> if <span class="math">aRb</span> and <span class="math">bRa</span>, then <span class="math">a=b</span>.</li><li><strong>Transitive:</strong> if <span class="math">aRb</span> and <span class="math">bRc</span>, then <span class="math">aRc</span>.</li></ol>
-<h3>10.2 Relation under consideration</h3>
-<p>Let <span class="math">A=Z</span>, the set of all integers, and define</p><div class="eq"><strong>aRb ⇔ a≥b.</strong></div>
-<p>We must prove the three properties for <strong>arbitrary integers</strong>, not only by giving examples.</p>
-<h3>10.3 Reflexive property</h3>
-<div class="proof"><p>Let <span class="math">a∈Z</span> be arbitrary. Every integer is equal to itself, and equality implies greater than or equal to:</p><div class="eq"><strong>a≥a.</strong></div><p>Therefore <span class="math">aRa</span> for every integer <span class="math">a</span>. Hence <span class="math">≥</span> is <strong>reflexive</strong> on <span class="math">Z</span>.</p></div>
-<h3>10.4 Antisymmetric property</h3>
-<div class="proof"><p>Let <span class="math">a,b∈Z</span> and assume both</p><div class="eq">a≥b &nbsp; and &nbsp; b≥a.</div><p>The first inequality says <span class="math">a</span> is not smaller than <span class="math">b</span>, while the second says <span class="math">b</span> is not smaller than <span class="math">a</span>. Both can be true simultaneously only when</p><div class="eq"><strong>a=b.</strong></div><p>Thus, if <span class="math">aRb</span> and <span class="math">bRa</span>, then <span class="math">a=b</span>. Hence <span class="math">≥</span> is <strong>antisymmetric</strong>.</p></div>
-<div class="exam-tip"><strong>Do not confuse antisymmetric with “not symmetric.”</strong> Antisymmetry allows both <span class="math">aRb</span> and <span class="math">bRa</span> when <span class="math">a=b</span>. It forbids this for two distinct elements.</div>
-<h3>10.5 Transitive property</h3>
-<div class="proof"><p>Let <span class="math">a,b,c∈Z</span> and assume</p><div class="eq">a≥b &nbsp; and &nbsp; b≥c.</div><p>Since <span class="math">a</span> is at least as large as <span class="math">b</span>, and <span class="math">b</span> is at least as large as <span class="math">c</span>, it follows that</p><div class="eq"><strong>a≥c.</strong></div><p>Therefore <span class="math">aRc</span>. Hence <span class="math">≥</span> is <strong>transitive</strong>.</p></div>
-<h3>10.6 Conclusion</h3>
-<p>The relation <span class="math">≥</span> on <span class="math">Z</span> is reflexive, antisymmetric and transitive. Therefore it satisfies all the conditions of a partial order.</p>
-<div class="result"><strong>(Z, ≥) is a partially ordered set (POSET).</strong></div>
-<p class="small">In fact, every pair of integers is comparable under ≥, so it is also a total/linear order; however, proving “partial order” requires only the three properties above.</p>
-</section>
+<h3>Symmetric</h3>
+<p>R is symmetric if (a,b)∈R implies (b,a)∈R. Example: “has the same age as.”</p>
 
-<section id="q11">
-<h2>11. Binary Search Tree (BST)</h2>
-<div class="question">What is a Binary Search Tree (BST)? Explain how elements are inserted into a BST with an example. Construct a BST using 45, 20, 60, 15, 35, 50, 70. Then perform in-order, pre-order and post-order traversals. <span class="marks">2+2+4 marks</span></div>
-<h3>11.1 Definition</h3>
-<div class="definition"><strong>Binary Search Tree:</strong> A BST is a binary tree in which, for every node with key <span class="math">x</span>, all keys in its left subtree are smaller than <span class="math">x</span> and all keys in its right subtree are greater than <span class="math">x</span> (assuming no duplicate keys).</div>
-<p>This ordering property makes searching and insertion efficient when the tree is reasonably balanced.</p>
-<h3>11.2 Insertion algorithm</h3>
-<ol><li>If the tree is empty, make the new value the root.</li><li>Compare the new value with the current node.</li><li>If the new value is smaller, move to the left child.</li><li>If the new value is greater, move to the right child.</li><li>Repeat until an empty child position is found, then insert the value there.</li></ol>
-<h3>11.3 Construct the tree</h3>
-<p>Insert the values in exactly the given order:</p>
-<ol><li><strong>45:</strong> tree is empty, so 45 becomes the root.</li><li><strong>20:</strong> 20&lt;45, so it becomes the left child of 45.</li><li><strong>60:</strong> 60&gt;45, so it becomes the right child of 45.</li><li><strong>15:</strong> 15&lt;45 and 15&lt;20, so it becomes the left child of 20.</li><li><strong>35:</strong> 35&lt;45 but 35&gt;20, so it becomes the right child of 20.</li><li><strong>50:</strong> 50&gt;45 but 50&lt;60, so it becomes the left child of 60.</li><li><strong>70:</strong> 70&gt;45 and 70&gt;60, so it becomes the right child of 60.</li></ol>
-<div class="diagram"><svg width="285pt" height="229pt"
- viewBox="0.00 0.00 284.80 228.80" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 214.4)">
-<title>BST</title>
-<!-- 45 -->
-<g id="node1" class="node">
-<title>45</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="128" cy="-180" rx="20" ry="20"/>
-<text text-anchor="middle" x="128" y="-176.9" font-family="Arial" font-size="12.00">45</text>
-</g>
-<!-- 20 -->
-<g id="node2" class="node">
-<title>20</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="92" cy="-100" rx="20" ry="20"/>
-<text text-anchor="middle" x="92" y="-96.9" font-family="Arial" font-size="12.00">20</text>
-</g>
-<!-- 45&#45;&gt;20 -->
-<g id="edge1" class="edge">
-<title>45&#45;&gt;20</title>
-<path fill="none" stroke="#475569" stroke-width="1.3" d="M119.83,-161.3C113.94,-148.55 106.03,-131.41 100.15,-118.66"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.3" points="100.01,-118.36 100.01,-118.36 100.01,-118.36 100.01,-118.36"/>
-</g>
-<!-- 60 -->
-<g id="node3" class="node">
-<title>60</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="164" cy="-100" rx="20" ry="20"/>
-<text text-anchor="middle" x="164" y="-96.9" font-family="Arial" font-size="12.00">60</text>
-</g>
-<!-- 45&#45;&gt;60 -->
-<g id="edge2" class="edge">
-<title>45&#45;&gt;60</title>
-<path fill="none" stroke="#475569" stroke-width="1.3" d="M136.17,-161.3C142.06,-148.55 149.97,-131.41 155.85,-118.66"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.3" points="155.99,-118.36 155.99,-118.36 155.99,-118.36 155.99,-118.36"/>
-</g>
-<!-- 15 -->
-<g id="node4" class="node">
-<title>15</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="20" cy="-20" rx="20" ry="20"/>
-<text text-anchor="middle" x="20" y="-16.9" font-family="Arial" font-size="12.00">15</text>
-</g>
-<!-- 20&#45;&gt;15 -->
-<g id="edge3" class="edge">
-<title>20&#45;&gt;15</title>
-<path fill="none" stroke="#475569" stroke-width="1.3" d="M78.79,-84.69C65.9,-70.73 46.39,-49.59 33.43,-35.55"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.3" points="33.12,-35.22 33.12,-35.22 33.12,-35.22 33.12,-35.22"/>
-</g>
-<!-- 35 -->
-<g id="node5" class="node">
-<title>35</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="92" cy="-20" rx="20" ry="20"/>
-<text text-anchor="middle" x="92" y="-16.9" font-family="Arial" font-size="12.00">35</text>
-</g>
-<!-- 20&#45;&gt;35 -->
-<g id="edge4" class="edge">
-<title>20&#45;&gt;35</title>
-<path fill="none" stroke="#475569" stroke-width="1.3" d="M92,-79.72C92,-67.72 92,-52.35 92,-40.34"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.3" points="92,-40.06 92,-40.06 92,-40.06 92,-40.06"/>
-</g>
-<!-- 50 -->
-<g id="node6" class="node">
-<title>50</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="164" cy="-20" rx="20" ry="20"/>
-<text text-anchor="middle" x="164" y="-16.9" font-family="Arial" font-size="12.00">50</text>
-</g>
-<!-- 60&#45;&gt;50 -->
-<g id="edge5" class="edge">
-<title>60&#45;&gt;50</title>
-<path fill="none" stroke="#475569" stroke-width="1.3" d="M164,-79.72C164,-67.72 164,-52.35 164,-40.34"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.3" points="164,-40.06 164,-40.06 164,-40.06 164,-40.06"/>
-</g>
-<!-- 70 -->
-<g id="node7" class="node">
-<title>70</title>
-<ellipse fill="none" stroke="#334155" stroke-width="1.6" cx="236" cy="-20" rx="20" ry="20"/>
-<text text-anchor="middle" x="236" y="-16.9" font-family="Arial" font-size="12.00">70</text>
-</g>
-<!-- 60&#45;&gt;70 -->
-<g id="edge6" class="edge">
-<title>60&#45;&gt;70</title>
-<path fill="none" stroke="#475569" stroke-width="1.3" d="M177.21,-84.69C190.1,-70.73 209.61,-49.59 222.57,-35.55"/>
-<polygon fill="#475569" stroke="#475569" stroke-width="1.3" points="222.88,-35.22 222.88,-35.22 222.88,-35.22 222.88,-35.22"/>
-</g>
-</g>
-</svg>
-<div class="caption">BST formed from 45, 20, 60, 15, 35, 50, 70.</div></div>
-<h3>11.4 Traversals</h3>
-<p><strong>In-order traversal:</strong> Left → Root → Right. For a BST this produces the keys in ascending order.</p><div class="result"><strong>15, 20, 35, 45, 50, 60, 70</strong></div>
-<p><strong>Pre-order traversal:</strong> Root → Left → Right.</p><div class="result"><strong>45, 20, 15, 35, 60, 50, 70</strong></div>
-<p><strong>Post-order traversal:</strong> Left → Right → Root.</p><div class="result"><strong>15, 35, 20, 50, 70, 60, 45</strong></div>
-<table><tr><th>Traversal</th><th>Rule</th><th>Result</th></tr><tr><td>In-order</td><td>L-Rt-R</td><td>15, 20, 35, 45, 50, 60, 70</td></tr><tr><td>Pre-order</td><td>Rt-L-R</td><td>45, 20, 15, 35, 60, 50, 70</td></tr><tr><td>Post-order</td><td>L-R-Rt</td><td>15, 35, 20, 50, 70, 60, 45</td></tr></table>
-</section>
+<h3>Transitive</h3>
+<p>R is transitive if (a,b)∈R and (b,c)∈R imply (a,c)∈R. Example: ≤ on integers, because a≤b and b≤c imply a≤c.</p>
 
-<section class="memory">
-<h2>Final Revision Sheet</h2>
-<table><tr><th>Topic</th><th>What you must remember</th></tr>
-<tr><td>Permutation</td><td><span class="math"><sup>n</sup>P<sub>r</sub>=n!/(n−r)!</span>; order matters.</td></tr>
-<tr><td>Combination</td><td><span class="math"><sup>n</sup>C<sub>r</sub>=n!/[r!(n−r)!]</span>; order does not matter.</td></tr>
-<tr><td>Pascal recurrence</td><td><span class="math"><sup>n</sup>C<sub>r</sub>=<sup>n−1</sup>C<sub>r</sub>+<sup>n−1</sup>C<sub>r−1</sub></span>.</td></tr>
-<tr><td>Finite automaton</td><td><span class="math">M=(Q,Σ,δ,q<sub>0</sub>,F)</span>.</td></tr>
-<tr><td>DFA construction</td><td>Track parity of 1s + suffix progress toward 111; accept O3 only.</td></tr>
-<tr><td>Transitive</td><td><span class="math">aRb∧bRc⇒aRc</span>.</td></tr>
-<tr><td>Matrix inverse</td><td><span class="math">A<sup>−1</sup>=(1/|A|)adj(A)</span>; here <span class="math">A<sup>−1</sup>=[[-2,3],[3,-4]]</span>.</td></tr>
-<tr><td>Repeated root recurrence</td><td>Repeated root 2 gives <span class="math">a<sub>n</sub>=(C<sub>1</sub>+C<sub>2</sub>n)2<sup>n</sup></span>.</td></tr>
-<tr><td>Pigeonhole</td><td><span class="math">N</span> objects in <span class="math">k</span> boxes ⇒ one box has at least <span class="math">⌈N/k⌉</span>.</td></tr>
-<tr><td>Induction</td><td>Base case → assume P(k) → prove P(k+1) → conclude.</td></tr>
-<tr><td>Contrapositive</td><td><span class="math">P→Q ≡ ¬Q→¬P</span>.</td></tr>
-<tr><td>MISSISSIPPI</td><td><span class="math">11!/(4!4!2!)=34,650</span>.</td></tr>
-<tr><td>Inverse function</td><td>For <span class="math">f(x)=3x+2</span>, <span class="math">f<sup>−1</sup>(x)=(x−2)/3</span>.</td></tr>
-<tr><td>POSET</td><td>Prove reflexive + antisymmetric + transitive.</td></tr>
-<tr><td>BST</td><td>Left smaller, right larger; know L-Root-R, Root-L-R, L-R-Root.</td></tr></table>
-</section>
-<p class="footer">Prepared as a full-length study and exam-writing guide from the supplied question papers. The detailed reasoning is intentionally retained so you can understand where each answer comes from and reproduce the method for full method marks.</p>
+<p>A non-example of transitivity: R={(1,2),(2,3)} on {1,2,3}; it is not transitive because (1,3) is missing.</p>
+<div class="exam">A relation that is reflexive, symmetric and transitive is an <b>equivalence relation</b>.</div>
+
+<h2 id="q11">Question 11 — Recurrence Relation</h2>
+<div class="q">Define recurrence relation. Solve aₙ=5aₙ₋₁−6aₙ₋₂ with a₀=5 and a₁=7.</div>
+
+<div class="box">A <b>recurrence relation</b> defines each term of a sequence in terms of one or more preceding terms. Initial conditions determine the particular sequence.</div>
+
+<p>Given</p>
+<div class="formula">aₙ−5aₙ₋₁+6aₙ₋₂=0.</div>
+
+<h3>Characteristic equation</h3>
+<div class="formula">
+r²−5r+6=0<br>
+(r−2)(r−3)=0.
+</div>
+<p>Roots: r=2 and r=3.</p>
+
+<h3>General solution</h3>
+<div class="formula">aₙ=A2ⁿ+B3ⁿ.</div>
+
+<h3>Use the initial conditions</h3>
+<div class="formula">
+a₀=5 ⇒ A+B=5 &nbsp;&nbsp;(1)<br>
+a₁=7 ⇒ 2A+3B=7 &nbsp;&nbsp;(2)
+</div>
+<p>Twice (1) gives 2A+2B=10. Subtracting from (2): B=−3. Then A=8.</p>
+
+<p class="answer">Therefore,</p>
+<div class="formula"><b>aₙ=8·2ⁿ−3·3ⁿ.</b></div>
+
+<p>Check: a₀=8−3=5 and a₁=16−9=7.</p>
+
+<h2>Quick Revision Table</h2>
+<table>
+<tr><th class="left">Question</th><th class="left">Key answer</th></tr>
+<tr><td class="left">Q1</td><td class="left">Final truth values T,F,T,T → contingency.</td></tr>
+<tr><td class="left">Q2</td><td class="left">Σk²=n(n+1)(2n+1)/6.</td></tr>
+<tr><td class="left">Q3</td><td class="left">Four parity states; qOO is the only final state.</td></tr>
+<tr><td class="left">Q4</td><td class="left">10×26⁷=80,318,101,760.</td></tr>
+<tr><td class="left">Q5</td><td class="left">C(10,4)C(8,3)=11,760.</td></tr>
+<tr><td class="left">Q6</td><td class="left">R is already transitive; closure=R.</td></tr>
+<tr><td class="left">Q7</td><td class="left">8 integers, 7 remainder classes ⇒ same remainder pair.</td></tr>
+<tr><td class="left">Q8</td><td class="left">deg(v₁)=2, deg(v₂)=7, deg(v₃)=2, deg(v₄)=3.</td></tr>
+<tr><td class="left">Q11</td><td class="left">aₙ=8·2ⁿ−3·3ⁿ.</td></tr>
+</table>
+
+<div class="note"><b>Graph note:</b> the supplied scan appears to show two distinct loops at v₂. The degree calculation therefore counts two loops, each contributing 2.</div>
 </main></body></html>
