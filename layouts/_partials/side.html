@@ -1,0 +1,14 @@
+<aside class="left" aria-label="Profile, contact and tags">
+  {{ partial "me.html" . }}
+  {{- with site.Taxonomies.tags }}
+
+  <section class="box">
+    <h2 class="bar">Tags</h2>
+    <ul class="tags">
+      {{- range . }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</aside>

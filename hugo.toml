@@ -1,0 +1,17 @@
+baseURL = "https://himansu.com.np/"
+locale = "en"
+title = "0xtheM7"
+
+# show tags exactly as written, so "SSRF" stays "SSRF"
+capitalizeListTitles = false
+# every tag gets a page, but there is no page listing all tags (the sidebar does that)
+disableKinds = ["taxonomy"]
+
+[taxonomies]
+tag = "tags"
+
+[params]
+description = "0xtheM7: web security research and blog."
+
+[markup.highlight]
+style = "nord"

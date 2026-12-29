@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main>
+  <section class="box">
+    <h1 class="bar">{{ if eq .Kind "term" }}Tag: {{ end }}{{ .Title }}</h1>
+    {{- with .RegularPages }}
+    {{ partial "posts.html" . }}
+    {{- else }}
+    <p>Nothing posted yet.</p>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <p class="all"><a href="{{ .RelPermalink }}">RSS feed</a></p>
+    {{- end }}
+  </section>
+</main>
+
+{{ partial "side.html" . }}
+{{ end }}

@@ -1,0 +1,21 @@
+<section class="box">
+  <h2 class="bar">Profile</h2>
+  {{- /* put profile.jpg, profile.png or profile.webp in assets/ and it replaces the pixel face */}}
+  {{- with resources.GetMatch "profile.*" }}
+  {{- with .Fill "288x288 Top" }}
+  <img class="face photo" src="{{ .RelPermalink }}" width="144" height="144" alt="">
+  {{- end }}
+  {{- else }}
+  <img class="face" src="/image/ui/face.png" width="112" height="112" alt="">
+  {{- end }}
+  <dl>
+    <dt>handle</dt><dd>0xtheM7</dd>
+  </dl>
+</section>
+<section class="box" id="contact">
+  <h2 class="bar">Contact</h2>
+  <ul class="badges">
+    <li><a href="https://github.com/0xthem7"><img src="/image/ui/buttons/github.gif" width="88" height="31" alt="">GitHub</a></li>
+    <li><a href="https://hackerone.com/0xthem7"><img src="/image/ui/buttons/hackerone.gif" width="88" height="31" alt="">HackerOne</a></li>
+  </ul>
+</section>

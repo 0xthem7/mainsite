@@ -1,0 +1,429 @@
+/* pixel pictures live in static/image/ui, everything else is plain boxes */
+:root {
+  --navy: #0d2668;
+  --blue: #1b5fc4;
+  --mid: #3f97ea;
+  --sky: #8fd0f8;
+  --pale: #d4efff;
+  --red: #d42a22;
+  --yellow: #ffd84a;
+  --pixel: "Silkscreen", "Courier New", monospace;
+  --cartoon: "Potta One", "Arial Rounded MT Bold", Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 18px 0 40px;
+  color: var(--navy);
+  font: 12px/18px Verdana, Geneva, Tahoma, sans-serif;
+  background: var(--sky) url("./image/ui/sky.png");
+  background-size: 240px 180px;
+  image-rendering: pixelated;
+}
+
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+img { display: block; }
+ul { list-style: none; }
+a { color: var(--blue); }
+a:hover { color: var(--red); background: var(--yellow); }
+:focus-visible { outline: 2px dashed var(--red); outline-offset: 2px; }
+
+/* the page is one strip of gingham with everything stuck on it */
+.page {
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 2px solid var(--navy);
+  outline: 4px solid #fff;
+  background:
+    repeating-linear-gradient(90deg, #8fd0f880 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(#8fd0f880 0 12px, transparent 12px 24px),
+    #fff;
+}
+
+/* ---- header ---- */
+
+header {
+  position: relative;
+  height: 250px;
+  background: var(--blue) url("./image/ui/scene.png") no-repeat -14px bottom;
+  border-bottom: 2px solid var(--navy);
+}
+
+.logo {
+  position: absolute;
+  right: 40px;
+  top: 38px;
+}
+
+.mail {
+  position: absolute;
+  right: 16px;
+  top: 128px;
+  z-index: 2;
+}
+
+/* ---- menu ---- */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: -20px;
+  padding: 0 14px;
+  position: relative;
+}
+
+nav a,
+.linkme button {
+  border: 8px solid transparent;
+  border-image: url("./image/ui/btn.png") 8 fill / 8px;
+  color: #fff;
+  font: bold 12px/1 Verdana, Geneva, Tahoma, sans-serif;
+  text-decoration: none;
+  text-shadow: 1px 1px var(--navy);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 8px 2px 4px;
+}
+
+.logo:hover { background: none; }
+
+nav a:hover,
+.linkme button:hover {
+  color: var(--navy);
+  background: none;
+  border-image-source: url("./image/ui/btn-on.png");
+  text-shadow: none;
+}
+
+nav a:active,
+.linkme button:active { translate: 0 2px; }
+
+/* ---- boxes ---- */
+
+.columns {
+  display: grid;
+  grid-template: "left main right" / 178px minmax(0, 1fr) 172px;
+  gap: 12px;
+  align-items: start;
+  padding: 16px 14px 0;
+}
+
+main { grid-area: main; }
+.left { grid-area: left; }
+.right { grid-area: right; }
+
+.box {
+  border: 10px solid transparent;
+  border-image: url("./image/ui/frame.png") 10 fill / 10px;
+  margin-bottom: 12px;
+}
+
+/* striped title strip with a plain name in the middle of the lines */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -2px -2px 8px;
+  font: bold 12px/16px Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.bar::before,
+.bar::after {
+  content: "";
+  height: 10px;
+  background: repeating-linear-gradient(var(--sky) 0 2px, transparent 2px 4px);
+}
+
+.bar::before { width: 12px; }
+.bar::after { flex: 1; }
+
+/* ---- middle ---- */
+
+.hello {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 6px 12px 0;
+  background: var(--pale);
+  border-bottom: 2px dotted var(--mid);
+}
+
+.hello p {
+  align-self: center;
+  text-align: center;
+  color: var(--blue);
+  font: 16px/22px var(--cartoon);
+}
+
+/* fat white letters with a blue edge and a navy drop */
+.hello b {
+  display: block;
+  color: #fff;
+  font: 34px/42px var(--cartoon);
+  -webkit-text-stroke: 7px var(--blue);
+  paint-order: stroke fill;
+  text-shadow: 0 3px var(--navy);
+}
+
+.hello + blockquote {
+  margin: 0;
+  padding: 6px 8px 4px;
+  text-align: center;
+}
+
+.hello + blockquote cite { font: 11px/16px Verdana, Geneva, Tahoma, sans-serif; color: var(--blue); }
+
+/* the lights are green in the file */
+.divider {
+  margin: 0 auto 12px;
+  max-width: 100%;
+  height: 20px;
+  object-fit: cover;
+  filter: hue-rotate(85deg) brightness(1.2);
+}
+
+.posts li {
+  padding: 5px 2px 5px 18px;
+  background: url("./image/ui/icons/pen.png") no-repeat 0 8px / 12px 12px;
+}
+
+.posts li + li { border-top: 1px dashed var(--sky); }
+.posts a { display: block; width: fit-content; font-weight: bold; }
+
+.all {
+  margin-top: 6px;
+  padding: 6px;
+  font-weight: bold;
+  background: var(--pale);
+}
+
+.all a { display: flex; align-items: center; gap: 10px; }
+
+.posts time { color: var(--blue); }
+
+/* ---- left ---- */
+
+.face {
+  margin: 0 auto 8px;
+  background: var(--pale);
+  border: 2px solid var(--navy);
+}
+
+/* saved at double size; the border sits outside so the pixels stay exact */
+.photo { box-sizing: content-box; image-rendering: auto; }
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  font-size: 11px;
+}
+
+dt, dd {
+  padding: 2px 4px;
+  border-top: 1px dotted var(--mid);
+}
+
+dt { font-weight: bold; color: var(--blue); }
+
+.track {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  padding: 3px 5px;
+  white-space: nowrap;
+  color: #7df0a0;
+  font: 11px/16px "Courier New", monospace;
+  background: #0b1430;
+  border: 2px inset var(--sky);
+}
+
+.track i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+}
+
+/* bars only move while the song plays */
+.track.on i { animation: bars .5s steps(3) infinite alternate; }
+.track i:nth-child(2) { animation-delay: -.2s !important; }
+.track i:nth-child(3) { animation-delay: -.35s !important; }
+.track i:nth-child(4) { animation-delay: -.1s !important; }
+
+@keyframes bars { to { height: 12px; } }
+
+/* ---- right ---- */
+
+/* leaves room for the mail delivery */
+.right { padding-top: 30px; }
+
+.reading { margin-bottom: 0; }
+.badges li { padding: 5px 0; }
+
+.badges a {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-weight: bold;
+}
+
+.spidey { margin: -4px 18px -70px auto; }
+
+/* ---- blog ---- */
+
+.blog { grid-template: "left main" / 178px minmax(0, 1fr); }
+
+.tags li { padding: 2px 4px; }
+
+.post {
+  padding: 0 6px 6px;
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.post .bar { margin-inline: -8px; }
+.post h1 { font: bold 22px/28px Verdana, Geneva, Tahoma, sans-serif; }
+
+.meta {
+  margin-bottom: 16px;
+  padding-bottom: 6px;
+  font-size: 12px;
+  border-bottom: 2px dotted var(--mid);
+}
+
+.post h2,
+.post h3 {
+  margin: 24px 0 8px;
+  color: var(--red);
+  font: bold 17px/24px Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.post h3 { color: var(--blue); font-size: 14px; }
+
+.post :is(p, ul, ol, blockquote, table, .highlight):not(.bar, .meta, li *, blockquote :last-child) { margin: 0 0 14px; }
+.post ul { padding-left: 22px; list-style: square; }
+.post ol { padding-left: 26px; }
+.post li::marker { color: var(--red); }
+
+/* screenshots should stay smooth, only the site art is pixelated */
+.post img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--navy);
+  image-rendering: auto;
+}
+
+.post code {
+  padding: 1px 4px;
+  font: 13px/20px Menlo, Consolas, "Courier New", monospace;
+  background: var(--pale);
+  overflow-wrap: anywhere;
+}
+
+.post pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  color: #e6f3ff;
+  background: #0b1430 !important;
+  border: 2px inset var(--sky);
+}
+
+.post pre code { padding: 0; background: none; overflow-wrap: normal; }
+
+.post blockquote {
+  padding: 8px 12px;
+  background: #fff6cf;
+  border-left: 4px solid var(--red);
+}
+
+.post table { display: block; overflow-x: auto; border-collapse: collapse; }
+
+.post :is(th, td) {
+  padding: 4px 10px;
+  text-align: left;
+  border: 1px solid var(--mid);
+}
+
+.post th { background: var(--pale); }
+
+.turn { display: flex; gap: 12px; font-weight: bold; }
+.turn .next { margin-left: auto; }
+
+/* ---- bottom ---- */
+
+.card { margin: 0 auto 12px; }
+
+.linkme code {
+  text-overflow: ellipsis;
+  cursor: text;
+  user-select: all;
+}
+
+.linkme button {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 2px 0;
+  background: none;
+  cursor: pointer;
+}
+
+footer {
+  overflow: hidden;
+  height: 70px;
+  background: linear-gradient(transparent 60px, var(--navy) 60px 62px, var(--mid) 62px);
+}
+
+.runner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  padding-top: 6px;
+  font: 16px/1 var(--pixel);
+  animation: run 14s -5s linear infinite;
+}
+
+@keyframes run {
+  from { transform: translateX(900px); }
+  to { transform: translateX(-100%); }
+}
+
+/* ---- smaller screens ---- */
+
+@media (max-width: 900px) {
+  .hello { padding-inline: 4px; }
+}
+
+@media (max-width: 760px) {
+  body { padding: 0 0 20px; font-size: 14px; line-height: 21px; }
+  .page { border-width: 0 0 2px; outline: 0; }
+  .columns { grid-template: "main main" "left right" / minmax(0, 1fr) minmax(0, 1fr); padding-inline: 8px; }
+  header { background-position: -96px bottom; }
+  .logo { inset: auto 0 24px auto; }
+  .logo img { width: 297px; height: 90px; }
+  .mail { right: 0; top: 8px; width: 122px; height: auto; }
+  nav { justify-content: center; padding: 0 6px; }
+  nav a { padding-right: 4px; }
+  .right { padding-top: 0; }
+  .blog { grid-template: "main" "left" / minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .runner, .track i { animation: none !important; }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ if .IsHome }}{{ site.Title }} | web security research{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ .Description | default site.Params.description }}">
+    <link rel="icon" href="/image/mail-doraemon.gif">
+    {{- with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+    {{- end }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Potta+One&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    {{- with resources.Get "style.css" | fingerprint }}
+    <link href="{{ .RelPermalink }}" rel="stylesheet">
+    {{- end }}
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        {{ if .IsHome -}}
+        <h1 class="logo"><img src="/image/ui/logo.gif" width="396" height="120" alt="0xtheM7"></h1>
+        {{- else -}}
+        <a class="logo" href="/"><img src="/image/ui/logo.gif" width="396" height="120" alt="0xtheM7, back to home"></a>
+        {{- end }}
+        <img class="mail" src="/image/mail-doraemon.gif" width="182" height="211" alt="Doraemon flying in with a bag of mail">
+      </header>
+
+      <nav aria-label="Main">
+        <a href="/blog/"><img src="/image/ui/icons/pen.png" width="24" height="24" alt="">Blog</a>
+        <a href="/#reading"><img src="/image/ui/icons/links.png" width="24" height="24" alt="">Reading</a>
+        <a href="#contact"><img src="/image/ui/icons/mail.png" width="24" height="24" alt="">Contact</a>
+      </nav>
+
+      <div class="columns{{ if not .IsHome }} blog{{ end }}">
+        {{ block "main" . }}{{ end }}
+      </div>
+
+      <footer>
+        <p class="runner"><img src="/image/gif/pokemon 133.gif" width="47" height="55" alt=""> Byeeeeeeee!!!</p>
+      </footer>
+    </div>
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

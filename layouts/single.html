@@ -1,0 +1,19 @@
+{{ define "main" }}
+<main>
+  <article class="box post">
+    <p class="bar">Blog</p>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>, {{ .ReadingTime }} min read
+      {{- range .GetTerms "tags" }} <a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
+    </p>
+    {{ .Content }}
+  </article>
+  <p class="turn">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">&lt;&lt; {{ .Title }}</a>{{ end }}
+    {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} &gt;&gt;</a>{{ end -}}
+  </p>
+</main>
+
+{{ partial "side.html" . }}
+{{ end }}

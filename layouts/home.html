@@ -1,0 +1,101 @@
+{{ define "main" }}
+<main>
+  <section class="box">
+    <h2 class="bar">About</h2>
+    <div class="hello">
+      <img src="/image/gif/yoo.gif" width="58" height="77" alt="">
+      <p><b>Hello there!</b> It's me 0xtheM7!!</p>
+      <img src="/image/gif/pcnerd.gif" width="107" height="98" alt="">
+    </div>
+    <blockquote>
+      <p>"I am a hacker, enter my world..."</p>
+      <cite>The Mentor, 1986</cite>
+    </blockquote>
+  </section>
+  <img class="divider" src="/image/gif/divider/greenblinkdivider.gif" width="480" height="20" alt="">
+
+  <section class="box">
+    <h2 class="bar">Latest posts</h2>
+    {{- with where site.RegularPages "Section" "blog" }}
+    {{ partial "posts.html" (first 5 .) }}
+    <p class="all"><a href="/blog/">All posts</a></p>
+    {{- else }}
+    <p>Nothing posted yet.</p>
+    {{- end }}
+  </section>
+
+  <!-- Advisories: fill in and uncomment when there is something public to list.
+  <section class="box" id="advisories">
+    <h2 class="bar">Advisories</h2>
+    <ul class="posts">
+      <li><a href="LINK">CVE-YYYY-NNNNN</a> product, bug class, impact</li>
+    </ul>
+  </section>
+  -->
+</main>
+
+<aside class="left" aria-label="Profile, contact and music">
+  {{ partial "me.html" . }}
+  <section class="box player">
+    <h2 class="bar">Music</h2>
+    <audio id="background-music" src="/audio/doraemon-01.mp3" loop preload="metadata"></audio>
+    <button class="track" id="music-toggle" type="button" aria-pressed="false" title="play / stop"><i></i><i></i><i></i><i></i> doraemon-01.mp3</button>
+  </section>
+  <img class="card" src="/image/ui/card.gif" width="176" height="62" alt="">
+  <section class="box linkme">
+    <h2 class="bar">Link me</h2>
+    <code class="track" id="link-code">&lt;a href="https://himansu.com.np/"&gt;&lt;img src="https://himansu.com.np/image/ui/card.gif" width="88" height="31" alt="0xtheM7"&gt;&lt;/a&gt;</code>
+    <button id="link-copy" type="button" aria-live="polite">Copy code</button>
+  </section>
+</aside>
+
+<aside class="right" aria-label="Reading">
+  <section class="box reading" id="reading">
+    <h2 class="bar">Reading</h2>
+    <ul class="badges">
+      <li><a href="https://media.defcon.org"><img src="/image/ui/buttons/defcon.gif" width="88" height="31" alt="">DEF CON Media</a></li>
+      <li><a href="https://x.com/0xLupin/status/2087615702710538421"><img src="/image/ui/buttons/lupin.gif" width="88" height="31" alt="">Lupin about AI</a></li>
+      <li><a href="https://www.youtube.com/@dhakkan3/playlists"><img src="/image/ui/buttons/sqli.gif" width="88" height="31" alt="">SQLI Labs videos</a></li>
+    </ul>
+  </section>
+  <img class="spidey" src="/image/gif/spiderman 2.gif" width="77" height="296" alt="Spider-Man hanging upside down">
+</aside>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+  const music = document.querySelector("#background-music");
+  const toggle = document.querySelector("#music-toggle");
+  const gestures = ["click", "keydown"];
+  const playMusic = () => music.play().catch((error) => console.warn("Unable to play background music:", error));
+  // Browsers block sound until the visitor interacts, so the first click or key starts it.
+  const startMusic = (event) => {
+    if (!event.target.closest?.(".player")) playMusic();
+  };
+  gestures.forEach((type) => document.addEventListener(type, startMusic));
+  music.addEventListener("play", () => {
+    toggle.classList.add("on");
+    toggle.ariaPressed = "true";
+    gestures.forEach((type) => document.removeEventListener(type, startMusic));
+  });
+  music.addEventListener("pause", () => {
+    toggle.classList.remove("on");
+    toggle.ariaPressed = "false";
+  });
+  toggle.addEventListener("click", () => (music.paused ? playMusic() : music.pause()));
+  music.volume = 0.6;
+
+  const linkCode = document.querySelector("#link-code");
+  const linkCopy = document.querySelector("#link-copy");
+  linkCopy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(linkCode.textContent);
+      linkCopy.textContent = "Copied!";
+    } catch {
+      getSelection().selectAllChildren(linkCode);
+      linkCopy.textContent = "Press Ctrl+C";
+    }
+    setTimeout(() => (linkCopy.textContent = "Copy code"), 2000);
+  });
+</script>
+{{ end }}
