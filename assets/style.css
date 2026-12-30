@@ -245,7 +245,6 @@ dt { font-weight: bold; color: var(--blue); }
   width: 100%;
   overflow: hidden;
   text-align: left;
-  cursor: pointer;
   padding: 3px 5px;
   white-space: nowrap;
   color: #7df0a0;
@@ -373,7 +372,6 @@ dt { font-weight: bold; color: var(--blue); }
 
 .linkme code {
   text-overflow: ellipsis;
-  cursor: text;
   user-select: all;
 }
 
@@ -383,7 +381,6 @@ dt { font-weight: bold; color: var(--blue); }
   margin-top: 6px;
   padding: 2px 0;
   background: none;
-  cursor: pointer;
 }
 
 footer {
