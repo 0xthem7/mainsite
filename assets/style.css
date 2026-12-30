@@ -23,7 +23,11 @@ body {
   background: var(--sky) url("./image/ui/sky.png");
   background-size: 240px 180px;
   image-rendering: pixelated;
+  animation: drift 24s steps(240) infinite;
 }
+
+/* one full tile across, a whole pixel at a time, so the loop has no seam */
+@keyframes drift { to { background-position: -240px 0; } }
 
 h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
 img { display: block; }
@@ -425,5 +429,5 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .runner, .track i { animation: none !important; }
+  body, .runner, .track i { animation: none !important; }
 }
