@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="350" viewBox="0 0 620 350" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="80" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Host A</text>
+<text x="540" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Host B</text>
+<text x="310" y="152" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Router</text>
+<rect x="20" y="32" width="120" height="34" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="53.9" font-size="14" text-anchor="middle" fill="#0d2668">7 Application</text>
+<rect x="480" y="32" width="120" height="34" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="53.9" font-size="14" text-anchor="middle" fill="#0d2668">7 Application</text>
+<line x1="144" y1="49" x2="476" y2="49" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<rect x="20" y="72" width="120" height="34" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="93.9" font-size="14" text-anchor="middle" fill="#0d2668">6 Presentation</text>
+<rect x="480" y="72" width="120" height="34" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="93.9" font-size="14" text-anchor="middle" fill="#0d2668">6 Presentation</text>
+<line x1="144" y1="89" x2="476" y2="89" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<rect x="20" y="112" width="120" height="34" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="133.9" font-size="14" text-anchor="middle" fill="#0d2668">5 Session</text>
+<rect x="480" y="112" width="120" height="34" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="133.9" font-size="14" text-anchor="middle" fill="#0d2668">5 Session</text>
+<line x1="144" y1="129" x2="476" y2="129" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<rect x="20" y="152" width="120" height="34" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="173.9" font-size="14" text-anchor="middle" fill="#0d2668">4 Transport</text>
+<rect x="480" y="152" width="120" height="34" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="173.9" font-size="14" text-anchor="middle" fill="#0d2668">4 Transport</text>
+<line x1="144" y1="169" x2="476" y2="169" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<rect x="20" y="192" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="213.9" font-size="14" text-anchor="middle" fill="#0d2668">3 Network</text>
+<rect x="480" y="192" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="213.9" font-size="14" text-anchor="middle" fill="#0d2668">3 Network</text>
+<rect x="250" y="192" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="310" y="213.9" font-size="14" text-anchor="middle" fill="#0d2668">3 Network</text>
+<line x1="144" y1="209" x2="246" y2="209" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<line x1="374" y1="209" x2="476" y2="209" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<rect x="20" y="232" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="253.9" font-size="14" text-anchor="middle" fill="#0d2668">2 Data link</text>
+<rect x="480" y="232" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="253.9" font-size="14" text-anchor="middle" fill="#0d2668">2 Data link</text>
+<rect x="250" y="232" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="310" y="253.9" font-size="14" text-anchor="middle" fill="#0d2668">2 Data link</text>
+<line x1="144" y1="249" x2="246" y2="249" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<line x1="374" y1="249" x2="476" y2="249" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<rect x="20" y="272" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="80" y="293.9" font-size="14" text-anchor="middle" fill="#0d2668">1 Physical</text>
+<rect x="480" y="272" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="293.9" font-size="14" text-anchor="middle" fill="#0d2668">1 Physical</text>
+<rect x="250" y="272" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="310" y="293.9" font-size="14" text-anchor="middle" fill="#0d2668">1 Physical</text>
+<line x1="144" y1="289" x2="246" y2="289" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<line x1="374" y1="289" x2="476" y2="289" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#g)" marker-start="url(#g)"/>
+<text x="310" y="44" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">data</text>
+<text x="310" y="84" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">data</text>
+<text x="310" y="124" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">data</text>
+<text x="195" y="162" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">segment</text>
+<text x="195" y="202" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">packet</text>
+<text x="195" y="242" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">frame</text>
+<text x="195" y="282" font-size="12" text-anchor="middle" fill="#d42a22" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">bits</text>
+<path d="M80 308 V330 H280 V308" fill="none" stroke="#0d2668" stroke-width="2.4"/>
+<path d="M340 308 V330 H540 V308" fill="none" stroke="#0d2668" stroke-width="2.4"/>
+<text x="180" y="346" font-size="12.5" text-anchor="middle" fill="#6b7a99">medium</text>
+<text x="440" y="346" font-size="12.5" text-anchor="middle" fill="#6b7a99">medium</text>
+</svg>

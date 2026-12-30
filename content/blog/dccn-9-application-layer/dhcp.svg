@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="256" viewBox="0 0 620 256" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<rect x="68" y="8" width="124" height="28" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="26.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">Client</text>
+<line x1="130" y1="36" x2="130" y2="246" stroke="#6b7a99" stroke-width="1.4"/>
+<rect x="408" y="8" width="124" height="28" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="470" y="26.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">DHCP server</text>
+<line x1="470" y1="36" x2="470" y2="246" stroke="#6b7a99" stroke-width="1.4"/>
+<line x1="130" y1="56" x2="470" y2="80" stroke="#0d2668" stroke-width="1.8" marker-end="url(#n)"/>
+<text x="300" y="63" font-size="13.5" text-anchor="middle" fill="#0d2668" transform="rotate(4.04 300 63)">1. DHCPDISCOVER (broadcast)</text>
+<line x1="470" y1="106" x2="130" y2="130" stroke="#1b5fc4" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="300" y="113" font-size="13.5" text-anchor="middle" fill="#1b5fc4" transform="rotate(-4.04 300 113)">2. DHCPOFFER: 192.168.1.10</text>
+<line x1="130" y1="156" x2="470" y2="180" stroke="#0d2668" stroke-width="1.8" marker-end="url(#n)"/>
+<text x="300" y="163" font-size="13.5" text-anchor="middle" fill="#0d2668" transform="rotate(4.04 300 163)">3. DHCPREQUEST (broadcast)</text>
+<line x1="470" y1="206" x2="130" y2="230" stroke="#1b5fc4" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="300" y="213" font-size="13.5" text-anchor="middle" fill="#1b5fc4" transform="rotate(-4.04 300 213)">4. DHCPACK: lease 24 h</text>
+<text x="118" y="62" font-size="12.5" text-anchor="end" fill="#6b7a99">no IP yet</text>
+<text x="118" y="236" font-size="12.5" text-anchor="end" fill="#6b7a99">uses address</text>
+<text x="482" y="82" font-size="12.5" text-anchor="start" fill="#6b7a99">port 67</text>
+<text x="118" y="132" font-size="12.5" text-anchor="end" fill="#6b7a99">port 68</text>
+</svg>

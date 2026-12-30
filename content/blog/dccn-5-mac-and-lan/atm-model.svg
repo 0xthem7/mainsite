@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<rect x="20" y="14" width="560" height="32" fill="#f3d9f7" stroke="#0d2668" stroke-width="1.5"/>
+<text x="300" y="34.9" font-size="14" text-anchor="middle" fill="#0d2668">Plane management</text>
+<rect x="500" y="46" width="80" height="240" fill="#f3d9f7" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="154.95" font-size="13" text-anchor="middle" fill="#0d2668">Layer</text>
+<text x="540" y="170.55" font-size="13" text-anchor="middle" fill="#0d2668">manage-</text>
+<text x="540" y="186.15" font-size="13" text-anchor="middle" fill="#0d2668">ment</text>
+<rect x="20" y="46" width="240" height="34" fill="#fff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="140" y="67.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">Control plane</text>
+<rect x="260" y="46" width="240" height="34" fill="#fff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="380" y="67.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">User plane</text>
+<rect x="20" y="80" width="240" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="140" y="98.75" font-size="13" text-anchor="middle" fill="#0d2668">Upper layers</text>
+<text x="140" y="114.35" font-size="13" text-anchor="middle" fill="#0d2668">(connection control)</text>
+<rect x="260" y="80" width="240" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="380" y="98.75" font-size="13" text-anchor="middle" fill="#0d2668">Upper layers</text>
+<text x="380" y="114.35" font-size="13" text-anchor="middle" fill="#0d2668">(user data)</text>
+<rect x="20" y="124" width="360" height="60" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="200" y="158.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">ATM adaptation layer (AAL)</text>
+<rect x="380" y="124" width="120" height="30" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="440" y="143.55" font-size="13" text-anchor="middle" fill="#0d2668">CS</text>
+<rect x="380" y="154" width="120" height="30" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="440" y="173.55" font-size="13" text-anchor="middle" fill="#0d2668">SAR</text>
+<rect x="20" y="184" width="480" height="42" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="260" y="209.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">ATM layer: cell header, VPI/VCI switching</text>
+<rect x="20" y="226" width="360" height="60" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="200" y="260.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">Physical layer</text>
+<rect x="380" y="226" width="120" height="30" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="440" y="245.55" font-size="13" text-anchor="middle" fill="#0d2668">TC</text>
+<rect x="380" y="256" width="120" height="30" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="440" y="275.55" font-size="13" text-anchor="middle" fill="#0d2668">PMD</text>
+</svg>

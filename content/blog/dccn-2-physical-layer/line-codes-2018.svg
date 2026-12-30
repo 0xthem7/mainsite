@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="28" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">Bits</text>
+<text x="159.333" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<text x="214" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<text x="268.667" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">0</text>
+<text x="323.333" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">0</text>
+<text x="378" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<text x="432.667" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<text x="487.333" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">0</text>
+<text x="542" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<text x="596.667" y="28" font-size="17" text-anchor="middle" fill="#0d2668" font-weight="bold">0</text>
+<line x1="132" y1="36" x2="132" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="186.667" y1="36" x2="186.667" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="241.333" y1="36" x2="241.333" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="296" y1="36" x2="296" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="350.667" y1="36" x2="350.667" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="405.333" y1="36" x2="405.333" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="460" y1="36" x2="460" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="514.667" y1="36" x2="514.667" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="569.333" y1="36" x2="569.333" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="624" y1="36" x2="624" y2="356" stroke="#b7c6e6" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="132" y1="83" x2="624" y2="83" stroke="#6b7a99" stroke-width="1"/>
+<text x="12" y="80" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">Polar</text>
+<text x="12" y="96.8" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">NRZ-L</text>
+<text x="126" y="65" font-size="11" text-anchor="end" fill="#6b7a99">+V</text>
+<text x="126" y="87" font-size="11" text-anchor="end" fill="#6b7a99">0</text>
+<text x="126" y="109" font-size="11" text-anchor="end" fill="#6b7a99">−V</text>
+<polyline points="132,105 159.333,105 159.333,105 186.667,105 186.667,105 214,105 214,105 241.333,105 241.333,61 268.667,61 268.667,61 296,61 296,61 323.333,61 323.333,61 350.667,61 350.667,105 378,105 378,105 405.333,105 405.333,105 432.667,105 432.667,105 460,105 460,61 487.333,61 487.333,61 514.667,61 514.667,105 542,105 542,105 569.333,105 569.333,61 596.667,61 596.667,61 624,61" fill="none" stroke="#d42a22" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="132" y1="161" x2="624" y2="161" stroke="#6b7a99" stroke-width="1"/>
+<text x="12" y="158" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">Unipolar</text>
+<text x="12" y="174.8" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">RZ</text>
+<text x="126" y="143" font-size="11" text-anchor="end" fill="#6b7a99">+V</text>
+<text x="126" y="165" font-size="11" text-anchor="end" fill="#6b7a99">0</text>
+<polyline points="132,139 159.333,139 159.333,161 186.667,161 186.667,139 214,139 214,161 241.333,161 241.333,161 268.667,161 268.667,161 296,161 296,161 323.333,161 323.333,161 350.667,161 350.667,139 378,139 378,161 405.333,161 405.333,139 432.667,139 432.667,161 460,161 460,161 487.333,161 487.333,161 514.667,161 514.667,139 542,139 542,161 569.333,161 569.333,161 596.667,161 596.667,161 624,161" fill="none" stroke="#d42a22" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="132" y1="239" x2="624" y2="239" stroke="#6b7a99" stroke-width="1"/>
+<text x="12" y="244" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">AMI</text>
+<text x="126" y="221" font-size="11" text-anchor="end" fill="#6b7a99">+V</text>
+<text x="126" y="243" font-size="11" text-anchor="end" fill="#6b7a99">0</text>
+<text x="126" y="265" font-size="11" text-anchor="end" fill="#6b7a99">−V</text>
+<polyline points="132,217 159.333,217 159.333,217 186.667,217 186.667,261 214,261 214,261 241.333,261 241.333,239 268.667,239 268.667,239 296,239 296,239 323.333,239 323.333,239 350.667,239 350.667,217 378,217 378,217 405.333,217 405.333,261 432.667,261 432.667,261 460,261 460,239 487.333,239 487.333,239 514.667,239 514.667,217 542,217 542,217 569.333,217 569.333,239 596.667,239 596.667,239 624,239" fill="none" stroke="#d42a22" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="132" y1="317" x2="624" y2="317" stroke="#6b7a99" stroke-width="1"/>
+<text x="12" y="314" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">Differential</text>
+<text x="12" y="330.8" font-size="14" text-anchor="start" fill="#0d2668" font-weight="bold">Manchester</text>
+<text x="126" y="299" font-size="11" text-anchor="end" fill="#6b7a99">+V</text>
+<text x="126" y="321" font-size="11" text-anchor="end" fill="#6b7a99">0</text>
+<text x="126" y="343" font-size="11" text-anchor="end" fill="#6b7a99">−V</text>
+<polyline points="132,295 159.333,295 159.333,339 186.667,339 186.667,339 214,339 214,295 241.333,295 241.333,339 268.667,339 268.667,295 296,295 296,339 323.333,339 323.333,295 350.667,295 350.667,295 378,295 378,339 405.333,339 405.333,339 432.667,339 432.667,295 460,295 460,339 487.333,339 487.333,295 514.667,295 514.667,295 542,295 542,339 569.333,339 569.333,295 596.667,295 596.667,339 624,339" fill="none" stroke="#d42a22" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>

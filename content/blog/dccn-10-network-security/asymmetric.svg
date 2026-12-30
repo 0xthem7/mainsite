@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="170" viewBox="0 0 620 170" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<rect x="8" y="60" width="94" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="55" y="78.625" font-size="13.5" text-anchor="middle" fill="#0d2668">Plaintext</text>
+<text x="55" y="94.825" font-size="13.5" text-anchor="middle" fill="#0d2668">P</text>
+<line x1="102" y1="82" x2="134" y2="82" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="136" y="60" width="100" height="44" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="186" y="87.075" font-size="14.5" text-anchor="middle" fill="#0d2668" font-weight="bold">Encrypt</text>
+<line x1="236" y1="82" x2="268" y2="82" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="270" y="60" width="90" height="44" fill="#ffc9c5" stroke="#0d2668" stroke-width="1.5"/>
+<text x="315" y="78.625" font-size="13.5" text-anchor="middle" fill="#0d2668">Ciphertext</text>
+<text x="315" y="94.825" font-size="13.5" text-anchor="middle" fill="#0d2668">C</text>
+<line x1="360" y1="82" x2="392" y2="82" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="394" y="60" width="100" height="44" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="444" y="87.075" font-size="14.5" text-anchor="middle" fill="#0d2668" font-weight="bold">Decrypt</text>
+<line x1="494" y1="82" x2="520" y2="82" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="522" y="60" width="90" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="567" y="78.625" font-size="13.5" text-anchor="middle" fill="#0d2668">Plaintext</text>
+<text x="567" y="94.825" font-size="13.5" text-anchor="middle" fill="#0d2668">P</text>
+<text x="186" y="18" font-size="13.5" text-anchor="middle" fill="#1b5fc4" font-weight="bold">B&#x27;s public key</text>
+<line x1="186" y1="26" x2="186" y2="58" stroke="#1b5fc4" stroke-width="2" marker-end="url(#b)"/>
+<text x="444" y="18" font-size="13.5" text-anchor="middle" fill="#d42a22" font-weight="bold">B&#x27;s private key</text>
+<line x1="444" y1="26" x2="444" y2="58" stroke="#d42a22" stroke-width="2" marker-end="url(#r)"/>
+<text x="55" y="128" font-size="13" text-anchor="middle" fill="#6b7a99">Sender A</text>
+<text x="567" y="128" font-size="13" text-anchor="middle" fill="#6b7a99">Receiver B</text>
+<text x="310" y="156" font-size="13" text-anchor="middle" fill="#6b7a99">C = E(public B, P)     P = D(private B, C)</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="250" viewBox="0 0 620 250" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="105" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Ground wave</text>
+<text x="105" y="38" font-size="12.5" text-anchor="middle" fill="#d42a22">below 2 MHz</text>
+<path d="M20 210 Q105 164 190 210" fill="#cdeccb" stroke="#0d2668" stroke-width="2"/>
+<polyline points="42,200 50,164 58,193" fill="none" stroke="#0d2668" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="152,193 160,164 168,200" fill="none" stroke="#0d2668" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M54 164 Q105 132 156 162" fill="none" stroke="#d42a22" stroke-width="2.2" marker-end="url(#r)"/>
+<text x="105" y="234" font-size="12.5" text-anchor="middle" fill="#6b7a99">AM radio</text>
+<text x="310" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Sky wave</text>
+<text x="310" y="38" font-size="12.5" text-anchor="middle" fill="#d42a22">2 to 30 MHz</text>
+<path d="M225 210 Q310 164 395 210" fill="#cdeccb" stroke="#0d2668" stroke-width="2"/>
+<polyline points="247,200 255,164 263,193" fill="none" stroke="#0d2668" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="357,193 365,164 373,200" fill="none" stroke="#0d2668" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M225 74 Q310 46 395 74" fill="none" stroke="#1b5fc4" stroke-width="3"/>
+<text x="310" y="82" font-size="12" text-anchor="middle" fill="#1b5fc4">ionosphere</text>
+<path d="M257 162 L310 66 L363 160" fill="none" stroke="#d42a22" stroke-width="2.2" marker-end="url(#r)"/>
+<text x="310" y="234" font-size="12.5" text-anchor="middle" fill="#6b7a99">short-wave radio</text>
+<text x="515" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Line of sight</text>
+<text x="515" y="38" font-size="12.5" text-anchor="middle" fill="#d42a22">above 30 MHz</text>
+<path d="M430 210 Q515 164 600 210" fill="#cdeccb" stroke="#0d2668" stroke-width="2"/>
+<polyline points="452,200 460,164 468,193" fill="none" stroke="#0d2668" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="562,193 570,164 578,200" fill="none" stroke="#0d2668" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="462" y1="162" x2="568" y2="162" stroke="#d42a22" stroke-width="2.2" marker-end="url(#r)"/>
+<text x="515" y="234" font-size="12.5" text-anchor="middle" fill="#6b7a99">FM, TV, microwave, satellite</text>
+</svg>

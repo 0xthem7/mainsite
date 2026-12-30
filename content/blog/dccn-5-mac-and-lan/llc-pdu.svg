@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="110" viewBox="0 0 520 110" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="260" y="22" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">LLC PDU</text>
+<rect x="10" y="36" width="84.7458" height="44" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="52.3729" y="62.55" font-size="13" text-anchor="middle" fill="#0d2668">DSAP</text>
+<text x="52.3729" y="97" font-size="12.5" text-anchor="middle" fill="#d42a22">1 byte</text>
+<rect x="94.7458" y="36" width="84.7458" height="44" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="137.119" y="62.55" font-size="13" text-anchor="middle" fill="#0d2668">SSAP</text>
+<text x="137.119" y="97" font-size="12.5" text-anchor="middle" fill="#d42a22">1 byte</text>
+<rect x="179.492" y="36" width="110.169" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="234.576" y="62.55" font-size="13" text-anchor="middle" fill="#0d2668">LLC control</text>
+<text x="234.576" y="97" font-size="12.5" text-anchor="middle" fill="#d42a22">1 or 2 bytes</text>
+<rect x="289.661" y="36" width="220.339" height="44" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="399.831" y="62.55" font-size="13" text-anchor="middle" fill="#0d2668">Information</text>
+<text x="399.831" y="97" font-size="12.5" text-anchor="middle" fill="#d42a22">variable</text>
+</svg>

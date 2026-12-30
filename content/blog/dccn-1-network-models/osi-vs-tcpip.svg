@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" viewBox="0 0 520 340" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="130" y="22" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">OSI (7 layers)</text>
+<text x="390" y="22" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">TCP/IP (4 layers)</text>
+<rect x="40" y="36" width="180" height="40" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="61.25" font-size="15" text-anchor="middle" fill="#0d2668">Application</text>
+<rect x="40" y="76" width="180" height="40" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="101.25" font-size="15" text-anchor="middle" fill="#0d2668">Presentation</text>
+<rect x="40" y="116" width="180" height="40" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="141.25" font-size="15" text-anchor="middle" fill="#0d2668">Session</text>
+<rect x="40" y="156" width="180" height="40" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="181.25" font-size="15" text-anchor="middle" fill="#0d2668">Transport</text>
+<rect x="40" y="196" width="180" height="40" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="221.25" font-size="15" text-anchor="middle" fill="#0d2668">Network</text>
+<rect x="40" y="236" width="180" height="40" fill="#f3d9f7" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="261.25" font-size="15" text-anchor="middle" fill="#0d2668">Data link</text>
+<rect x="40" y="276" width="180" height="40" fill="#f3d9f7" stroke="#0d2668" stroke-width="1.5"/>
+<text x="130" y="301.25" font-size="15" text-anchor="middle" fill="#0d2668">Physical</text>
+<rect x="300" y="36" width="180" height="120" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="390" y="92.5" font-size="14" text-anchor="middle" fill="#0d2668">Application</text>
+<text x="390" y="109.3" font-size="14" text-anchor="middle" fill="#0d2668">HTTP FTP SMTP DNS</text>
+<rect x="300" y="156" width="180" height="40" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="390" y="180.9" font-size="14" text-anchor="middle" fill="#0d2668">Transport: TCP, UDP</text>
+<rect x="300" y="196" width="180" height="40" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="390" y="220.9" font-size="14" text-anchor="middle" fill="#0d2668">Internet: IP, ICMP, ARP</text>
+<rect x="300" y="236" width="180" height="80" fill="#f3d9f7" stroke="#0d2668" stroke-width="1.5"/>
+<text x="390" y="272.5" font-size="14" text-anchor="middle" fill="#0d2668">Host-to-network</text>
+<text x="390" y="289.3" font-size="14" text-anchor="middle" fill="#0d2668">(network access)</text>
+<line x1="222" y1="36" x2="298" y2="36" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="222" y1="156" x2="298" y2="156" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="222" y1="196" x2="298" y2="196" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="222" y1="236" x2="298" y2="236" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="222" y1="316" x2="298" y2="316" stroke="#6b7a99" stroke-width="1.2" stroke-dasharray="4 4"/>
+</svg>

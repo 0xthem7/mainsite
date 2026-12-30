@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="330" viewBox="0 0 620 330" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="140" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Sender signs</text>
+<text x="465" y="20" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">Receiver verifies</text>
+<line x1="296" y1="10" x2="296" y2="320" stroke="#b7c6e6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="20" y="36" width="110" height="36" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="75" y="58.9" font-size="14" text-anchor="middle" fill="#0d2668">Message M</text>
+<line x1="75" y1="72" x2="75" y2="96" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="20" y="98" width="110" height="34" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="75" y="119.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">Hash</text>
+<line x1="75" y1="132" x2="75" y2="156" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="20" y="158" width="110" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="75" y="179.9" font-size="14" text-anchor="middle" fill="#0d2668">Digest h</text>
+<line x1="130" y1="175" x2="158" y2="175" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="160" y="150" width="124" height="50" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="222" y="171.75" font-size="13" text-anchor="middle" fill="#0d2668">Encrypt with A&#x27;s</text>
+<text x="222" y="187.35" font-size="13" text-anchor="middle" fill="#0d2668">private key</text>
+<line x1="222" y1="200" x2="222" y2="232" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="160" y="234" width="124" height="34" fill="#ffc9c5" stroke="#0d2668" stroke-width="1.5"/>
+<text x="222" y="255.9" font-size="14" text-anchor="middle" fill="#0d2668">Signature S</text>
+<text x="150" y="300" font-size="14" text-anchor="middle" fill="#d42a22" font-weight="bold">send M + S</text>
+<rect x="320" y="36" width="110" height="36" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="375" y="58.9" font-size="14" text-anchor="middle" fill="#0d2668">Message M</text>
+<line x1="375" y1="72" x2="375" y2="96" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="320" y="98" width="110" height="34" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="375" y="119.9" font-size="14" text-anchor="middle" fill="#0d2668" font-weight="bold">Hash</text>
+<line x1="375" y1="132" x2="375" y2="176" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="320" y="178" width="110" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="375" y="199.9" font-size="14" text-anchor="middle" fill="#0d2668">Digest h1</text>
+<rect x="480" y="36" width="120" height="36" fill="#ffc9c5" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="58.9" font-size="14" text-anchor="middle" fill="#0d2668">Signature S</text>
+<line x1="540" y1="72" x2="540" y2="96" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="480" y="98" width="120" height="50" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="119.75" font-size="13" text-anchor="middle" fill="#0d2668">Decrypt with A&#x27;s</text>
+<text x="540" y="135.35" font-size="13" text-anchor="middle" fill="#0d2668">public key</text>
+<line x1="540" y1="148" x2="540" y2="176" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="480" y="178" width="120" height="34" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="540" y="199.9" font-size="14" text-anchor="middle" fill="#0d2668">Digest h2</text>
+<line x1="375" y1="212" x2="430" y2="242" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<line x1="540" y1="212" x2="486" y2="242" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="400" y="244" width="116" height="32" fill="#fff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="458" y="265.075" font-size="14.5" text-anchor="middle" fill="#0d2668" font-weight="bold">h1 = h2 ?</text>
+<text x="458" y="300" font-size="14" text-anchor="middle" fill="#d42a22" font-weight="bold">yes: accept     no: reject</text>
+</svg>

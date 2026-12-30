@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="160" y="22" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">FDM: share the frequency</text>
+<text x="480" y="22" font-size="15" text-anchor="middle" fill="#0d2668" font-weight="bold">TDM: share the time</text>
+<line x1="50" y1="250" x2="50" y2="40" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<line x1="50" y1="250" x2="290" y2="250" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<text x="275" y="270" font-size="13" text-anchor="middle" fill="#0d2668">time</text>
+<text x="42" y="40" font-size="12" text-anchor="end" fill="#0d2668">freq</text>
+<line x1="370" y1="250" x2="370" y2="40" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<line x1="370" y1="250" x2="610" y2="250" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<text x="595" y="270" font-size="13" text-anchor="middle" fill="#0d2668">time</text>
+<text x="362" y="40" font-size="12" text-anchor="end" fill="#0d2668">freq</text>
+<rect x="52" y="186" width="216" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="160" y="213.25" font-size="15" text-anchor="middle" fill="#0d2668">Channel 1</text>
+<text x="160" y="181" font-size="11" text-anchor="middle" fill="#d42a22">guard band</text>
+<rect x="52" y="124" width="216" height="44" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="160" y="151.25" font-size="15" text-anchor="middle" fill="#0d2668">Channel 2</text>
+<text x="160" y="119" font-size="11" text-anchor="middle" fill="#d42a22">guard band</text>
+<rect x="52" y="62" width="216" height="44" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="160" y="89.25" font-size="15" text-anchor="middle" fill="#0d2668">Channel 3</text>
+<rect x="372" y="62" width="36" height="186" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="390" y="160.6" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<rect x="408" y="62" width="36" height="186" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="426" y="160.6" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">2</text>
+<rect x="444" y="62" width="36" height="186" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="462" y="160.6" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">3</text>
+<rect x="480" y="62" width="36" height="186" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="498" y="160.6" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">1</text>
+<rect x="516" y="62" width="36" height="186" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="534" y="160.6" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">2</text>
+<rect x="552" y="62" width="36" height="186" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="570" y="160.6" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">3</text>
+<line x1="372" y1="56" x2="480" y2="56" stroke="#d42a22" stroke-width="1.3" marker-end="url(#r)" marker-start="url(#r)"/>
+<text x="426" y="50" font-size="12" text-anchor="middle" fill="#d42a22">one frame</text>
+<text x="160" y="300" font-size="13" text-anchor="middle" fill="#6b7a99">all channels at once,</text>
+<text x="160" y="315.6" font-size="13" text-anchor="middle" fill="#6b7a99">each in its own band</text>
+<text x="480" y="300" font-size="13" text-anchor="middle" fill="#6b7a99">one channel at a time,</text>
+<text x="480" y="315.6" font-size="13" text-anchor="middle" fill="#6b7a99">each uses the full bandwidth</text>
+</svg>

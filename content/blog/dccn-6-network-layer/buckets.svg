@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="330" viewBox="0 0 620 330" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="150" y="22" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">Leaky bucket</text>
+<text x="465" y="22" font-size="16" text-anchor="middle" fill="#0d2668" font-weight="bold">Token bucket</text>
+<line x1="310" y1="10" x2="310" y2="320" stroke="#b7c6e6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="150" y="46" font-size="13" text-anchor="middle" fill="#6b7a99">bursty input from host</text>
+<path d="M120 60 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M150 56 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M180 62 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M135 78 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M166 80 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M150 96 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<polyline points="70,110 92,240 208,240 230,110" fill="none" stroke="#0d2668" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="81,172 92,238 208,238 219,172" fill="#d4efff" stroke="#d4efff" stroke-width="1" stroke-linejoin="round"/>
+<text x="150" y="212" font-size="14" text-anchor="middle" fill="#0d2668">packet queue</text>
+<text x="236" y="128" font-size="12.5" text-anchor="start" fill="#d42a22">full? extra</text>
+<text x="236" y="143" font-size="12.5" text-anchor="start" fill="#d42a22">packets are</text>
+<text x="236" y="158" font-size="12.5" text-anchor="start" fill="#d42a22">dropped</text>
+<line x1="150" y1="241" x2="150" y2="250" stroke="#0d2668" stroke-width="6"/>
+<path d="M150 256 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M150 276 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<path d="M150 296 q7 10 0 14 q-7 -4 0 -14z" fill="#1b5fc4"/>
+<text x="170" y="282" font-size="13" text-anchor="start" fill="#6b7a99">constant output rate</text>
+<text x="465" y="46" font-size="13" text-anchor="middle" fill="#6b7a99">tokens added at fixed rate r</text>
+<circle cx="465" cy="60" r="8" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="465" cy="82" r="8" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<polyline points="405,104 418,190 512,190 525,104" fill="none" stroke="#0d2668" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="432" cy="176" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="454" cy="176" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="476" cy="176" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="498" cy="176" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="443" cy="156" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="465" cy="156" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<circle cx="487" cy="156" r="9" fill="#ffe98a" stroke="#0d2668" stroke-width="1.6"/>
+<text x="530" y="124" font-size="12.5" text-anchor="start" fill="#d42a22">holds at</text>
+<text x="530" y="139" font-size="12.5" text-anchor="start" fill="#d42a22">most C</text>
+<text x="530" y="154" font-size="12.5" text-anchor="start" fill="#d42a22">tokens</text>
+<line x1="465" y1="192" x2="465" y2="232" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<text x="474" y="216" font-size="12.5" text-anchor="start" fill="#6b7a99">1 token per packet</text>
+<rect x="330" y="236" width="92" height="44" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="376" y="254.75" font-size="13" text-anchor="middle" fill="#0d2668">packets</text>
+<text x="376" y="270.35" font-size="13" text-anchor="middle" fill="#0d2668">waiting</text>
+<line x1="424" y1="258" x2="440" y2="258" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="442" y="236" width="52" height="44" fill="#cdeccb" stroke="#0d2668" stroke-width="1.5"/>
+<text x="468" y="262.725" font-size="13.5" text-anchor="middle" fill="#0d2668">gate</text>
+<line x1="496" y1="258" x2="522" y2="258" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<text x="526" y="254" font-size="12.5" text-anchor="start" fill="#6b7a99">output,</text>
+<text x="526" y="269" font-size="12.5" text-anchor="start" fill="#6b7a99">bursts ok</text>
+</svg>

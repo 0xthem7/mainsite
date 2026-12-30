@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210" font-family="Helvetica, Arial, sans-serif"><defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d2668"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b5fc4"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d42a22"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7a99"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="155" y="20" font-size="13" text-anchor="middle" fill="#0d2668" font-weight="bold">Up: many connections</text>
+<text x="155" y="35.6" font-size="13" text-anchor="middle" fill="#0d2668" font-weight="bold">share one network address</text>
+<text x="465" y="20" font-size="13" text-anchor="middle" fill="#0d2668" font-weight="bold">Down: one connection</text>
+<text x="465" y="35.6" font-size="13" text-anchor="middle" fill="#0d2668" font-weight="bold">split over many paths</text>
+<rect x="60" y="60" width="56" height="32" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="88" y="81.25" font-size="15" text-anchor="middle" fill="#0d2668">P1</text>
+<line x1="88" y1="92" x2="144.5" y2="130" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="130" y="60" width="56" height="32" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="158" y="81.25" font-size="15" text-anchor="middle" fill="#0d2668">P2</text>
+<line x1="158" y1="92" x2="155" y2="130" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="200" y="60" width="56" height="32" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="228" y="81.25" font-size="15" text-anchor="middle" fill="#0d2668">P3</text>
+<line x1="228" y1="92" x2="165.5" y2="130" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="90" y="132" width="136" height="32" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="158" y="152.9" font-size="14" text-anchor="middle" fill="#0d2668">Transport</text>
+<line x1="158" y1="164" x2="158" y2="196" stroke="#d42a22" stroke-width="3"/>
+<rect x="430" y="60" width="64" height="32" fill="#d4efff" stroke="#0d2668" stroke-width="1.5"/>
+<text x="462" y="81.25" font-size="15" text-anchor="middle" fill="#0d2668">P1</text>
+<line x1="462" y1="92" x2="462" y2="130" stroke="#0d2668" stroke-width="1.6" marker-end="url(#n)"/>
+<rect x="394" y="132" width="136" height="32" fill="#ffe98a" stroke="#0d2668" stroke-width="1.5"/>
+<text x="462" y="152.9" font-size="14" text-anchor="middle" fill="#0d2668">Transport</text>
+<line x1="412" y1="164" x2="412" y2="196" stroke="#d42a22" stroke-width="2.2"/>
+<line x1="462" y1="164" x2="462" y2="196" stroke="#d42a22" stroke-width="2.2"/>
+<line x1="512" y1="164" x2="512" y2="196" stroke="#d42a22" stroke-width="2.2"/>
+<line x1="310" y1="10" x2="310" y2="200" stroke="#b7c6e6" stroke-width="1.2" stroke-dasharray="5 5"/>
+</svg>
